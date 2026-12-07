@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carômetro — Ensino Médio | Funciona em qualquer computador</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#eef2ff;color:#0f172a}
+.wrap{max-width:1120px;margin:0 auto;padding:22px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#4f46e5 55%,#7c3aed);color:#fff;border-radius:20px;padding:22px 26px}
+.hero h1{font-size:25px;margin:10px 0 8px}.hero p{opacity:.92;font-size:14px;line-height:1.6}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em}
+button{cursor:pointer;border:0;font-family:inherit}
+.btn{padding:13px 16px;border-radius:14px;font-weight:700;font-size:14px}
+.btn-green{background:#16a34a;color:#fff}.btn-blue{background:#2563eb;color:#fff}.btn-dark{background:#0f172a;color:#fff}.btn-orange{background:#ea580c;color:#fff}.btn-light{background:#fff;color:#0f172a;border:1px solid #e2e8f0}.btn-purple{background:#7c3aed;color:#fff}
+.panel{background:#fff;border-radius:18px;padding:18px 20px;margin:16px 0;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.panel h2{font-size:18px;margin-bottom:6px}.panel p{font-size:13px;color:#64748b;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(15,23,42,.06);cursor:pointer;border:1px solid #e2e8f0;border-top:5px solid #4f46e5;text-align:left;width:100%;display:flex;flex-direction:column;min-height:170px}
+.card:hover{transform:translateY(-2px)}
+.card h3{font-size:22px;margin:8px 0 2px}.card .sub{color:#64748b;font-size:13px}.card .big{font-size:36px}.card .count{font-size:14px;font-weight:700;margin-top:10px}
+.card .foot{display:flex;justify-content:space-between;margin-top:auto;padding-top:12px;font-size:12px;color:#64748b;font-weight:700;border-top:1px solid rgba(15,23,42,.07)}
+.card.conectado{border-top-color:#16a34a}
+.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.toolbar input{grid-column:1/-1;padding:13px 16px;border:0;border-radius:14px;font-size:15px;outline:none;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-start;justify-content:center;padding:18px;z-index:50;overflow:auto}
+.overlay.open{display:flex}
+.modal{background:#fff;width:100%;max-width:1080px;border-radius:24px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;gap:10px}.modal h2{font-size:24px}.close{width:38px;height:38px;border-radius:999px;background:#f1f5f9;font-size:18px}
+.alunos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+@media(max-width:900px){.alunos{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.alunos{grid-template-columns:repeat(2,1fr)}}
+.aluno{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:10px;text-align:center}
+.aluno img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#dbeafe;display:block}
+.aluno b{display:block;font-size:14px;line-height:1.25;margin:8px 0 2px;min-height:36px}.aluno small{color:#64748b;font-size:12px}
+.debug{background:#0f172a;color:#dbeafe;border-radius:14px;padding:14px;font-family:Consolas,monospace;font-size:12.5px;white-space:pre-wrap;word-break:break-all;max-height:250px;overflow:auto;margin-top:12px}
+.passo{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;line-height:1.6}
+@media print{body *{visibility:hidden} #printArea,#printArea *{visibility:visible} #printArea{position:absolute;left:0;top:0;width:100%}}
+</style></head>
+<body>
+<div class="wrap">
+<div class="hero"><span class="badge">E.E. PROF. NEYDY DE CAMPOS MELGES • COORDENAÇÃO • ENSINO MÉDIO</span>
+<h1>📸 Carômetro — Ensino Médio</h1>
+<p>Funciona no <b>Chromebook, no Windows, em qualquer computador</b>. Você carrega a pasta 1 vez, e depois pode levar as fotos para outro computador com o <b>backup</b> — sem precisar da pasta lá.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><span style="background:#fff;color:#1e3a8a;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700" id="statusGeral">Nenhuma foto carregada</span><span style="background:#fff;color:#1e3a8a;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700" id="totalFotos">0 fotos</span></div>
+</div>
+
+<div class="panel" style="background:#f0fdf4;border:2px solid #86efac">
+<h2>✅ Passo 1 — Carregar a pasta Carometro</h2>
+<div class="passo"><b>Para carregar várias pastas:</b> clique em <b>📁📁 Carregar várias pastas</b>. Vai abrir a janela — escolha a 1ª pasta, clique em Abrir. Ele pergunta se quer carregar outra — clique em Sim e escolha a 2ª, depois a 3ª, até acabar. Ele vai <b>somando</b> os cards, sem apagar os que já carregou.<br><br><b>1.</b> Clique no botão verde → vai abrir a janela de arquivos<br><b>2.</b> Clique em <b>Meu Drive</b> → <b>2027</b> → <b>Carometro</b> → <b>Abrir / Selecionar</b><br><b>3.</b> Pronto! O painel <b>cria os cards sozinho</b> com o nome de cada pasta: pasta <b>1A</b> vira o card <b>1A</b>, pasta <b>2º Ano B</b> vira o card <b>2º Ano B</b> — e já traz as fotos que estão dentro de cada uma.</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+<button class="btn btn-green" onclick="document.getElementById('inputCarometro').click()">📁 Carregar pasta Carometro do Drive</button>
+<button class="btn btn-blue" onclick="carregarVariasPastas()">📁📁 Carregar várias pastas</button>
+</div>
+<input type="file" id="inputCarometro" webkitdirectory directory multiple style="display:none" onchange="carregar(event,'carometro')">
+<input type="file" id="inputVariasPastas" webkitdirectory directory multiple style="display:none" onchange="carregar(event,'varias')">
+</div>
+
+
+
+<div class="toolbar">
+<input id="busca" placeholder="🔍 Buscar aluno ou turma..." oninput="render()">
+<button class="btn btn-dark" onclick="document.getElementById('inputCarometro').click()">📁 Carregar pasta Carometro</button>
+<button class="btn btn-green" onclick="imprimirTudo()">🖨️ Imprimir todos</button>
+</div>
+
+<div id="grid" class="grid"></div>
+
+
+
+</div>
+
+<div id="overlay" class="overlay" onclick="if(event.target===this) fecharModal()"><div class="modal">
+<div class="modal-head"><div><h2 id="mTurma">Turma</h2><div style="color:#64748b;font-size:14px" id="mInfo"></div></div><button class="close" onclick="fecharModal()">✕</button></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-green" onclick="window.print()">🖨️ Imprimir</button><input id="buscaAluno" placeholder="🔍 Buscar aluno..." oninput="renderAlunos()" style="flex:1;min-width:180px;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px"></div>
+<div id="printArea"><div id="mAlunos" class="alunos"></div></div>
+</div></div>
+
+<script>
+// Turmas cadastradas por você — igual ao cadastro de documentos.
+// O nome que você cadastra aqui é o nome da pasta que o card vai ler.
+// Ex: cadastrou "1A" -> o card lê a pasta Carometro / 1A
+// Ex: cadastrou "2º Ano B" -> o card lê a pasta Carometro / 2º Ano B
+const KEY_TURMAS="carometro_turmas_cadastradas_v1";
+let TURMAS=[];
+try{ TURMAS=JSON.parse(localStorage.getItem(KEY_TURMAS)||"null")||[]; }catch(e){ TURMAS=[]; }
+// Começa vazio: os cards são criados sozinhos a partir do nome das pastas.
+// Carregou Carometro / 1A -> cria o card "1A"
+// Carregou Carometro / 2º Ano B -> cria o card "2º Ano B"
+if(!TURMAS.length){
+  try{ localStorage.setItem(KEY_TURMAS, JSON.stringify(TURMAS)); }catch(e){}
+}
+function salvarTurmas(){ try{ localStorage.setItem(KEY_TURMAS, JSON.stringify(TURMAS)); }catch(e){} }
+let fotosPorTurma={}; let atualTurma=null; let logLinhas=[];
+function nomeBonito(f){ return f.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim(); }
+function normalizar(n){ return n.toUpperCase().replace(/[^A-Z0-9]/g,""); }
+function acharTurma(nomePasta){ const m=normalizar(nomePasta).match(/([123][ABC])/); if(m) return TURMAS.find(t=>t.id===m[1]); return null; }
+function log(msg){ logLinhas.push(msg); const el=document.getElementById("debug"); el.style.display="block"; el.textContent=logLinhas.join("\n"); }
+function ehFoto(file){ if(file.type && file.type.startsWith("image/")) return true; if(/\.(jpg|jpeg|png|webp|gif|bmp)$/i.test(file.name)) return true; if(!file.name.includes(".")) return true; return false; }
+
+function adicionarTurma(){
+  const input=document.getElementById("novaTurma");
+  const nome=(input.value||"").trim();
+  if(!nome){ alert("Escreva o nome da série / pasta. Ex: 1A, 2B, 3º Ano A"); input.focus(); return; }
+  const ja=TURMAS.some(x=>x.nome.toLowerCase()===nome.toLowerCase());
+  if(ja){ alert("A série '"+nome+"' já está cadastrada."); input.value=""; return; }
+  const id="t"+Date.now();
+  TURMAS.push({id, nome, serie:nome});
+  salvarTurmas(); input.value=""; render();
+  alert("Série '"+nome+"' cadastrada! Agora coloque as fotos na pasta Carometro / "+nome+" e clique em Carregar pasta Carometro.");
+}
+function excluirTurma(id){
+  const tu=TURMAS.find(x=>x.id===id); if(!tu) return;
+  if(!confirm("Excluir a série '"+tu.nome+"' do carômetro?\n\nAs fotos da pasta NÃO serão apagadas, só o card.")) return;
+  TURMAS=TURMAS.filter(x=>x.id!==id);
+  delete fotosPorTurma[id];
+  salvarTurmas(); render();
+}
+
+function render(){
+  const q=(document.getElementById("busca").value||"").toLowerCase();
+  // Se ainda não carregou nenhuma pasta, mostra como criar os cards
+  if(!TURMAS.length){
+    document.getElementById("grid").innerHTML=`<div style="grid-column:1/-1;background:#fff;border:2px dashed #cbd5e1;border-radius:18px;padding:32px;text-align:center"><h3>Nenhum card ainda</h3><p style="color:#64748b;margin:8px 0">Clique no botão verde <b>📁 Carregar pasta Carometro do Drive</b> acima.<br>Os cards serão criados sozinhos com o nome de cada pasta que tem dentro dela.<br>Ex: pasta <b>1A</b> vira o card <b>1A</b> • pasta <b>2º Ano B</b> vira o card <b>2º Ano B</b>.</p></div>`;
+    document.getElementById("statusGeral").textContent="Nenhuma pasta carregada ainda";
+    document.getElementById("totalFotos").textContent="0 foto(s)";
+    return;
+  }
+  const grid=document.getElementById("grid"); grid.innerHTML="";
+  let total=0;
+  TURMAS.forEach(t=>{
+    const lista=fotosPorTurma[t.id]||[]; total+=lista.length;
+    if(q && !t.nome.toLowerCase().includes(q) && !lista.some(a=>a.nome.toLowerCase().includes(q))) return;
+    const b=document.createElement("button"); b.className="card"+(lista.length?" conectado":""); b.onclick=()=>abrirTurma(t.id);
+    b.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="big">${lista.length?"📸":"📁"}</div><button onclick="event.stopPropagation();excluirTurma('${t.id}')" title="Excluir esta série" style="width:28px;height:28px;border-radius:9px;background:#fee2e2;color:#dc2626;font-size:14px;border:0;cursor:pointer;flex-shrink:0">🗑️</button></div><h3>${t.nome}</h3><div class="sub">Pasta: Carometro / ${t.nome}</div><div class="count">${lista.length?`📸 ${lista.length} foto(s) — clique para ver`:"📁 Clique para ver"}</div><div class="foot"><span>${lista.length?"Ver todos os alunos →":"Carregar pasta →"}</span><span>${lista.length?"✅":"📁"}</span></div>`;
+    grid.appendChild(b);
+  });
+  document.getElementById("statusGeral").textContent=total?"Fotos carregadas ✅ — é só clicar nos cards":"Nenhuma foto carregada ainda";
+  document.getElementById("totalFotos").textContent=total+" foto(s)";
+}
+function lerArquivoComoBase64(file){
+  return new Promise((res)=>{
+    const r=new FileReader();
+    r.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement("canvas"); const max=700; let w=img.width,h=img.height; if(w>max){ h=h*max/w; w=max; } c.width=w; c.height=h; c.getContext("2d").drawImage(img,0,0,w,h); res(c.toDataURL("image/jpeg",0.85)); }; img.onerror=()=>res(r.result); img.src=r.result; };
+    r.onerror=()=>res(null);
+    r.readAsDataURL(file);
+  });
+}
+async function carregar(ev, modo){
+  const files=ev.target.files;
+  logLinhas=[];
+  // Descobre as pastas pelo caminho: Carometro/1A/Raimunda -> pasta = "1A"
+  // Carometro/2º Ano B/Maria -> pasta = "2º Ano B"
+  const pastasEncontradas={}; // nome da pasta -> [arquivos]
+  for(const f of files){
+    const caminho=f.webkitRelativePath || f.name;
+    const partes=caminho.split("/");
+    // Se carregou a pasta Carometro: partes = [Carometro, 1A, Raimunda]
+    // Se carregou só a pasta 1A: partes = [1A, Raimunda]
+    let nomePasta=null;
+    if(partes.length>=3) nomePasta=partes[1];
+    else if(partes.length===2) nomePasta=partes[0];
+    else nomePasta="Sem pasta";
+    if(!pastasEncontradas[nomePasta]) pastasEncontradas[nomePasta]=[];
+    pastasEncontradas[nomePasta].push(f);
+  }
+  // CRIA OS CARDS DE ACORDO COM O NOME DA PASTA
+  for(const nomePasta of Object.keys(pastasEncontradas)){
+    let turma=TURMAS.find(x=>x.nome===nomePasta);
+    if(!turma){
+      turma={id:"t"+Date.now()+"_"+Math.random().toString(36).slice(2,6), nome:nomePasta, serie:nomePasta};
+      TURMAS.push(turma);
+    }
+  }
+  salvarTurmas();
+  // Agora carrega as fotos de cada pasta para o card dela
+  const porTurma={};
+  for(const nomePasta of Object.keys(pastasEncontradas)){
+    const turma=TURMAS.find(x=>x.nome===nomePasta);
+    if(!porTurma[turma.id]) porTurma[turma.id]=[];
+    for(const f of pastasEncontradas[nomePasta]){
+      if(!ehFoto(f)) continue;
+      const base64=await lerArquivoComoBase64(f);
+      porTurma[turma.id].push({nome:nomeBonito(f.name), arquivo:f.name, url:base64});
+    }
+  }
+  Object.keys(porTurma).forEach(id=>{
+    porTurma[id].sort((a,b)=>a.nome.localeCompare(b.nome));
+    const ja=fotosPorTurma[id]||[];
+    const nomesJa=new Set(ja.map(x=>x.nome));
+    const novas=porTurma[id].filter(x=>!nomesJa.has(x.nome));
+    fotosPorTurma[id]=[...ja, ...novas].sort((a,b)=>a.nome.localeCompare(b.nome));
+  });
+  const total=Object.values(porTurma).reduce((s,l)=>s+l.length,0);
+  render(); if(atualTurma) renderAlunos();
+  if(total) alert("Pronto! Criei "+Object.keys(pastasEncontradas).length+" card(s) a partir das pastas: "+Object.keys(pastasEncontradas).join(", ")+" — com "+total+" foto(s). Clique no card para ver.");
+  else alert("Não veio nenhuma foto. Verifique se escolheu a pasta Carometro.");
+  ev.target.value="";
+}
+
+// Carregar várias pastas: escolhe uma pasta, soma, pergunta se quer outra, escolhe outra...
+async function carregarVariasPastas(){
+  alert("Vou abrir a janela de pastas.\n\nEscolha a 1ª pasta e clique em Abrir. Depois vou perguntar se quer carregar outra pasta, até você dizer que acabou. Os cards vão somando, sem apagar os que já carregou.");
+  while(true){
+    const files = await new Promise((resolve)=>{
+      const inp = document.getElementById('inputVariasPastas');
+      inp.value = "";
+      inp.onchange = ()=>{ resolve(inp.files); };
+      inp.click();
+      // Se o usuário fechar a janela sem escolher nada, o onchange não dispara.
+      // Nesse caso ele pode clicar de novo no botão.
+    });
+    if(!files || !files.length) break;
+    // Reusa o mesmo processamento do carregar(), mas sem depender do evento
+    await processarArquivosLista(files);
+    const mais = confirm("Pasta carregada! ✅\n\nQuer carregar OUTRA pasta também?\n\nOK = escolher outra pasta\nCancelar = terminar");
+    if(!mais) break;
+  }
+  alert("Pronto! Terminei. Os cards foram criados com o nome de cada pasta que você escolheu.");
+}
+// Processa uma lista de arquivos (usado tanto pelo botão único quanto pelo de várias pastas)
+async function processarArquivosLista(files){
+  const pastasEncontradas={};
+  for(const f of files){
+    const caminho=f.webkitRelativePath || f.name;
+    const partes=caminho.split("/");
+    let nomePasta=null;
+    if(partes.length>=3) nomePasta=partes[1];
+    else if(partes.length===2) nomePasta=partes[0];
+    else nomePasta="Sem pasta";
+    if(!pastasEncontradas[nomePasta]) pastasEncontradas[nomePasta]=[];
+    pastasEncontradas[nomePasta].push(f);
+  }
+  for(const nomePasta of Object.keys(pastasEncontradas)){
+    let turma=TURMAS.find(x=>x.nome===nomePasta);
+    if(!turma){
+      turma={id:"t"+Date.now()+"_"+Math.random().toString(36).slice(2,6), nome:nomePasta, serie:nomePasta};
+      TURMAS.push(turma);
+    }
+  }
+  salvarTurmas();
+  const porTurma={};
+  for(const nomePasta of Object.keys(pastasEncontradas)){
+    const turma=TURMAS.find(x=>x.nome===nomePasta);
+    if(!porTurma[turma.id]) porTurma[turma.id]=[];
+    for(const f of pastasEncontradas[nomePasta]){
+      if(!ehFoto(f)) continue;
+      const base64=await lerArquivoComoBase64(f);
+      porTurma[turma.id].push({nome:nomeBonito(f.name), arquivo:f.name, url:base64});
+    }
+  }
+  Object.keys(porTurma).forEach(id=>{
+    porTurma[id].sort((a,b)=>a.nome.localeCompare(b.nome));
+    const ja=fotosPorTurma[id]||[];
+    const nomesJa=new Set(ja.map(x=>x.nome));
+    const novas=porTurma[id].filter(x=>!nomesJa.has(x.nome));
+    fotosPorTurma[id]=[...ja, ...novas].sort((a,b)=>a.nome.localeCompare(b.nome));
+  });
+  render(); if(atualTurma) renderAlunos();
+}
+function exportarBackup(){
+  const total=Object.values(fotosPorTurma).reduce((s,l)=>s+l.length,0);
+  if(!total){ alert("Carregue primeiro as fotos com o botão verde."); return; }
+  const dados={versao:"carometro-v-final", exportadoEm:new Date().toISOString(), fotosPorTurma};
+  const blob=new Blob([JSON.stringify(dados)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="backup-carometro-com-fotos.json"; a.click(); URL.revokeObjectURL(a.href);
+  alert("Backup salvo! Ele já vem com as "+total+" foto(s) dentro. Leve ele + esse HTML para o outro computador e clique em Importar backup lá.");
+}
+function importarBackup(ev){
+  const f=ev.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const dados=JSON.parse(r.result);
+      const novo=dados.fotosPorTurma || dados;
+      if(!novo || typeof novo!=="object") throw new Error("inválido");
+      fotosPorTurma=novo; render();
+      const total=Object.values(fotosPorTurma).reduce((s,l)=>s+l.length,0);
+      alert("Backup importado! "+total+" foto(s) apareceram aqui, sem precisar da pasta. Clique nos cards para ver.");
+    }catch(e){ alert("Não consegui ler esse backup. Use o arquivo backup-carometro-com-fotos.json."); }
+  };
+  r.readAsText(f); ev.target.value="";
+}
+function mostrarDiagnostico(){
+  const el=document.getElementById("debug"); el.style.display="block";
+  let total=0; let linhas=[];
+  TURMAS.forEach(tu=>{
+    const q=(fotosPorTurma[tu.id]||[]).length; total+=q;
+    if(q) linhas.push(tu.nome+": "+q+" foto(s)");
+  });
+  if(!total){ el.textContent="Ainda não carregou nenhuma foto.\nClique no botão verde e escolha a pasta Carometro no Drive."; return; }
+  el.textContent="📸 Quantidade de fotos carregadas:\n\n"+linhas.join("\n")+"\n\nTotal: "+total+" foto(s)";
+}
+function abrirTurma(id){
+  atualTurma=id;
+  const t=TURMAS.find(x=>x.id===id);
+  document.getElementById("mTurma").textContent="📸 Carômetro — "+t.nome;
+  document.getElementById("mInfo").textContent=t.serie;
+  document.getElementById("buscaAluno").value="";
+  document.getElementById("overlay").classList.add("open");
+  renderAlunos();
+}
+function fecharModal(){ document.getElementById("overlay").classList.remove("open"); render(); }
+function renderAlunos(){
+  const t=TURMAS.find(x=>x.id===atualTurma);
+  const lista=fotosPorTurma[atualTurma]||[];
+  const q=(document.getElementById("buscaAluno").value||"").toLowerCase();
+  const el=document.getElementById("mAlunos"); el.innerHTML="";
+  document.getElementById("mInfo").textContent=t.serie+" • "+lista.length+" aluno(s) • Pasta: Carometro / "+atualTurma;
+  const filtrada=lista.filter(a=>!q||a.nome.toLowerCase().includes(q));
+  if(!filtrada.length){ el.innerHTML=`<div style="grid-column:1/-1;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:16px;padding:28px;text-align:center">Nenhuma foto para esta turma ainda.<br>Carregue a pasta Carometro com o botão verde, ou importe o backup.</div>`; return; }
+  filtrada.forEach(a=>{ const d=document.createElement("div"); d.className="aluno"; d.innerHTML=`<img src="${a.url}" alt="${a.nome}"><b>${a.nome}</b><small>${t.nome} • ${t.serie}</small>`; el.appendChild(d); });
+}
+function imprimirTudo(){
+  const com=TURMAS.filter(t=>(fotosPorTurma[t.id]||[]).length);
+  if(!com.length){ alert("Carregue primeiro as fotos."); return; }
+  let corpo=""; com.forEach(t=>{ corpo+=`<div style="page-break-after:always"><h2 style="text-align:center;font-family:Arial">Carômetro — ${t.nome}</h2><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">`; (fotosPorTurma[t.id]||[]).forEach(a=>{ corpo+=`<div style="text-align:center;border:1px solid #ddd;border-radius:12px;padding:8px"><img src="${a.url}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px"><b style="display:block;font-size:13px;margin-top:6px">${a.nome}</b><small>${t.nome}</small></div>`; }); corpo+=`</div></div>`; });
+  const w=window.open("","_blank"); w.document.write(`<html><head><title>Carômetro</title></head><body><h1 style="text-align:center;font-family:Arial">Carômetro — Ensino Médio</h1>${corpo}<div style="text-align:center;margin:20px"><button onclick="window.print()" style="padding:14px 22px;font-size:16px;background:#2563eb;color:#fff;border:0;border-radius:10px;cursor:pointer">🖨️ Imprimir</button></div></body></html>`); w.document.close();
+}
+render();
+</script>
+</body></html>
