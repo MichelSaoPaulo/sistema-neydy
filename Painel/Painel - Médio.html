@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel dos Professores — Ensino Médio — Documentos | Coordenação</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#2563eb;--slate:#0f172a;--muted:#64748b;--bg:#eef2ff;--green:#059669;--amber:#d97706;--red:#dc2626}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(1000px 500px at 10% -10%,#c7d2fe 0%,transparent 60%),radial-gradient(900px 400px at 110% 0%,#fbcfe8 0%,transparent 55%),var(--bg);color:var(--slate);min-height:100vh}
+.wrap{max-width:1220px;margin:0 auto;padding:22px 18px 40px}
+.hero{background:linear-gradient(135deg,#1e3a8a,#4f46e5 55%,#7c3aed);color:#fff;border-radius:26px;padding:26px;box-shadow:0 20px 50px rgba(79,70,229,.35)}
+.hero h1{font-size:30px;margin:10px 0 6px}.hero p{opacity:.92;font-size:14px;max-width:760px;line-height:1.5}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.pill{background:#fff;color:#1e3a8a;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}
+.pill span{font-weight:400;color:var(--muted)}
+.toolbar{display:block;margin:18px 0}
+.toolbar input{flex:1;min-width:220px;padding:14px 16px;border:0;border-radius:999px;font-size:15px;outline:none;box-shadow:0 8px 24px rgba(15,23,42,.12)}
+button{cursor:pointer;border:0;font-family:inherit}
+.btn{padding:13px 18px;border-radius:999px;font-weight:800;font-size:14px}
+.btn-dark{background:#0f172a;color:#fff}.btn-blue{background:var(--blue);color:#fff}.btn-green{background:#16a34a;color:#fff}.btn-light{background:#fff;color:#0f172a;border:1px solid #e2e8f0}
+.legend{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:12px 14px;font-size:13px;box-shadow:0 8px 24px rgba(15,23,42,.08);margin-bottom:14px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:24px}.menu-circulos{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.menu-circulos{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(15,23,42,.08);cursor:pointer;border:3px solid transparent;text-align:left;width:100%;transition:.15s}
+.btn-trash{width:28px;height:28px;border-radius:9px;background:#fee2e2;color:#dc2626;font-size:14px;line-height:1;display:grid;place-items:center;flex-shrink:0;border:0;cursor:pointer}
+.btn-trash:hover{background:#fecaca}
+.card:hover{transform:translateY(-3px)}
+.card.verde{border-color:#86efac;background:#f0fdf4}.card.amarelo{border-color:#fcd34d;background:#fffbeb}.card.vermelho{border-color:#fca5a5;background:#fef2f2}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.avatar{width:52px;height:52px;border-radius:16px;background:#dbeafe;display:grid;place-items:center;font-size:24px;font-weight:800;color:#1e3a8a}
+.status{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.verde .status{background:#dcfce7;color:#166534}.amarelo .status{background:#fef3c7;color:#92400e}.vermelho .status{background:#fee2e2;color:#991b1b}
+.card h3{font-size:18px;margin:12px 0 2px}.card .mat{color:var(--muted);font-size:13px}
+.progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:12px 0 8px}.progress i{display:block;height:100%;border-radius:999px}
+.count{font-size:13px;font-weight:700}.sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.warn{margin-top:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:9px 11px;font-size:12px;font-weight:700;line-height:1.5}
+.warn.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.phone{margin-top:10px;font-size:13px}.phone b{color:#0f172a}
+.foot{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:var(--muted);font-weight:700}
+.panel{background:#fff;border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 10px 28px rgba(15,23,42,.08)}
+.panel h2{font-size:19px;margin-bottom:4px}.panel p{font-size:13px;color:var(--muted);line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row input,.row select{padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;flex:1;min-width:160px}
+.docs-list{margin-top:12px;display:grid;gap:8px}.doc-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:11px 12px;font-size:14px}.doc-item b{font-size:14px}.doc-item small{color:var(--muted)}
+/* POPUP 22H */
+.popup22{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.popup22.open{display:flex}
+.popup22-box{background:#fff;width:100%;max-width:460px;border-radius:24px;padding:26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.popup22-box h2{font-size:22px;margin:6px 0}
+.popup22-box p{font-size:14px;color:#475569;line-height:1.6;margin:10px 0}
+.popup22-box .big{font-size:34px}
+.popup22-btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.popup22-btns button{padding:14px;border-radius:14px;font-weight:800;font-size:15px;border:0;cursor:pointer}
+.btn-export22{background:#059669;color:#fff}
+.btn-later22{background:#eef2ff;color:#1e3a8a}
+.btn-close22{background:#f1f5f9;color:#0f172a}
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.overlay.open{display:flex}
+.modal{background:#fff;width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:24px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.modal h2{font-size:22px}.modal .mat{color:var(--muted);font-size:14px}
+.close{width:38px;height:38px;border-radius:999px;background:#f1f5f9;font-size:18px}
+.doc-row{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:13px;margin-top:10px}
+.doc-row input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:#059669}
+.doc-row .ok{color:#059669;font-weight:800;font-size:12px}.doc-row .pend{color:#dc2626;font-weight:800;font-size:12px}
+.prazo{font-size:12px;color:#475569;margin-top:4px}.prazo b{color:#0f172a}
+.badge-prazo{display:inline-block;margin-top:6px;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.vencido{background:#fee2e2;color:#991b1b}.perto{background:#fef3c7;color:#92400e}.longe{background:#dcfce7;color:#166534}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.wa{flex:1;min-width:220px;background:#16a34a;color:#fff;padding:15px;border-radius:14px;font-weight:800;font-size:14px}
+.edit{padding:12px 16px;border-radius:12px;background:#eef2ff;color:#1e3a8a;font-weight:800}
+.small{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+.footer{max-width:1220px;margin:0 auto;padding:0 18px 30px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+
+/* --- Menus em círculos --- */
+.menu-circulos{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:16px 0 6px;width:100%}
+.circ-btn{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:12px 8px 10px;width:100%;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(15,23,42,.06);transition:.15s}
+.circ-btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,23,42,.12)}
+.circ-ico{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}
+.circ-txt{font-size:12px;font-weight:700;line-height:1.25;text-align:center;color:#0f172a}
+.circ-sub{font-size:10.5px;color:#64748b;line-height:1.2;text-align:center}
+.legenda-circulos{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0 4px;padding:12px;background:#f8fafc;border-radius:16px}
+.leg-item{display:flex;align-items:center;gap:8px}
+.leg-bola{width:34px;height:34px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 -3px 6px rgba(0,0,0,.15)}
+.leg-item b{font-size:12.5px;display:block;line-height:1.2}
+.leg-item span{font-size:11px;color:#64748b;display:block;line-height:1.2}
+.alerta-linha{text-align:center;font-size:12px;color:#64748b;margin:4px 0 0}
+@media(max-width:560px){.circ-btn{width:104px}.circ-ico{width:56px;height:56px;font-size:25px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">🏫 E.E. Prof. Neydy de Campos Melges • Coordenação • Ensino Médio</span>
+    <h1>Painel dos Professores — Ensino Médio — Documentos</h1>
+    <p>Clique no card do professor para ver tudo que ele tem que entregar. Marque o que já foi entregue. O card muda de cor sozinho: <b>vermelho</b> = pendente, <b>amarelo</b> = entregou a maioria, <b>verde</b> = entregou tudo.</p>
+    <div class="pills">
+      <div class="pill">👩‍🏫 <span id="totalProf">30 professores</span></div>
+      <div class="pill">📄 <span id="totalDoc">— documentos</span></div>
+      <div class="pill">✅ <span id="resumo">—</span></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="menu-circulos">
+      <button class="circ-btn" onclick="abrirGerenciarDocs()"><span class="circ-ico" style="background:#0f172a">📄</span><span class="circ-txt">Gerenciar documentos</span><span class="circ-sub">Documentos e prazos</span></button>
+      <button class="circ-btn" onclick="adicionarProfessor()"><span class="circ-ico" style="background:#2563eb">➕</span><span class="circ-txt">Adicionar professor</span><span class="circ-sub">Novo professor</span></button>
+      <button class="circ-btn" onclick="gerarRelatorioEntrega()"><span class="circ-ico" style="background:#059669">📊</span><span class="circ-txt">Relatório de entrega</span><span class="circ-sub">Entrega / Prazos</span></button>
+      <button class="circ-btn" onclick="gerarTodosIndividuais()"><span class="circ-ico" style="background:#2563eb">📄</span><span class="circ-txt">Termos individuais</span><span class="circ-sub">1 por professor • 2 vias</span></button>
+      <button class="circ-btn" onclick="gerarComprovantesTodosEntregues()"><span class="circ-ico" style="background:#059669">✅</span><span class="circ-txt">Comprovantes</span><span class="circ-sub">Quem entregou tudo</span></button>
+      <button class="circ-btn" onclick="gerarRelatorioPendentes()"><span class="circ-ico" style="background:#7c3aed">⚠️</span><span class="circ-txt">Quem não entregou</span><span class="circ-sub">Pendências / vencidos</span></button>
+    </div>
+  </div>
+
+  <div style="background:#f8fafc;border:1px solid #0f172a;border-radius:16px;padding:14px 16px;margin:6px 0 14px;font-size:13px;line-height:1.65">
+  <b>📚 FUNDAMENTAÇÃO — POR QUE A ENTREGA DOS DOCUMENTOS IMPORTA</b><br>
+  <b>Lei nº 9.394/1996 (LDB), art. 13, II:</b> incumbe aos docentes <i>“elaborar e cumprir plano de trabalho, segundo a proposta pedagógica do estabelecimento de ensino”</i>.<br>
+  <b>Resolução SEDUC nº 53, de 29-06-2022, art. 4º, I, II e IV:</b> cabe ao Coordenador de Gestão Pedagógica <i>planejar, acompanhar e avaliar os processos de ensinar e aprender</i>, orientar o trabalho dos docentes e apoiar a análise de indicadores.<br>
+  A lista de documentos e os prazos são definidos pela equipe gestora da escola, com base na proposta pedagógica e no Regimento Escolar. Esta mesma fundamentação aparece dentro de todos os termos, relatórios e comprovantes gerados neste painel.
+  </div>
+    <div class="legenda-circulos">
+    <div class="leg-item"><span class="leg-bola" style="background:#dc2626"></span><div><b>Vermelho</b><span>Tem pendência / menos da metade</span></div></div>
+    <div class="leg-item"><span class="leg-bola" style="background:#eab308"></span><div><b>Amarelo</b><span>Entregou a maioria (50% ou mais)</span></div></div>
+    <div class="leg-item"><span class="leg-bola" style="background:#16a34a"></span><div><b>Verde</b><span>Entregou tudo</span></div></div>
+  </div>
+  <p class="alerta-linha">⚠️ <b>Alerta de prazo:</b> quando faltar 7 dias ou menos para o prazo, aparece aviso no card</p>
+  </div>
+
+  <div id="gerenciarDocs" class="panel" style="display:none">
+    <h2>📄 Documentos que os professores devem entregar</h2>
+    <p>Cadastre aqui quais documentos serão necessários e o prazo de cada um. Pode mudar quando quiser — a lista vale para todos os professores. O campo de prazo é a data limite de entrega.</p>
+    <div class="row">
+      <input id="novoDocNome" placeholder="Ex: Plano de Ensino Anual">
+      <input id="novoDocPrazo" type="date">
+      <button class="btn btn-blue" onclick="adicionarDocumento()">+ Adicionar documento</button>
+    </div>
+    <div id="listaDocs" class="docs-list"></div>
+    <div class="row"><button class="btn btn-light" onclick="fecharGerenciarDocs()">Fechar</button></div>
+  </div>
+
+  <div id="grid" class="grid"></div>
+</div>
+
+  <div class="panel" style="background:#f0fdf4;border:2px solid #86efac">
+    <h2>💾 Salvar seus dados — não perca nada</h2>
+    <p><b>Backup:</b> clique em <b>Exportar backup</b> e salve o arquivo na pasta <b>2027 / Painel</b>, no <b>Google Drive</b>, no <b>e-mail</b> ou no <b>pen drive</b>. Se apagar o cache, clique em <b>Importar backup</b> e recupera tudo.</p>
+    <div class="row">
+      <button class="btn btn-green" onclick="exportarBackup()">⬇️ Exportar backup (salvar arquivo)</button>
+      <button class="btn btn-blue" onclick="document.getElementById('inputBackup').click()">⬆️ Importar backup (recuperar tudo)</button>
+      <input type="file" id="inputBackup" accept=".json,application/json" style="display:none" onchange="importarBackup(event)">
+      <button class="btn btn-light" onclick="abrirPopup22()">🔔 Testar lembrete das 22h</button>
+    </div>
+    <p style="font-size:12px;color:#065f46;margin-top:10px">Dica: exporte o backup toda sexta-feira. O lembrete das 22h aparece todo dia.</p>
+  </div>
+<div class="footer"><span>Desenvolvido por <b>Professor Michel, Raquel e Tamires</b></span><span>Salvo automaticamente neste navegador / computador</span></div>
+
+<!-- MODAL DO PROFESSOR -->
+<div id="overlay" class="overlay" onclick="if(event.target===this) fecharModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2 id="mNome">Professor</h2><div class="mat" id="mMat">—</div><div class="small" id="mInfo"></div></div>
+      <button class="close" onclick="fecharModal()">✕</button>
+    </div>
+    <div id="mDocs"></div>
+    <div class="actions">
+      <button class="wa" id="btnWa" onclick="chamarZap()">💬 Chamar no WhatsApp com o que falta + prazos</button>
+      <button class="wa" style="background:#2563eb" onclick="gerarCienciaIndividual(atualId)">📄 Gerar Termo de Ciência INDIVIDUAL deste professor (2 vias)</button>
+      <button class="wa" style="background:#dc2626" onclick="gerarSegundoDocumento(atualId)">⚠️ Gerar 2º documento — prazo NÃO cumprido (com Diretora)</button>
+      <button class="wa" style="background:#059669" onclick="gerarComprovanteEntregue(atualId)">✅ Gerar documento de TUDO ENTREGUE para entregar ao professor</button>
+      <button class="wa" style="background:#7c3aed" onclick="gerarRelatorioEntrega(atualId)">📊 Relatório de entrega deste professor</button>
+      <button class="edit" onclick="editarProfessorAtual()">✏️ Editar nome / celular</button>
+    </div>
+    <p class="small" id="mAviso">Se o professor ainda não tiver celular cadastrado, cadastre primeiro para o botão do WhatsApp funcionar. A mensagem já sai pronta com os documentos que faltam e os prazos de cada um.</p>
+  </div>
+</div>
+
+<!-- POPUP 22H -->
+<div id="popup22" class="popup22"><div class="popup22-box"><div class="big">💾⏰</div><h2>Já são 22h!</h2><p><b>Vamos salvar seus dados de hoje?</b><br>Exporte o backup agora e guarde na pasta <b>2027 / Painel</b>, no <b>Google Drive</b> ou no <b>pen drive</b>.</p><div class="popup22-btns"><button class="btn-export22" onclick="exportarBackupDoPopup()">⬇️ Exportar backup agora</button><button class="btn-later22" onclick="lembrarMaisTarde22()">Lembrar em 30 minutos</button><button class="btn-close22" onclick="fecharPopup22Hoje()">Já exportei hoje / não lembrar mais hoje</button></div></div></div>
+
+<script>
+const KEY="neyde_painel_professores_v3_ensino_medio";
+let state;
+try{ state=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ state=null; }
+if(!state){
+  const docs=[
+    {id:"d1",nome:"Plano de Ensino Anual",prazo:"2027-02-07"},
+    {id:"d2",nome:"Plano de Ensino do 1º Bimestre",prazo:"2027-02-14"},
+    {id:"d3",nome:"Antecipação dos Planos com Ciência Assinada",prazo:"2027-02-21"},
+    {id:"d4",nome:"Calendário de Provas / Conteúdos para Elizabete",prazo:"2027-02-28"},
+    {id:"d5",nome:"Diagnóstico Inicial da Turma",prazo:"2027-03-07"},
+    {id:"d6",nome:"Projeto de TCC - Proposta (3º ano)",prazo:"2027-03-14"},
+    {id:"d7",nome:"Lista de Recuperação / Reforço",prazo:"2027-03-21"},
+    {id:"d8",nome:"Frequência e Notas - Fechamento do Bimestre",prazo:"2027-03-28"},
+    {id:"d9",nome:"Relatório de Alunos com Dificuldade / Termo",prazo:"2027-04-04"},
+    {id:"d10",nome:"Relatório de Estágio / Contato com Empresa",prazo:"2027-04-11"},
+  ];
+  const profs=[]; // começa vazio - você cadastra um a um
+  state={docs,profs};
+  salvar();
+}
+function salvar(){ localStorage.setItem(KEY,JSON.stringify(state)); }
+function fmtData(iso){ if(!iso) return "Sem prazo"; const [a,m,d]=iso.split("-"); return d+"/"+m+"/"+a; }
+function diasPara(iso){ if(!iso) return 999; const hoje=new Date(); hoje.setHours(0,0,0,0); const p=new Date(iso+"T00:00:00"); return Math.round((p-hoje)/(1000*60*60*24)); }
+function statusProf(p){
+  const total=state.docs.length; if(total===0) return {classe:"amarelo",label:"Sem documentos",n:0,total};
+  const n=state.docs.filter(d=>p.entregues && p.entregues[d.id]).length;
+  if(n===total) return {classe:"verde",label:"Tudo entregue",n,total};
+  if(n>=total/2) return {classe:"amarelo",label:"Entregou a maioria",n,total};
+  return {classe:"vermelho",label:"Pendente",n,total};
+}
+function alertaProf(p){
+  // próximo prazo pendente
+  const pend=state.docs.filter(d=>!(p.entregues&&p.entregues[d.id])&&d.prazo).sort((a,b)=>a.prazo.localeCompare(b.prazo));
+  if(!pend.length) return {txt:"✅ Nenhum documento pendente. Tudo em dia!",classe:"ok"};
+  const prox=pend[0]; const dias=diasPara(prox.prazo);
+  if(dias<0) return {txt:"🚨 ATENÇÃO: "+prox.nome+" está VENCIDO há "+Math.abs(dias)+" dia(s) — prazo era "+fmtData(prox.prazo),classe:""};
+  if(dias<=7) return {txt:"⚠️ PRAZO FINDANDO: "+prox.nome+" vence em "+dias+" dia(s) — "+fmtData(prox.prazo)+". Faltam "+pend.length+" documento(s).",classe:""};
+  return {txt:"⏰ Próximo prazo: "+prox.nome+" — "+fmtData(prox.prazo)+" (faltam "+dias+" dias). Faltam "+pend.length+" documento(s).",classe:"ok"};
+}
+function render(){
+  const q="";
+  const grid=document.getElementById("grid"); grid.innerHTML="";
+  if(!state.profs.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;background:#fff;border:2px dashed #cbd5e1;border-radius:18px;padding:32px;text-align:center"><div style="font-size:40px">👩‍🏫</div><h3 style="font-size:19px;margin:10px 0 6px">Nenhum professor cadastrado ainda</h3><p style="color:#64748b;font-size:14px;line-height:1.6">Clique em <b>➕ Adicionar professor</b> lá em cima e cadastre um por um.</p><button onclick="adicionarProfessor()" style="margin-top:16px;padding:13px 20px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-weight:800;font-size:14px;cursor:pointer">➕ Cadastrar primeiro professor</button></div>`;
+  }
+  let totalEnt=0,totalPoss=0;
+  state.profs.forEach(p=>{
+    if(q && !(p.nome+" "+p.materia+" "+p.celular).toLowerCase().includes(q)) return;
+    const st=statusProf(p); totalEnt+=st.n; totalPoss+=st.total;
+    const al=alertaProf(p);
+    const perc=st.total?Math.round(st.n/st.total*100):0;
+    const corBarra=st.classe==="verde"?"#16a34a":st.classe==="amarelo"?"#eab308":"#dc2626";
+    const b=document.createElement("button"); b.className="card "+st.classe; b.onclick=()=>abrirProfessor(p.id);
+    b.innerHTML=`
+      <div class="card-top"><div class="avatar">${(p.nome||"?").trim().charAt(0).toUpperCase()}</div><div style="display:flex;gap:6px;align-items:center"><span class="status">${st.label}</span><button class="btn-trash" title="Excluir professor" onclick="event.stopPropagation();excluirProfessor('${p.id}')">🗑️</button></div></div>
+      <h3>${esc(p.nome)}</h3><div class="mat">${esc(p.materia||"")}</div>
+      <div class="progress"><i style="width:${perc}%;background:${corBarra}"></i></div>
+      <div class="count">${st.n} de ${st.total} documentos entregues • ${perc}%</div>
+      <div class="phone">📚 ATPC: ${(function(){const _a=atpcNums(p); return _a.total?(_a.total+" total • "+_a.presencial+" presencial • "+_a.efap+" EFAP • "+_a.multiplica+" Multiplica"):"não informado — clique e cadastre";})()}</div>
+      <div class="phone">📱 ${p.celular?esc(p.celular):"<i style='color:#dc2626;font-weight:700'>Cadastrar celular — clique e edite</i>"}</div>
+      <div class="warn ${al.classe}">${esc(al.txt)}</div>
+      <div class="foot"><span>Clique para ver os documentos →</span><span>✏️ Editar</span></div>`;
+    grid.appendChild(b);
+  });
+  document.getElementById("totalProf").textContent=state.profs.length+" professores";
+  document.getElementById("totalDoc").textContent=state.docs.length+" documentos para entregar";
+  document.getElementById("resumo").textContent=totalEnt+" de "+totalPoss+" entregas feitas";
+  renderDocsAdmin();
+}
+function renderDocsAdmin(){
+  const el=document.getElementById("listaDocs"); el.innerHTML="";
+  if(!state.docs.length){ el.innerHTML="<p style='color:#64748b;font-size:13px'>Nenhum documento cadastrado. Adicione acima.</p>"; return; }
+  state.docs.forEach((d,idx)=>{
+    const div=document.createElement("div"); div.className="doc-item";
+    const dias=diasPara(d.prazo);
+    let sel=dias<0?"🚨 Vencido":dias<=7?"⚠️ Vence em "+dias+" dias":"✅ "+dias+" dias para o prazo";
+    div.innerHTML=`<div><b>${esc(d.nome)}</b><br><small>Prazo: ${fmtData(d.prazo)} • ${sel}</small></div><div><button class="edit" onclick="editarDocumento('${d.id}')">✏️ Editar</button> <button class="edit" style="color:#dc2626" onclick="excluirDocumento('${d.id}')">🗑️ Excluir</button></div>`;
+    el.appendChild(div);
+  });
+}
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function abrirGerenciarDocs(){ document.getElementById("gerenciarDocs").style.display="block"; document.getElementById("gerenciarDocs").scrollIntoView({behavior:"smooth"}); }
+function fecharGerenciarDocs(){ document.getElementById("gerenciarDocs").style.display="none"; }
+function adicionarDocumento(){
+  const nome=document.getElementById("novoDocNome").value.trim();
+  const prazo=document.getElementById("novoDocPrazo").value;
+  if(!nome){ alert("Escreva o nome do documento."); return; }
+  if(!prazo){ alert("Escolha o prazo do documento."); return; }
+  state.docs.push({id:"d"+Date.now(),nome,prazo}); salvar();
+  document.getElementById("novoDocNome").value=""; document.getElementById("novoDocPrazo").value="";
+  render(); alert("Documento adicionado! Agora ele aparece para todos os 30 professores.");
+}
+function editarDocumento(id){
+  const d=state.docs.find(x=>x.id===id); if(!d) return;
+  const nome=prompt("Nome do documento:",d.nome); if(nome===null) return;
+  const prazo=prompt("Prazo (AAAA-MM-DD):",d.prazo); if(prazo===null) return;
+  d.nome=nome.trim()||d.nome; d.prazo=prazo.trim()||d.prazo; salvar(); render();
+}
+function excluirDocumento(id){
+  const d=state.docs.find(x=>x.id===id);
+  if(!confirm("Excluir '"+d.nome+"' para todos os professores?")) return;
+  state.docs=state.docs.filter(x=>x.id!==id); salvar(); render();
+}
+function adicionarProfessor(){
+  const nome=prompt("Nome do professor:"); if(!nome) return;
+  const materia=prompt("Matéria:", ""); const celular=prompt("Celular com DDD (ex: 11999998888):","");
+  const aulasRegencia=parseInt(prompt("ATPC — Quantas AULAS COM ALUNOS ele tem por semana? (0 se não souber ainda)","0"),10)||0;
+  const qtdMult=parseInt(prompt("ATPC 2026 — QUANTOS são MULTIPLICA SP ou CURSO ESCOLA DE GESTÃO? Digite o número.\nEx: 2 (se participa)  •  0 (se não participa)\n\nConta: Presencial = Total - Multiplica. (EFAP fora da conta — todo mundo faz.)","2"),10)||0;
+  state.profs.push({id:"p"+Date.now(),nome:nome.trim(),materia:(materia||"").trim(),celular:(celular||"").trim(),entregues:{},aulasRegencia,fazMultiplica:qtdMult>0,fazEfap:false,_atpcNumerico:true,atpcTotal:0,atpcEfap:0,atpcMultiplica:qtdMult}); salvar(); render();
+}
+let atualId=null;
+// Tabela SEDUC nº 55/2022, Anexo I — aulas com alunos (regência) -> ATPC total (caráter formativo).
+// Ex.: 20 aulas com alunos -> 5 ATPC; 32 aulas -> 7 ATPC; 16 aulas -> 3 ATPC.
+// Tabela 2026 — Anexo I do Documento Orientador ATPC e ATPL/APD 2026 (EFAPE), com base na Res. SEDUC 105/2024.
+// Aula de 50 minutos. Ex.: 20 aulas com alunos -> 3 ATPC no total (não 5 como na tabela antiga de 45 min).
+// 32 aulas -> 5 ATPC; 36 aulas -> 5 ATPC. Multiplica SP ou Escola de Gestão ocupam 2 desses ATPC.
+// ATPL/APD 2026 (Anexo I): total de ATPL por aulas com alunos. Ex.: 20 aulas -> 7 ATPL.
+// Dentro desses 7, 2 são Planejamento de Aula EFAPE (TODO MUNDO faz) e o resto é livre do professor.
+const TABELA_ATPL_POR_AULAS={1:0,2:0,3:0,4:1,5:1,6:1,7:1,8:2,9:3,10:3,11:3,12:4,13:5,14:5,15:5,16:5,17:6,18:6,19:6,20:7,21:8,22:8,23:8,24:9,25:9,26:9,27:9,28:10,29:11,30:11,31:11,32:11,33:11,34:11,35:11,36:11};
+const TABELA_ATPC_POR_AULAS={1:1,2:1,3:1,4:1,5:2,6:2,7:2,8:2,9:2,10:2,11:2,12:2,13:2,14:2,15:2,16:3,17:3,18:3,19:3,20:3,21:3,22:3,23:3,24:3,25:4,26:4,27:4,28:4,29:4,30:4,31:4,32:5,33:5,34:5,35:5,36:5};
+function atpcPorAulas(reg){
+  reg=Math.max(0, parseInt(reg||0,10)||0);
+  if(!reg) return 0;
+  if(TABELA_ATPC_POR_AULAS[reg]) return TABELA_ATPC_POR_AULAS[reg];
+  if(reg>36) return 5;
+  if(reg<=4) return 1; if(reg<=15) return 2; if(reg<=24) return 3; if(reg<=31) return 4; return 5;
+}
+function atpcNums(pr){
+  const aulas=Math.max(0, parseInt(pr.aulasRegencia||0,10)||0);
+  const fazMult = !!(pr.fazMultiplica);
+  // REGRA FINAL (2026, sem EFAP na conta):
+  // Como TODO MUNDO faz EFAP, a EFAP NÃO entra na conta de ninguém.
+  // Só conta o que muda de um professor para o outro:
+  //   ATPC presencial = Total ATPC (tabela 2026) - Multiplica / Escola de Gestão.
+  // ATPL continua só como total de referência, sem descontar EFAP.
+  if(aulas>0){
+    const total=atpcPorAulas(aulas);
+    const atplTotal=TABELA_ATPL_POR_AULAS[aulas] ?? 0;
+    let multiplica;
+    if(pr._atpcNumerico){ multiplica=Math.max(0, parseInt(pr.atpcMultiplica||0,10)||0); }
+    else { multiplica=fazMult?2:0; }
+    const presencial=Math.max(0, total-multiplica);
+    return {total, efap:0, multiplica, presencial, aulas, atplTotal, atplLivre:atplTotal, automatico:true, fazMultiplica:fazMult, fazEfap:false, regra:"2026-sem-EFAP"};
+  }
+  const total=Math.max(0, parseInt(pr.atpcTotal||0,10)||0);
+  const mult=Math.max(0, parseInt(pr.atpcMultiplica||0,10)||0);
+  const presencial=Math.max(0, total-mult);
+  return {total, efap:0, multiplica:mult, presencial, aulas:0, atplTotal:0, atplLivre:0, automatico:false, fazMultiplica:fazMult, regra:"2026-sem-EFAP"};
+}
+function atpcHTML(pr){
+  const a=atpcNums(pr);
+  if(!a.total) return `<div style="border:1px dashed #94a3b8;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.6;background:#f8fafc"><b>📚 ATPC:</b> não informado para este professor. Cadastre no card dele: quantas <b>aulas com alunos</b> ele tem e se faz <b>Multiplica</b> — o painel calcula o resto pela tabela da SEDUC.</div>`;
+  const fonte=a.automatico?`<br><span style="color:#475569;font-size:12px">Fonte 2026: Documento Orientador ATPC e ATPL/APD 2026, Anexo I, Res. SEDUC 105/2024 — ${a.aulas} aulas com alunos (50 min) → ${a.total} ATPC. Presencial = Total − Multiplica / Escola de Gestão. EFAP fora da conta (todo mundo faz).</span>`:`<br><span style="color:#475569;font-size:12px">Cálculo manual (sem aulas com alunos informadas).</span>`;
+  return `<div style="border:1px solid #1e3a8a;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.7;background:#eef2ff">
+  <b>📚 ATPC — ${esc(pr.nome)}</b><br>
+  ${a.aulas?`Aulas com alunos: <b>${a.aulas}</b> &nbsp;•&nbsp; `:``}📘 <b>ATPC: Total ${a.total}</b> = Presencial na UE <b>${a.presencial}</b> + Multiplica / Escola de Gestão <b>${a.multiplica}</b> ${a.fazMultiplica?"(faz)":"(não faz)"}<br>📗 <b>ATPL/APD: Total ${a.atplTotal}</b> (EFAP fora da conta — todo mundo faz)<br>
+  <b>ATPC Presencial (UE): ${a.presencial}</b> &nbsp; <span style="color:#475569">Cálculo: ${a.total} (total) − ${a.efap} (EFAP) − ${a.multiplica} (Multiplica) = <b>${a.presencial}</b></span>${fonte}
+  </div>`;
+}
+function editarATPCAtual(){
+  const pr=state.profs.find(x=>x.id===atualId); if(!pr) return;
+  const a=atpcNums(pr);
+  const aulas=prompt("ATPC — Quantas AULAS COM ALUNOS ele tem por semana?\nEx: 20\n(O painel calcula o total de ATPC pela tabela da SEDUC 55/2022. Digite 0 para informar o total manualmente.)", String(pr.aulasRegencia||0)); if(aulas===null) return;
+  const aulasNum=Math.max(0, parseInt(aulas,10)||0);
+  const multQtd=prompt("ATPC 2026 — QUANTOS são MULTIPLICA SP ou CURSO ESCOLA DE GESTÃO? Digite o número.\nEx: 2 (se participa) • 0 (se não participa)\nConta: Presencial = Total - Multiplica. (EFAP fora da conta.)", String(pr._atpcNumerico? (pr.atpcMultiplica||0) : (atpcNums(pr).multiplica))); if(multQtd===null) return;
+  pr.atpcMultiplica=Math.max(0, parseInt(multQtd,10)||0);
+  pr.atpcEfap=0;
+  pr.fazEfap=false;
+  pr.fazMultiplica=pr.atpcMultiplica>0;
+  pr._atpcNumerico=true;
+  if(aulasNum>0){
+    pr.aulasRegencia=aulasNum;
+    pr.atpcTotal=0; pr.atpcEfap=0; pr.atpcMultiplica=0;
+    const calc=atpcNums(pr);
+    alert("Calculado pela tabela 2026 (Res. SEDUC 105/2024, aula de 50 min):\n" + aulasNum + " aulas com alunos\n\nATPC: Total " + calc.total + " = Presencial " + calc.presencial + " + Multiplica " + calc.multiplica + "\nATPL: Total " + calc.atplTotal + "\n\nEFAP fora da conta (todo mundo faz).");
+  } else {
+    pr.aulasRegencia=0;
+    const total=prompt("ATPC — Total manual:", String(a.total)); if(total===null) return;
+    const efap=prompt("ATPC — Quantos são EFAP:", String(a.efap)); if(efap===null) return;
+    const mult=prompt("ATPC — Quantos são Multiplica:", String(a.multiplica)); if(mult===null) return;
+    pr.atpcTotal=Math.max(0, parseInt(total,10)||0);
+    pr.atpcEfap=0;
+    pr.atpcMultiplica=Math.max(0, parseInt(mult,10)||0);
+    pr._atpcNumerico=true;
+  }
+  salvar(); render(); abrirProfessor(atualId);
+}
+function abrirProfessor(id){
+  atualId=id; const p=state.profs.find(x=>x.id===id); if(!p) return;
+  document.getElementById("mNome").textContent=p.nome;
+  document.getElementById("mMat").textContent=p.materia||"";
+  const st=statusProf(p);
+  document.getElementById("mInfo").textContent="📱 "+(p.celular||"Celular ainda não cadastrado")+" • "+st.n+" de "+st.total+" documentos entregues";
+  const box=document.getElementById("mDocs"); box.innerHTML=atpcHTML(p)+`<div style="margin:0 0 12px"><button onclick="editarATPCAtual()" style="padding:10px 14px;border-radius:12px;background:#1e3a8a;color:#fff;font-weight:800;font-size:13px;border:0;cursor:pointer">📚 Editar ATPC deste professor</button></div>`;
+  if(!state.docs.length){ box.innerHTML="<p class='small'>Nenhum documento cadastrado. Clique em Gerenciar documentos e prazos para cadastrar.</p>"; }
+  state.docs.forEach(d=>{
+    const entregue=!!(p.entregues&&p.entregues[d.id]);
+    const dias=diasPara(d.prazo);
+    let badge="",bcls="longe";
+    if(!entregue){ if(dias<0){badge="🚨 VENCIDO há "+Math.abs(dias)+" dia(s)";bcls="vencido";} else if(dias<=7){badge="⚠️ VENCE EM "+dias+" DIA(S) — PRAZO FINDANDO";bcls="perto";} else {badge="⏰ Faltam "+dias+" dias";} }
+    const row=document.createElement("div"); row.className="doc-row";
+    row.innerHTML=`<input type="checkbox" ${entregue?"checked":""} onchange="toggleDoc('${p.id}','${d.id}',this.checked)">
+    <div style="flex:1"><b>${esc(d.nome)}</b> <span class="${entregue?"ok":"pend"}">${entregue?"✅ ENTREGUE":"❌ PENDENTE"}</span>
+    <div class="prazo">Prazo: <b>${fmtData(d.prazo)}</b></div>
+    ${!entregue?`<span class="badge-prazo ${bcls}">${badge}</span>`:""}</div>`;
+    box.appendChild(row);
+  });
+  document.getElementById("overlay").classList.add("open");
+}
+function fecharModal(){ document.getElementById("overlay").classList.remove("open"); }
+function toggleDoc(pid,did,ok){
+  const p=state.profs.find(x=>x.id===pid); if(!p) return;
+  if(!p.entregues) p.entregues={}; p.entregues[did]=ok; salvar(); render(); abrirProfessor(pid);
+}
+function editarProfessorAtual(){
+  const p=state.profs.find(x=>x.id===atualId); if(!p) return;
+  const nome=prompt("Nome do professor:",p.nome); if(nome===null) return;
+  const materia=prompt("Matéria:",p.materia||""); if(materia===null) return;
+  const celular=prompt("Celular com DDD (só números, ex: 11999998888):",p.celular||""); if(celular===null) return;
+  p.nome=nome.trim()||p.nome; p.materia=materia.trim(); p.celular=celular.trim().replace(/\D/g,""); salvar(); render(); abrirProfessor(atualId);
+}
+function chamarZap(){
+  const p=state.profs.find(x=>x.id===atualId); if(!p) return;
+  if(!p.celular){ alert("Cadastre o celular do professor primeiro. Clique em 'Editar nome / celular'."); editarProfessorAtual(); return; }
+  const pend=state.docs.filter(d=>!(p.entregues&&p.entregues[d.id]));
+  let msg="";
+  if(pend.length===0){
+    msg="Olá, "+p.nome+"! ✅ Parabéns! Você entregou todos os documentos para a coordenação. Obrigado!";
+  } else {
+    msg="Olá, "+p.nome+"! Tudo bem? Sou da coordenação da E.E. Prof. Neydy de Campos Melges.\n\n";
+    msg+="Faltam "+pend.length+" documento(s) para você entregar:\n\n";
+    pend.forEach((d,i)=>{
+      const dias=diasPara(d.prazo);
+      let aviso=dias<0?"🚨 VENCIDO há "+Math.abs(dias)+" dia(s)":dias<=7?"⚠️ VENCE EM "+dias+" DIA(S)":"⏰ Faltam "+dias+" dias";
+      msg+=(i+1)+". "+d.nome+" — Prazo: "+fmtData(d.prazo)+" ("+aviso+")\n";
+    });
+    msg+="\nPode me enviar assim que possível? Qualquer dúvida me chama aqui. Obrigado!";
+  }
+  const num=p.celular.replace(/\D/g,"");
+  const fone=num.startsWith("55")?num:"55"+num;
+  window.open("https://wa.me/"+fone+"?text="+encodeURIComponent(msg),"_blank");
+}
+/* ===== TODOS OS DOCUMENTOS / RELATÓRIOS / BACKUP ===== */
+function abrirJanela(titulo, corpo, corBtn){
+  const w=window.open("","_blank");
+  w.document.write(`<html><head><title>${titulo}</title><style>body{font-family:Arial,sans-serif;padding:16px} @media print{.no-print{display:none}} table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;border:1px solid #999} th{background:#eef2ff}</style></head><body>${corpo}<div class="no-print" style="text-align:center;margin:20px"><button onclick="window.print()" style="padding:14px 22px;font-size:16px;background:${corBtn||"#2563eb"};color:#fff;border:0;border-radius:10px;cursor:pointer">🖨️ Imprimir / Salvar em PDF</button> <button onclick="window.close()" style="padding:14px 22px;font-size:16px">Fechar</button></div></body></html>`); w.document.close();
+}
+function cabecalhoDoc(titulo){ return `<p style="text-align:center"><b>E.E. PROF. NEYDY DE CAMPOS MELGES</b><br>Coordenação Pedagógica — Ensino Médio<br>2027</p><h2 style="text-align:center;margin:14px 0">${titulo}</h2>`; }
+function termoIndividualHTML(p){
+  const hoje=new Date().toLocaleDateString("pt-BR");
+  let linhas=state.docs.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.nome)}</td><td style="text-align:center">${fmtData(d.prazo)}</td><td style="text-align:center">☐ Entregue &nbsp; ☐ Pendente</td></tr>`).join("");
+  if(!linhas) linhas=`<tr><td colspan="4">Nenhum documento cadastrado.</td></tr>`;
+  return `<div style="font-family:Arial,sans-serif;line-height:1.5">${cabecalhoDoc("TERMO DE CIÊNCIA INDIVIDUAL — ENTREGA DE DOCUMENTOS PEDAGÓGICOS")}
+  <p style="text-align:center;background:#eef2ff;border:1px solid #999;padding:10px"><b>Professor(a): ${esc(p.nome)}</b> | Matéria: ${esc(p.materia||"—")} | Celular: ${esc(p.celular||"—")}</p>
+  <p>Eu, <b>${esc(p.nome)}</b>, <b>DECLARO TER CIÊNCIA</b> de que devo elaborar e entregar à Coordenação os documentos abaixo, nos prazos estabelecidos, conforme a Proposta Pedagógica / PPP.</p>
+  ${fundamentacaoCurtaHTML()}${atpcHTML(p)}
+  <p style="font-size:13px"><b>Este é o 1º termo (ciência inicial).</b> Neste momento não é necessária a assinatura da Direção. Se o prazo não for cumprido, será gerado um 2º documento, com nova data, esse sim com assinatura da Diretora.</p>
+  <h3>Documentos e prazos deste professor</h3><table><tr><th>#</th><th style="text-align:left">Documento</th><th>Prazo</th><th>Status</th></tr>${linhas}</table>
+  <h3>Assinaturas — 2 vias (1ª Coordenação / 2ª Professor)</h3>
+  <div style="display:flex;gap:30px;margin-top:36px;flex-wrap:wrap"><div style="flex:1;text-align:center">_________________________________<br><b>${esc(p.nome)}</b><br>Professor(a)<br>Data: ____ / ____ / ________</div><div style="flex:1;text-align:center">_________________________________<br>Coordenação Pedagógica<br>Data: ____ / ____ / ________</div></div>
+  <p style="font-size:11px;color:#555;margin-top:16px">Gerado em ${hoje}.</p>
+  <p style="text-align:center;font-size:12px;border-top:1px dashed #999;padding-top:8px">✂️ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</p>
+  <p style="text-align:center;font-size:12px"><b>2ª VIA — PROFESSOR(A) | ${esc(p.nome)}</b></p>
+  <p style="font-size:12px">Recebi uma via deste Termo. Assinatura: _________________________________ Data: ____ / ____ / ________ | Coordenação: _________________________________</p></div>`;
+}
+function gerarCienciaIndividual(id){ const p=state.profs.find(x=>x.id===id); if(!p) return; abrirJanela("Termo Individual - "+p.nome, termoIndividualHTML(p), "#2563eb"); }
+function gerarTodosIndividuais(){ const todos=state.profs.map(p=>`<div style="page-break-after:always">${termoIndividualHTML(p)}</div>`).join(""); abrirJanela("Termos Individuais", `<h2 style="text-align:center;font-family:Arial">Termos de Ciência Individuais — ${state.profs.length} professor(es) — 2 vias cada</h2>${todos}`, "#2563eb"); }
+function gerarCiencia(){ gerarTodosIndividuais(); }
+function gerarSegundoDocumento(id){
+  const p=state.profs.find(x=>x.id===id); if(!p) return;
+  const pend=state.docs.filter(d=>!(p.entregues&&p.entregues[d.id]));
+  if(!pend.length){ alert("Este professor já entregou todos os documentos. Não precisa do 2º documento."); return; }
+  const sug=new Date(); sug.setDate(sug.getDate()+7); const sugISO=sug.toISOString().slice(0,10);
+  const segunda=prompt("Qual será a SEGUNDA DATA / novo prazo para "+p.nome+"?\nFormato: AAAA-MM-DD\nEx: "+sugISO, sugISO); if(!segunda) return;
+  const motivo=prompt("Motivo / observação (opcional):", "Não entregou no 1º prazo estabelecido no Termo de Ciência Individual.");
+  const hoje=new Date().toLocaleDateString("pt-BR");
+  let linhas=pend.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.nome)}</td><td style="text-align:center">${fmtData(d.prazo)}</td><td style="text-align:center"><b>${fmtData(segunda)}</b></td><td style="text-align:center">☐ Entregue &nbsp; ☐ Pendente</td></tr>`).join("");
+  const corpo=`<div style="font-family:Arial,sans-serif;line-height:1.5">${cabecalhoDoc("2º DOCUMENTO — NOTIFICAÇÃO / NOVO PRAZO<br><span style='font-size:16px'>Prazo inicial NÃO cumprido</span>")}
+  <p style="text-align:center;background:#fef2f2;border:1px solid #999;padding:10px"><b>Professor(a): ${esc(p.nome)}</b> | Matéria: ${esc(p.materia||"—")}</p>
+  <p>Eu, <b>${esc(p.nome)}</b>, fui informado(a) de que <b>NÃO cumpri o 1º prazo</b>. <b>DECLARO TER CIÊNCIA</b> de que foi concedida uma <b>segunda data / novo prazo</b>.</p>${fundamentacaoCurtaHTML()}
+  <p style="font-size:13px"><b>Registro:</b> ${esc(motivo||"—")}</p>
+  <h3>Documentos pendentes — 1º prazo x 2ª data</h3><table><tr><th>#</th><th style="text-align:left">Documento pendente</th><th>1º prazo (não cumprido)</th><th>2ª data (novo prazo)</th><th>Status</th></tr>${linhas}</table>
+  <p style="font-size:13px">A <b>2ª data acima é o novo prazo final</b>.</p>
+  <h3>Assinaturas — 2 vias</h3><div style="display:flex;gap:30px;margin-top:36px;flex-wrap:wrap"><div style="flex:1;text-align:center">_________________________________<br><b>${esc(p.nome)}</b><br>Professor(a)<br>Data: ____ / ____ / ________</div><div style="flex:1;text-align:center">_________________________________<br>Coordenação<br>Data: ____ / ____ / ________</div><div style="flex:1;text-align:center">_________________________________<br><b>Diretora Escolar</b><br>Data: ____ / ____ / ________</div></div>
+  <p style="font-size:11px;color:#555;margin-top:16px">Gerado em ${hoje}. 2ª data: ${fmtData(segunda)}.</p>
+  <p style="text-align:center;font-size:12px;border-top:1px dashed #999;padding-top:8px">✂️ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</p>
+  <p style="text-align:center;font-size:12px"><b>2ª VIA — PROFESSOR(A) | ${esc(p.nome)} — 2ª DATA: ${fmtData(segunda)}</b></p>
+  <p style="font-size:12px">Recebi a 2ª via. Professor(a): _________________________________ Data: ____ / ____ / ________ | Coordenação: _________________________________ | Diretora: _________________________________</p></div>`;
+  abrirJanela("2º Documento - "+p.nome, corpo, "#dc2626");
+}
+function comprovanteHTML(p){
+  const hoje=new Date().toLocaleDateString("pt-BR");
+  let linhas=state.docs.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.nome)}</td><td style="text-align:center">${fmtData(d.prazo)}</td><td style="text-align:center">✅ ENTREGUE</td></tr>`).join("");
+  return `<div style="font-family:Arial,sans-serif;line-height:1.5">${cabecalhoDoc("✅ COMPROVANTE DE ENTREGA — TUDO ENTREGUE")}
+  <p style="text-align:center;background:#ecfdf5;border:1px solid #999;padding:10px"><b>Professor(a): ${esc(p.nome)}</b> | Matéria: ${esc(p.materia||"—")}</p>
+  <p>A Coordenação <b>DECLARA</b> que <b>${esc(p.nome)}</b> <b>entregou TODOS os documentos pedagógicos</b> solicitados. Este comprovante serve como <b>recibo / quitação</b> — 1 via para o professor, 1 via para a coordenação.</p>${fundamentacaoCurtaHTML()}
+  <h3>Documentos entregues</h3><table><tr><th>#</th><th style="text-align:left">Documento</th><th>Prazo</th><th>Status</th></tr>${linhas}</table>
+  <p><b>Parabéns!</b> Obrigado pelo compromisso.</p>
+  <h3>Assinaturas — 2 vias</h3><div style="display:flex;gap:30px;margin-top:36px"><div style="flex:1;text-align:center">_________________________________<br><b>${esc(p.nome)}</b><br>Professor(a)<br>Data: ____ / ____ / ________</div><div style="flex:1;text-align:center">_________________________________<br>Coordenação<br>Data: ____ / ____ / ________</div></div>
+  <p style="font-size:11px;color:#555;margin-top:16px">Gerado em ${hoje}.</p>
+  <p style="text-align:center;font-size:12px;border-top:1px dashed #999;padding-top:8px">✂️ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</p>
+  <p style="text-align:center;font-size:12px"><b>2ª VIA — PROFESSOR(A) | ${esc(p.nome)} — TUDO ENTREGUE</b></p>
+  <p style="font-size:12px">Recebi a 2ª via. Professor(a): _________________________________ Data: ____ / ____ / ________ | Coordenação: _________________________________</p></div>`;
+}
+function gerarComprovanteEntregue(id){
+  const p=state.profs.find(x=>x.id===id); if(!p) return;
+  const pend=state.docs.filter(d=>!(p.entregues&&p.entregues[d.id]));
+  if(pend.length){ alert("Ainda faltam "+pend.length+" documento(s) para "+p.nome+":\n\n"+pend.map(d=>"• "+d.nome+" — "+fmtData(d.prazo)).join("\n")); return; }
+  if(!state.docs.length){ alert("Cadastre os documentos primeiro."); return; }
+  abrirJanela("Comprovante Tudo Entregue - "+p.nome, comprovanteHTML(p), "#059669");
+}
+function gerarComprovantesTodosEntregues(){
+  const ok=state.profs.filter(p=>state.docs.length && state.docs.every(d=>p.entregues&&p.entregues[d.id]));
+  if(!ok.length){ alert("Nenhum professor entregou TUDO ainda."); return; }
+  const todos=ok.map(p=>`<div style="page-break-after:always">${comprovanteHTML(p)}</div>`).join("");
+  abrirJanela("Comprovantes Tudo Entregue", `<h2 style="text-align:center">Comprovantes de TUDO ENTREGUE — ${ok.length} professor(es)</h2>${todos}`, "#059669");
+}
+function fundamentacaoHTML(){
+  return `<div style="border:1px solid #0f172a;border-radius:10px;padding:12px 14px;margin:10px 0;background:#f8fafc;font-size:12.5px;line-height:1.6">
+  <b>📚 FUNDAMENTAÇÃO — POR QUE A ENTREGA DOS DOCUMENTOS IMPORTA</b><br>
+  <b>Lei nº 9.394/1996 (LDB), art. 13, II:</b> incumbe aos docentes <i>“elaborar e cumprir plano de trabalho, segundo a proposta pedagógica do estabelecimento de ensino”</i> — ou seja, planejar, registrar e comprovar o trabalho faz parte da função docente, não é burocracia extra.<br>
+  <b>Resolução SEDUC nº 53, de 29-06-2022, art. 4º, I, II e IV:</b> cabe ao Coordenador de Gestão Pedagógica atuar como gestor pedagógico para <i>planejar, acompanhar e avaliar os processos de ensinar e aprender</i>, orientar o trabalho dos docentes e apoiar a análise de indicadores de desempenho e frequência dos estudantes.<br>
+  <b>O que isso significa na prática:</b> a Coordenação só consegue acompanhar, orientar, comprovar e prestar contas do trabalho pedagógico — para a Direção, para a Diretoria de Ensino e para a própria equipe — se os documentos (plano de trabalho, registros, avaliações, frequência) forem entregues no prazo. O atraso de um documento trava o acompanhamento de toda a turma.<br>
+  <b>⚠️ Importante:</b> não existe uma resolução da SEDUC com uma lista única de documentos e prazos iguais para todas as escolas. A lista de documentos e os prazos deste painel são definidos pela <b>equipe gestora da escola</b>, com base na proposta pedagógica e no Regimento Escolar, dentro das atribuições acima. Por isso este relatório vale como registro interno de acompanhamento da escola.
+  </div>`;
+}
+function fundamentacaoCurtaHTML(){
+  return `<div style="border:1px solid #0f172a;border-radius:10px;padding:10px 12px;margin:10px 0;background:#f8fafc;font-size:12.5px;line-height:1.6">
+  <b>📚 FUNDAMENTAÇÃO:</b> Lei nº 9.394/1996 (LDB), art. 13, II — incumbe ao docente <i>“elaborar e cumprir plano de trabalho, segundo a proposta pedagógica”</i>. Resolução SEDUC nº 53, de 29-06-2022, art. 4º, I, II e IV — cabe ao Coordenador de Gestão Pedagógica <i>planejar, acompanhar e avaliar os processos de ensinar e aprender</i>, orientar o trabalho dos docentes e apoiar a análise de indicadores. A lista de documentos e os prazos são definidos pela equipe gestora da escola, com base na proposta pedagógica e no Regimento Escolar. Não existe resolução da SEDUC com lista única de documentos e prazos para todas as escolas.
+  </div>`;
+}
+function gerarRelatorioEntrega(idUnico){
+  const hoje=new Date().toLocaleDateString("pt-BR");
+  const lista=idUnico?state.profs.filter(p=>p.id===idUnico):state.profs;
+  if(!lista.length){ alert("Cadastre um professor primeiro."); return; }
+  const titulo=idUnico?("RELATÓRIO DE ENTREGA — "+lista[0].nome):"RELATÓRIO DE ENTREGA / PRAZOS — TODOS OS PROFESSORES";
+  const totalEnt=state.profs.reduce((a,p)=>a+state.docs.filter(d=>p.entregues&&p.entregues[d.id]).length,0);
+  const totalPoss=state.profs.length*state.docs.length;
+  const tudo=state.profs.filter(p=>state.docs.length&&state.docs.every(d=>p.entregues&&p.entregues[d.id])).length;
+  const pendentes=state.profs.filter(p=>state.docs.some(d=>!(p.entregues&&p.entregues[d.id]))).length;
+  const resumo=`<p style="font-size:13px"><b>Data:</b> ${hoje} | <b>Professores:</b> ${state.profs.length} | <b>Documentos por professor:</b> ${state.docs.length} | <b>Entregas:</b> ${totalEnt} de ${totalPoss} | <b>Entregaram tudo:</b> ${tudo} | <b>Com pendência:</b> ${pendentes}</p>`;
+  let porDoc=state.docs.map(d=>{ const n=state.profs.filter(p=>p.entregues&&p.entregues[d.id]).length; const dias=diasPara(d.prazo); const sit=dias<0?"🚨 VENCIDO":dias<=7?"⚠️ Vence em "+dias+" dia(s)":"✅ Faltam "+dias+" dias"; return `<tr><td>${esc(d.nome)}</td><td style="text-align:center">${fmtData(d.prazo)}</td><td style="text-align:center">${n} de ${state.profs.length}</td><td style="text-align:center">${sit}</td></tr>`; }).join("");
+  let porProf=lista.map(p=>{ const n=state.docs.filter(d=>p.entregues&&p.entregues[d.id]).length; const pend=state.docs.filter(d=>!(p.entregues&&p.entregues[d.id])).map(d=>esc(d.nome)+" ("+fmtData(d.prazo)+")").join(", ")||"— Nenhuma pendência —"; const st=n===state.docs.length?"✅ TUDO ENTREGUE":n>=state.docs.length/2?"🟡 Entregou a maioria":"🔴 Pendente"; return `<tr><td><b>${esc(p.nome)}</b><br><small>${esc(p.materia||"")}</small></td><td style="text-align:center">${n} de ${state.docs.length}</td><td style="text-align:center">${st}</td><td>${pend}</td></tr>`; }).join("");
+  const corpo=`<div style="font-family:Arial,sans-serif;line-height:1.5">${cabecalhoDoc("📊 "+titulo)}${fundamentacaoHTML()}${resumo}${idUnico?atpcHTML(lista[0]):""}<h3>1. Entrega por documento / prazo</h3><table><tr><th style="text-align:left">Documento</th><th>Prazo de entrega</th><th>Entregaram</th><th>Situação do prazo</th></tr>${porDoc}</table><h3>2. Entrega por professor</h3><table><tr><th style="text-align:left">Professor / Matéria</th><th>Entregou</th><th>Status</th><th style="text-align:left">O que falta + prazo</th></tr>${porProf}</table><div style="display:flex;gap:30px;margin-top:36px"><div style="flex:1;text-align:center">_________________________________<br>Coordenação Pedagógica<br>Data: ____ / ____ / ________</div><div style="flex:1;text-align:center">_________________________________<br>Direção Escolar<br>Data: ____ / ____ / ________</div></div></div>`;
+  abrirJanela("Relatório de Entrega", corpo, "#2563eb");
+}
+function gerarRelatorioPendentes(){
+  const hoje=new Date().toLocaleDateString("pt-BR");
+  const lista=state.profs.filter(p=>state.docs.some(d=>!(p.entregues&&p.entregues[d.id])));
+  if(!lista.length){ alert("Ninguém com pendência! Todos entregaram tudo. 🎉"); return; }
+  let linhas=lista.map(p=>{ const pend=state.docs.filter(d=>!(p.entregues&&p.entregues[d.id])); return pend.map(d=>{ const dias=diasPara(d.prazo); const sit=dias<0?"🚨 VENCIDO há "+Math.abs(dias)+" dia(s)":dias<=7?"⚠️ VENCE EM "+dias+" DIA(S)":"⏰ Faltam "+dias+" dias"; return `<tr><td><b>${esc(p.nome)}</b><br><small>${esc(p.materia||"")}</small></td><td>${esc(d.nome)}</td><td style="text-align:center">${fmtData(d.prazo)}</td><td style="text-align:center">${sit}</td></tr>`; }).join(""); }).join("");
+  const corpo=`<div style="font-family:Arial,sans-serif;line-height:1.5">${cabecalhoDoc("⚠️ RELATÓRIO DE QUEM NÃO ENTREGOU / PRAZOS VENCIDOS")}${fundamentacaoHTML()}<p><b>Data:</b> ${hoje} | <b>Professores com pendência:</b> ${lista.length} de ${state.profs.length}</p><table><tr><th style="text-align:left">Professor / Matéria</th><th style="text-align:left">Documento pendente</th><th>Prazo</th><th>Situação</th></tr>${linhas}</table><div style="display:flex;gap:30px;margin-top:36px"><div style="flex:1;text-align:center">_________________________________<br>Coordenação<br>Data: ____ / ____ / ________</div><div style="flex:1;text-align:center">_________________________________<br>Direção Escolar<br>Data: ____ / ____ / ________</div></div></div>`;
+  abrirJanela("Relatório Pendentes", corpo, "#dc2626");
+}
+function excluirProfessor(id){ const p=state.profs.find(x=>x.id===id); if(!p) return; if(!confirm("Excluir o professor "+p.nome+"?\n\nIsso apaga o card dele e todo o controle de entregas dele.")) return; state.profs=state.profs.filter(x=>x.id!==id); salvar(); render(); }
+function exportarBackup(){ const dados={versao:"painel-professores-v3",exportadoEm:new Date().toISOString(),state}; const blob=new Blob([JSON.stringify(dados,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="backup-professores-"+new Date().toISOString().slice(0,10)+".json"; a.click(); URL.revokeObjectURL(a.href); alert("Backup salvo! Guarde na pasta 2027/Painel, no Google Drive, no e-mail ou no pen drive."); }
+function importarBackup(ev){ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=function(){ try{ const dados=JSON.parse(r.result); const novo=dados.state||dados; if(!novo.profs||!novo.docs) throw new Error("inválido"); if(!confirm("Importar este backup? Vai SUBSTITUIR os dados atuais por: "+novo.profs.length+" professores, "+novo.docs.length+" documentos.")) return; state=novo; salvar(); render(); fecharModal(); alert("Backup importado! Tudo recuperado."); }catch(e){ alert("Não consegui ler esse arquivo. Use o arquivo backup-professores-AAAA-MM-DD.json."); } }; r.readAsText(f); ev.target.value=""; }
+function hojeStr22(){ return new Date().toISOString().slice(0,10); }
+function abrirPopup22(){ const el=document.getElementById("popup22"); if(el) el.classList.add("open"); }
+function fecharPopup22(){ const el=document.getElementById("popup22"); if(el) el.classList.remove("open"); }
+function fecharPopup22Hoje(){ try{ localStorage.setItem("neyde_popup22_ultimo_dia", hojeStr22()); }catch(e){} fecharPopup22(); }
+function exportarBackupDoPopup(){ exportarBackup(); fecharPopup22Hoje(); }
+function lembrarMaisTarde22(){ fecharPopup22(); setTimeout(function(){ if(new Date().getHours()>=22) abrirPopup22(); }, 30*60*1000); }
+function verificarLembrete22(){ const agora=new Date(); if(agora.getHours()!==22) return; let ultimo=""; try{ ultimo=localStorage.getItem("neyde_popup22_ultimo_dia")||""; }catch(e){} if(ultimo===hojeStr22()) return; abrirPopup22(); }
+setInterval(verificarLembrete22, 60*1000); verificarLembrete22();
+
+render();
+</script>
+</body>
+</html>
