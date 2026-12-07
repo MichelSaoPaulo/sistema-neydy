@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analisador de Mapão — E.E. Neydy de Campos Melges</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<style>
+:root{
+  --bg:#eef2f9; --bg2:#e3ecfa; --card:#ffffff; --ink:#101c33; --muted:#5b6b85;
+  --blue:#1a4fa0; --blue2:#2f6fd0; --blue-soft:#eaf1fd;
+  --green:#067647; --greenbg:#e6f6ec; --red:#b42318; --redbg:#fdecea;
+  --line:#dde4ef; --gold:#e8a91c; --shadow:0 10px 30px rgba(16,28,51,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#dbe7fa 0%,#eef2f9 320px,#eef2f9 100%);color:var(--ink);min-height:100vh}
+/* ===== Topo institucional ===== */
+.topbar{background:linear-gradient(120deg,#0f2f5e 0%,#1a4fa0 55%,#2f6fd0 100%);color:#fff;box-shadow:0 8px 28px rgba(15,47,94,.35);position:relative;overflow:hidden}
+.topbar::after{content:"";position:absolute;right:-40px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+.topbar::before{content:"";position:absolute;left:38%;bottom:-90px;width:320px;height:320px;border-radius:50%;border:34px solid rgba(255,255,255,.06)}
+.topbar-inner{max-width:1600px;margin:auto;padding:22px 24px 20px;display:flex;gap:18px;align-items:center;position:relative;z-index:1;flex-wrap:wrap}
+.crest{width:64px;height:64px;flex:0 0 64px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:32px;backdrop-filter:blur(4px)}
+.topbar h1{margin:0;font-size:26px;letter-spacing:-.3px;line-height:1.15}
+.topbar .school{margin:0 0 3px;font-size:13px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:#ffd97a}
+.topbar .sub{margin:6px 0 0;font-size:14px;color:#dbe7ff;line-height:1.45;max-width:860px}
+.topbar .badge{margin-left:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.badge span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.4px;white-space:nowrap}
+.badge span.gold{background:#ffd97a;color:#3a2600;border-color:#ffd97a}
+.wrap{max-width:1600px;margin:auto;padding:22px 24px 40px}
+.card{background:var(--card);border:1px solid #e2e9f4;border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card h1{margin:0 0 6px;font-size:24px;letter-spacing:-.3px}
+.card h1 + p{margin-top:8px}
+p{margin:5px 0;color:var(--muted);line-height:1.55}
+.upload{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;min-height:42px;box-shadow:0 6px 16px rgba(26,79,160,.25);transition:transform .12s ease,box-shadow .12s ease,filter .12s}
+.btn:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 20px rgba(26,79,160,.3)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.secondary{background:linear-gradient(135deg,#3d4a63,#5b6b85);box-shadow:0 6px 16px rgba(61,74,99,.25)}
+.word{background:linear-gradient(135deg,#1d4f91,#2b6cb8)}
+.council{background:linear-gradient(135deg,#046c43,#0a8a5c);box-shadow:0 6px 16px rgba(4,108,67,.25)}
+input,select{border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:#fbfcfe;min-height:42px;width:100%;font:inherit;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(47,111,208,.16);background:#fff}
+.upload input{width:auto;max-width:100%}
+.filters{display:grid;grid-template-columns:repeat(9,minmax(120px,1fr));gap:12px}
+.field{min-width:0}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#33415e;margin-bottom:6px}
+.checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.checks label{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;background:#f4f7fd;border:1px solid #e2e9f4;border-radius:999px;padding:8px 12px;font-weight:600}
+.checks input{width:auto;min-height:auto;accent-color:var(--blue)}
+.highlight-blue{background:#eaf1fd!important;border-color:#c4d8f7!important;color:#1a4fa0}
+.highlight-red{background:#fdecea!important;border-color:#f5c2bd!important;color:#b42318}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:16px 16px 14px;border-radius:16px;background:#fff;border:1px solid #e2e9f4;min-width:0;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--blue),var(--blue2))}
+.stat:nth-child(3)::before{background:linear-gradient(180deg,#067647,#0a8a5c)}
+.stat:nth-child(4)::before,.stat:nth-child(5)::before,.stat:nth-child(6)::before{background:linear-gradient(180deg,#b42318,#e05a4e)}
+.stat span{display:block;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.stat strong{display:block;font-size:28px;margin-top:6px;letter-spacing:-.5px}
+.success-text{color:var(--green)}.error-text{color:var(--red)}
+.status{font-weight:700;color:var(--green);font-size:13px}.error{font-weight:700;color:var(--red);font-size:13px}
+.tablebox{overflow:auto;max-height:65vh;padding:0;border-radius:var(--radius)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{position:sticky;top:0;background:linear-gradient(180deg,#1a4fa0,#2f6fd0);color:#fff;text-align:left;z-index:2;font-weight:700}
+th:first-child{border-top-left-radius:12px}th:last-child{border-top-right-radius:12px}
+th,td{padding:10px 12px;border-bottom:1px solid #edf1f8;white-space:nowrap}
+tbody tr{transition:background .12s}tbody tr:hover{background:#f3f7ff}
+.bad{background:var(--redbg)!important;color:var(--red);font-weight:700}.good{background:var(--greenbg)!important;color:var(--green);font-weight:700}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+.section-title{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:8px;height:22px;border-radius:99px;background:linear-gradient(180deg,var(--gold),#f2c94c)}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;background:#f4f7fd;border:1px dashed #c4d8f7;border-radius:10px;padding:10px 12px}
+/* ===== Rodapé com créditos — canto inferior direito ===== */
+.footer-credits{margin-top:10px;display:flex;justify-content:flex-end}
+.credits-card{background:linear-gradient(120deg,#0f2f5e,#1a4fa0);color:#fff;border-radius:16px;padding:14px 20px;box-shadow:0 10px 24px rgba(15,47,94,.28);text-align:right;max-width:100%}
+.credits-card .label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#ffd97a;margin-bottom:5px}
+.credits-card .names{font-size:14px;font-weight:700;line-height:1.5}
+.credits-card .names span{color:#ffd97a}
+.credits-card .school-small{font-size:12px;color:#dbe7ff;margin-top:4px}
+@media(max-width:1100px){.filters{grid-template-columns:repeat(6,minmax(0,1fr))}.filters .field:nth-child(-n+4){grid-column:span 3}.filters .field:nth-child(n+5){grid-column:span 2}.stats{grid-template-columns:repeat(3,1fr)}.topbar .badge{margin-left:0;align-items:flex-start;flex-direction:row}}
+@media(max-width:700px){.wrap{padding:12px}.topbar-inner{padding:18px 14px}.topbar h1{font-size:21px}.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.filters .field:nth-child(n){grid-column:span 1}.filters .field:nth-child(3){grid-column:span 2}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.upload{align-items:stretch}.upload .btn{flex:1}.checks{gap:8px 12px}.field label{min-height:0}.credits-card{width:100%;text-align:right}}
+@media(max-width:420px){.filters{grid-template-columns:1fr}.filters .field:nth-child(n){grid-column:span 1}.stats{grid-template-columns:1fr 1fr}.crest{width:54px;height:54px;flex-basis:54px;font-size:26px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="crest">📖</div>
+    <div>
+      <p class="school">Escola Estadual Prof. Neydy de Campos Melges</p>
+      <h1>Analisador de Mapão</h1>
+      <p class="sub">Resultado Final &amp; Conselho de Classe — para uso dos coordenadores da escola.</p>
+    </div>
+    <div class="badge"><span class="gold">✦ ANO LETIVO 2026</span><span>COORDENAÇÃO PEDAGÓGICA</span></div>
+  </div>
+</header>
+<main class="wrap">
+<section class="card">
+  <h1>📊 Analisador de Mapão — Resultado Final</h1>
+  <p>Consolida as notas dos bimestres importados por aluno e disciplina. A frequência geral utiliza o percentual anual do arquivo mais recente. O relatório de Conselho de Classe apresenta as notas bimestrais, média final por disciplina e média geral do aluno.</p>
+  <div class="upload">
+    <input id="file" type="file" accept=".xlsx,.xls" multiple>
+    <button class="btn secondary" id="clear" type="button">Limpar</button>
+    <button class="btn" id="exportExcel" type="button" disabled>Exportar Excel</button>
+    <button class="btn word" id="exportWord" type="button" disabled>Exportar Word</button>
+    <button class="btn" id="exportAta" type="button" disabled>ATA Conselho</button>
+    <button class="btn council" id="exportAtaReuniao" type="button" disabled>ATA 5° Conceito (Excel)</button>
+    <div class="field" style="min-width:190px;max-width:260px"><label for="ataBimestres">Bimestres da ATA (Ctrl para múltiplos)</label><select id="ataBimestres" multiple size="4" aria-label="Selecione um ou mais bimestres para a ATA"></select></div>
+    <span id="msg" aria-live="polite"></span>
+  </div>
+  <p class="hint">ATA Reunião: se você importar o Mapão do Quinto Conceito, ele passa a valer como avaliação final na ATA Reunião, no lugar da média dos bimestres. ATA consolidada: com mais de 1 bimestre, mostra MAT 1, 2, 3, 4, próxima matéria, e depois todas as médias por matéria juntas antes da média geral. Com mais de 3 disciplinas abaixo de 5, o aluno fica reprovado mesmo que a média geral seja 5 (vale para 1º, 2º, 3º e 4º bimestre). O Conselho de Classe em Excel gera 5 abas: consolidado anual e uma para cada bimestre. Bimestres não importados ou sem nota aparecem como traço (—).</p>
+</section>
+<section class="card">
+  <div class="section-title">Filtros de consulta</div>
+  <div class="filters">
+    <div class="field"><label for="turma">Turma</label><select id="turma"><option value="">Todas</option></select></div>
+    <div class="field"><label for="bimestre">Bimestre</label><select id="bimestre"><option value="">Todos</option></select></div>
+    <div class="field"><label for="q">Aluno</label><input id="q" type="text" placeholder="Digite o nome do aluno"></div>
+    <div class="field"><label for="disc">Disciplina</label><select id="disc"><option value="">Todas</option></select></div>
+    <div class="field"><label for="grade">Nota mínima</label><input id="grade" type="number" step="0.1" value="5"></div>
+    <div class="field"><label for="freqGeral">FRE Geral Min %</label><input id="freqGeral" type="number" min="0" max="100" step="0.1" value="75"></div>
+    <div class="field"><label for="abs">Faltas a partir de</label><input id="abs" type="number" min="0" step="1" placeholder="Ex.: 5"></div>
+    <div class="field"><label for="freq">FRE Disc. mínima (%)</label><input id="freq" type="number" min="0" max="100" step="0.1" value="75"></div>
+    <div class="field"><label for="situation">Situação</label><select id="situation"><option value="ativo">Somente ativos</option><option value="">Todos</option></select></div>
+  </div>
+  <div class="checks">
+    <label><input id="useGrade" type="checkbox">Aplicar nota</label>
+    <label><input id="useFreqGeral" type="checkbox">Aplicar FRE geral</label>
+    <label><input id="useAbs" type="checkbox">Aplicar faltas</label>
+    <label><input id="useFreq" type="checkbox">Aplicar FRE disc.</label>
+    <label><input id="andMode" type="checkbox">Exigir todos (E)</label>
+    <label class="highlight-blue"><input id="accumMode" type="checkbox" checked><b>Média acumulada (todos os bimestres)</b></label>
+    <label class="highlight-red"><input id="onlyFail" type="checkbox"><b>Só reprovados</b></label>
+  </div>
+</section>
+<section class="stats">
+  <div class="stat"><span>Alunos</span><strong id="students">0</strong></div><div class="stat"><span>Registros</span><strong id="rows">0</strong></div><div class="stat"><span>Aprovados</span><strong id="aprov" class="success-text">0</strong></div><div class="stat"><span>Reprovados</span><strong id="reprov" class="error-text">0</strong></div><div class="stat"><span>FRE Geral menor que 75%</span><strong id="lowfg">0</strong></div><div class="stat"><span>Nota menor que 5</span><strong id="low">0</strong></div>
+</section>
+<section class="card tablebox">
+<table><thead><tr><th>Turma</th><th>Aluno</th><th>Situação</th><th>Disciplina</th><th>Nota / Média do(s) bimestre(s)</th><th>FRE Geral Anual</th><th>Resultado</th><th>Faltas</th><th>FRE Disc.</th><th>Período</th></tr></thead><tbody id="resultBody"><tr><td colspan="10" class="empty">Selecione os arquivos Excel.</td></tr></tbody></table>
+</section>
+<footer class="footer-credits">
+  <div class="credits-card">
+    <div class="label">Desenvolvido por</div>
+    <div class="names">Professor <span>Michel</span> &nbsp;•&nbsp; <span>Raquel</span> &nbsp;•&nbsp; <span>Tamires</span></div>
+    <div class="school-small">E.E. Prof. Neydy de Campos Melges</div>
+  </div>
+</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let DATA = [], VIEW = [];
+const norm = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+function num(value){if(typeof value==="number"&&Number.isFinite(value))return value;let s=String(value??"").trim().replace("%","").replace(",",".");if(!s||s==="-")return null;const n=Number(s);return Number.isFinite(n)?n:null;}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
+function fmt(value){return value===null||value===undefined?"":String(Math.round(value));}
+function pct(value){return value===null||value===undefined?"":Number(value).toFixed(1).replace(".",",")+"%";}
+function findCol(row,names){for(let c=0;c<row.length;c++){const value=norm(row[c]).replace(/\s+/g,"");if(names.some(name=>value===name))return c;}return -1;}
+function getBlocks(grid,headerRow){
+ const subRow=headerRow+1,blocks=[],seen=new Set();
+ for(let c=2;c<(grid[subRow]?.length||0);c++){
+  const a=norm(grid[subRow]?.[c]).replace(/\s+/g,"");
+  const b=norm(grid[subRow]?.[c+1]).replace(/\s+/g,"");
+  const cc=norm(grid[subRow]?.[c+2]).replace(/\s+/g,"");
+  let step=0;
+  if(b==="m"&&cc==="f") step=3;
+  else if((a==="nº"||a==="no"||a==="n")&&b==="m") step=2;
+  else continue;
+  const raw=String(grid[headerRow]?.[c]??"").replace(/\s+/g," ").trim();
+  const name=raw.replace(/\s+\d+\s*$/,"").trim();
+  const key=norm(name);
+  if(name&&key!=="total"&&!seen.has(key)){blocks.push({start:c,name,step});seen.add(key);}
+  c+=step-1;
+ }
+ return blocks;
+}
+function detectBimestre(filename){
+ const name=norm(String(filename||"").replace(/\.[^.]+$/,"")).replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
+ if(name.includes("quinto conceito")||name.includes("5 conceito")||name.includes("conceito final")||name.includes("conselho final")) return "Quinto Conceito";
+ const ordinals={primeiro:1,primeira:1,segundo:2,segunda:2,terceiro:3,terceira:3,quarto:4,quarta:4};
+ for(const[word,number]of Object.entries(ordinals)){if(new RegExp("(?:^|\\s)"+word+"\\s+bim(?:estre)?(?:$|\\s)").test(name)||new RegExp("(?:^|\\s)bim(?:estre)?\\s+"+word+"(?:$|\\s)").test(name))return number+"º Bimestre";}
+ let match=name.match(/(?:^|\s)([1-4])\s*(?:º|°|o|a)?\s*(?:bimestre|bim)(?:$|\s)/i);if(!match)match=name.match(/(?:bimestre|bim)\s*([1-4])(?:$|\s)/i);return match?match[1]+"º Bimestre":"Não identificado";
+}
+function isQuintoConceitoGrid(grid){
+ for(let r=0;r<Math.min(15,grid.length);r++) for(let c=0;c<(grid[r]?.length||0);c++){
+  if(norm(grid[r]?.[c]).includes("quinto conceito")) return true;
+ }
+ return false;
+}
+function parseWorkbook(workbook,bimestre){const sheet=workbook.Sheets["Mapão"]||workbook.Sheets[workbook.SheetNames[0]];if(!sheet)throw new Error("Nenhuma planilha encontrada.");const grid=XLSX.utils.sheet_to_json(sheet,{header:1,defval:"",raw:true});const bimSheet=detectBimestre(String(grid[6]?.[1]??""));if(bimSheet!=="Não identificado")bimestre=bimSheet; if(isQuintoConceitoGrid(grid)) bimestre="Quinto Conceito";let header=-1;for(let r=0;r<Math.min(30,grid.length);r++){if(norm(grid[r]?.[0])==="aluno"&&norm(grid[r]?.[1]).includes("situacao")){header=r;break;}}if(header<0)throw new Error("Não encontrei as colunas ALUNO / SITUAÇÃO.");const sub=header+1,blocks=getBlocks(grid,header);if(!blocks.length)throw new Error("Não identifiquei as disciplinas. Confira o cabeçalho do Mapão.");let turma=String(grid[5]?.[1]??"").trim();if(!turma)turma="Turma não identificada";let totalStart=-1;for(let c=0;c<(grid[header]?.length||0);c++){if(norm(grid[header][c])==="total"){totalStart=c;break;}}const tf=totalStart>=0?totalStart+0:findCol(grid[sub],["tf"]),frePeriodo=totalStart>=0?totalStart+1:findCol(grid[sub],["fre(%)","fre%"]),ftAn=totalStart>=0?totalStart+2:findCol(grid[sub],["ftan"]),freAn=totalStart>=0?totalStart+3:findCol(grid[sub],["frean(%)","frean%"]);const aulas={};for(let r=sub+1;r<grid.length;r++)for(const block of blocks){const match=String(grid[r]?.[block.start]??"").match(/Aulas\s*Dadas\s*:\s*(\d+)/i);if(match)aulas[block.name]=Number(match[1]);}const rows=[];for(let r=sub+1;r<grid.length;r++){const name=String(grid[r]?.[0]??"").trim(),situation=String(grid[r]?.[1]??"").trim();if(!name||!situation)continue;const isQuintoFile=bimestre==="Quinto Conceito";
+    const hasAny=isQuintoFile
+     ? blocks.some(b=>String(grid[r]?.[b.start]??"").trim()!==""&&String(grid[r]?.[b.start]??"").trim()!=="-")
+     : blocks.some(b=>num(grid[r]?.[b.start+1])!==null||String(grid[r]?.[b.start+1]??"").trim().toUpperCase().match(/^(ES|ET|EP)$/)!==null||((b.step??3)===3&&num(grid[r]?.[b.start+2])!==null));if(!hasAny)continue;const faltasPeriodo=tf>=0?num(grid[r]?.[tf]):null,freqPeriodoValue=frePeriodo>=0?num(grid[r]?.[frePeriodo]):null,faltasGeral=ftAn>=0?num(grid[r]?.[ftAn]):faltasPeriodo,freqGeral=freAn>=0?num(grid[r]?.[freAn]):freqPeriodoValue;for(const block of blocks){const rawM=String(grid[r]?.[block.start+1]??"").trim();const grade=num(rawM),abs=(block.step??3)===3?num(grid[r]?.[block.start+2]):null;const mention=/^(ES|ET|EP)$/i.test(rawM)?rawM.toUpperCase():null;if(!isQuintoFile&&grade===null&&abs===null&&!mention)continue;const lessons=aulas[block.name]??null,freqDisc=lessons!==null&&lessons>0&&abs!==null?Math.max(0,Math.min(100,((lessons-abs)/lessons)*100)):null;rows.push({turma,bimestre,name,sit:situation,disc:block.name,grade,abs,mention,aulas:lessons,freq:freqDisc,faltasGeral,freqGeral,faltasAnterior:faltasPeriodo,freqAnterior:freqPeriodoValue});}}
+if(!rows.length)throw new Error("A planilha foi lida, mas nenhum registro de aluno foi identificado.");const unique=new Map();for(const row of rows){const key=[norm(row.turma),norm(row.name),norm(row.disc)].join("|");const prev=unique.get(key);const score=r=>(r.grade!==null?2:0)+(r.mention?2:0)+(norm(r.sit)==="ativo"?1:0);if(!prev||score(row)>score(prev))unique.set(key,row);}return [...unique.values()];}
+function getResultado(grade,freqGeral,gradeMin,freqMin){const rn=grade!==null&&grade<gradeMin,rf=freqGeral!==null&&freqGeral<freqMin;if(rn&&rf)return{txt:"Reprovado por Nota e Frequência",cls:"bad"};if(rn)return{txt:"Reprovado por Nota",cls:"bad"};if(rf)return{txt:"Reprovado por Frequência",cls:"bad"};return{txt:"Aprovado",cls:"good"};}
+function bimestreNumber(value){if(norm(value).includes("quinto"))return 5;const m=String(value||"").match(/([1-4])/);return m?Number(m[1]):0;}
+function aggregate(rows){const groups=new Map();for(const row of rows){const key=[norm(row.turma),norm(row.name),norm(row.disc)].join("|");if(!groups.has(key))groups.set(key,{turma:row.turma,name:row.name,sit:row.sit,disc:row.disc,gradesByBim:new Map(),latest:null});const g=groups.get(key),current=g.gradesByBim.get(row.bimestre);if(!current||(current.grade===null&&row.grade!==null))g.gradesByBim.set(row.bimestre,row);if(!g.latest||bimestreNumber(row.bimestre)>bimestreNumber(g.latest.bimestre)||(bimestreNumber(row.bimestre)===bimestreNumber(g.latest.bimestre)&&row.freqGeral!==null&&g.latest.freqGeral===null))g.latest=row;}const out=[];for(const g of groups.values()){const records=[...g.gradesByBim.values()],valid=records.map(r=>r.grade).filter(v=>v!==null),avg=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:null,latest=g.latest||records[records.length-1];out.push({turma:g.turma,name:g.name,sit:latest?.sit||g.sit,disc:g.disc,grade:avg,abs:latest?.abs??null,aulas:latest?.aulas??null,freq:latest?.freq??null,freqGeral:latest?.freqGeral??null,faltasGeral:latest?.faltasGeral??null,faltasAnterior:latest?.faltasAnterior??null,freqAnterior:latest?.freqAnterior??null,bimestre:`Média final (${valid.length} bim.)`});}return out;}
+function apply(){const turma=$("turma").value,bim=$("bimestre").value,query=norm($("q").value),discipline=$("disc").value,situation=norm($("situation").value),gradeMin=num($("grade").value),generalFreqMin=num($("freqGeral").value),absMin=num($("abs").value),disciplineFreqMin=num($("freq").value),accumulated=$("accumMode").checked;let base=DATA.filter(r=>(!turma||r.turma===turma)&&(!query||norm(r.name).includes(query))&&(!discipline||r.disc===discipline)&&(!situation||norm(r.sit)===situation));if(!accumulated&&bim)base=base.filter(r=>r.bimestre===bim);const source=accumulated?aggregate(base):base,criteria=[];if($("useGrade").checked&&gradeMin!==null)criteria.push(r=>r.grade!==null&&r.grade<gradeMin);if($("useFreqGeral").checked&&generalFreqMin!==null)criteria.push(r=>r.freqGeral!==null&&r.freqGeral<generalFreqMin);if($("useAbs").checked&&absMin!==null)criteria.push(r=>r.abs!==null&&r.abs>=absMin);if($("useFreq").checked&&disciplineFreqMin!==null)criteria.push(r=>r.freq!==null&&r.freq<disciplineFreqMin);let filtered=source.filter(r=>!criteria.length||($("andMode").checked?criteria.every(fn=>fn(r)):criteria.some(fn=>fn(r))));if($("onlyFail").checked){const gm=gradeMin??5,fm=generalFreqMin??75;filtered=filtered.filter(r=>getResultado(r.grade,r.freqGeral,gm,fm).txt!=="Aprovado");}VIEW=filtered;render();}
+function render(){const gm=num($("grade").value)??5,fm=num($("freqGeral").value)??75;$("resultBody").innerHTML=VIEW.length?VIEW.map(r=>{const result=getResultado(r.grade,r.freqGeral,gm,fm);return `<tr><td>${esc(r.turma)}</td><td>${esc(r.name)}</td><td>${esc(r.sit)}</td><td>${esc(r.disc)}</td><td class="${r.grade!==null&&r.grade<gm?"bad":""}">${fmt(r.grade)}</td><td class="${r.freqGeral!==null&&r.freqGeral<fm?"bad":""}">${pct(r.freqGeral)}</td><td class="${result.cls}">${esc(result.txt)}</td><td>${fmt(r.abs)}</td><td>${pct(r.freq)}</td><td>${esc(r.bimestre)}</td></tr>`;}).join(""):'<tr><td colspan="10" class="empty">Nenhum registro encontrado.</td></tr>';const people=new Map();VIEW.forEach(r=>people.set(r.turma+"|"+r.name,r));$("students").textContent=people.size;$("rows").textContent=VIEW.length;let approved=0,failed=0;VIEW.forEach(r=>getResultado(r.grade,r.freqGeral,gm,fm).txt==="Aprovado"?approved++:failed++);$("aprov").textContent=approved;$("reprov").textContent=failed;$("low").textContent=VIEW.filter(r=>r.grade!==null&&r.grade<gm).length;$("lowfg").textContent=[...people.values()].filter(r=>r.freqGeral!==null&&r.freqGeral<fm).length;const disabled=!VIEW.length;$("exportExcel").disabled=$("exportWord").disabled=disabled;$("exportAta").disabled=$("exportAtaReuniao").disabled=!DATA.length;}
+function populateFilters(){const turmas=[...new Set(DATA.map(r=>r.turma))].sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true})),bims=[...new Set(DATA.map(r=>r.bimestre))].sort((a,b)=>bimestreNumber(a)-bimestreNumber(b)),discs=[...new Set(DATA.map(r=>r.disc))].sort((a,b)=>a.localeCompare(b,"pt-BR"));$("turma").innerHTML='<option value="">Todas</option>'+turmas.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");$("bimestre").innerHTML='<option value="">Todos</option>'+bims.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");$("ataBimestres").innerHTML=bims.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");[...$("ataBimestres").options].forEach(o=>o.selected=true);$("disc").innerHTML='<option value="">Todas</option>'+discs.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");}
+const BIMESTRES=["1º Bimestre","2º Bimestre","3º Bimestre","4º Bimestre"];
+function shortDiscipline(name){
+ const n=norm(name).replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();
+ if(/^orientacao de estudos? (?:de )?lingua portuguesa$/.test(n)||n==="o e l port"||n==="oe l port")return "O.E. L. PORT.";
+ if(/^orientacao de estudos? (?:de )?matematica$/.test(n)||n==="o e mat"||n==="oe mat")return "O.E. MAT.";
+ const rules=[[/\barte\b/,"ARTE"],[/biologia/,"BIO"],[/educacao financeira/,"ED. FIN."],[/filosofia/,"FIL."],[/fisica/,"FIS."],[/geografia/,"GEO."],[/historia/,"HIST."],[/lingua inglesa|ingles/,"L. ING."],[/lingua portuguesa|portugues/,"L. PORT."],[/matematica/,"MAT."],[/quimica/,"QUIM."],[/redacao.*leitura|leitura.*redacao/,"RED. E LEIT."],[/redacao/,"RED."],[/educacao fisica/,"ED. FIS."]];
+ for(const [pattern,label] of rules)if(pattern.test(n))return label;
+ const words=String(name).trim().split(/\s+/);
+ if(words.length===1)return words[0].slice(0,8).toUpperCase();
+ return words.map(w=>w.slice(0,3).toUpperCase()).join(" ").slice(0,12);
+}
+function disciplineCategory(name){
+ const n=norm(name).replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();
+ const aliases={"arte":"arte","biol":"biologia","bio":"biologia","biologia":"biologia","educ":"educ","educacao fisica":"educ","ed fis":"educ","ed fisica":"educ","filos":"filos","filosofia":"filos","fisic":"fisica","fis":"fisica","fisica":"fisica","geo":"geo","geografia":"geo","hist":"hist","historia":"hist","l ing":"ling-inglesa","lingua inglesa":"ling-inglesa","ingles":"ling-inglesa","l port":"ling-portuguesa","lingua portuguesa":"ling-portuguesa","portugues":"ling-portuguesa","mat":"matematica","matematica":"matematica","quim":"quimica","quimica":"quimica","reda":"redacao","redacao":"redacao","ed fin":"ed-fin","educacao financeira":"ed-fin","red leit":"red-leit","redacao leitura":"red-leit","redacao e leitura":"red-leit","soc":"soc","sociologia":"soc","o e l port":"oe-port","oe l port":"oe-port","orientacao de estudos lingua portuguesa":"oe-port","orientacao de estudos portugues":"oe-port","orientacao de estudo lingua portuguesa":"oe-port","orientacao de estudo portugues":"oe-port","o e mat":"oe-mat","oe mat":"oe-mat","orientacao de estudos matematica":"oe-mat","orientacao de estudo matematica":"oe-mat"};
+ if(aliases[n])return aliases[n];
+ if(/^orientacao de estudos? (?:de )?(?:lingua portuguesa|portugues)$/.test(n))return "oe-port";
+ if(/^orientacao de estudos? (?:de )?matematica$/.test(n))return "oe-mat";
+ if(/^o e (?:lingua portuguesa|l port|portugues)$/.test(n))return "oe-port";
+ if(/^o e (?:matematica|mat)$/.test(n))return "oe-mat";
+ if(/^redacao (?:e )?leitura$/.test(n))return "red-leit";
+ if(/^educacao financeira$/.test(n))return "ed-fin";
+ return null;
+}
+const DISCIPLINES_BY_SERIES={1:new Set(["arte","biologia","educ","filos","fisica","geo","hist","ling-inglesa","ling-portuguesa","matematica","quimica","redacao","ed-fin","red-leit"]),2:new Set(["biologia","ed-fin","fisica","geo","hist","ling-inglesa","ling-portuguesa","matematica","quimica","red-leit","soc"]),3:new Set(["biologia","fisica","geo","hist","ling-portuguesa","matematica","oe-port","oe-mat","quimica"])};
+function disciplineBelongsToTurma(discipline,turma){const serie=seriesNumber(turma),category=disciplineCategory(discipline);return !!serie&&!!category&&DISCIPLINES_BY_SERIES[serie]?.has(category);}
+
+// ATA REUNIÃO — QUINTO CONCEITO: se houver Mapão de Quinto Conceito importado, ele é a avaliação FINAL
+// e passa a valer no lugar da média dos bimestres. Se não houver, usa a média dos bimestres como antes.
+function getQuintoData(){
+ const quinto=DATA.filter(r=>norm(r.bimestre).includes("quinto"));
+ if(!quinto.length) return null;
+ // Reaproveita a estrutura do getCouncilData, mas com periods = ["Quinto Conceito"]
+ const saved=DATA; DATA=quinto;
+ try{ const d=getCouncilData(false,["Quinto Conceito"],null,true); return d; }
+ finally{ DATA=saved; }
+}
+function displayGradeForCouncil(d){
+ // d = {average, values, ...} de getCouncilData. No Quinto, values[0] é a menção/nota final.
+ // A menção (ES/ET/EP) fica guardada em DATA como mention; procuramos aqui:
+ return d.average;
+}
+
+function getCouncilData(ignoreFilters=false,selectedBims=null,allowedStudents=null,curriculumOnly=false){
+ const selectedTurma=ignoreFilters?"":$("turma").value,search=ignoreFilters?"":norm($("q").value),selectedSituation=ignoreFilters?"":norm($("situation").value),selectedDiscipline=ignoreFilters?"":$("disc").value;
+ const source=DATA.filter(r=>(!curriculumOnly||disciplineBelongsToTurma(r.disc,r.turma))&&(!selectedTurma||r.turma===selectedTurma)&&(!search||norm(r.name).includes(search))&&(!selectedSituation||norm(r.sit)===selectedSituation)&&(!selectedDiscipline||r.disc===selectedDiscipline)&&(!selectedBims||selectedBims.includes(r.bimestre))&&(!allowedStudents||allowedStudents.has(norm(r.turma)+"|"+norm(r.name))));
+ const disciplineLabels=new Map();
+ const disciplineKey=name=>disciplineCategory(name)||("nome:"+norm(shortDiscipline(name)));
+ for(const r of source){const key=disciplineKey(r.disc);if(!disciplineLabels.has(key))disciplineLabels.set(key,r.disc);}
+ const disciplineKeys=[...disciplineLabels.keys()].sort((a,b)=>disciplineLabels.get(a).localeCompare(disciplineLabels.get(b),"pt-BR"));
+ const disciplineNames=disciplineKeys.map(k=>disciplineLabels.get(k));
+ const students=new Map();
+ for(const r of source){const key=norm(r.turma)+"|"+norm(r.name);if(!students.has(key))students.set(key,{turma:r.turma,name:r.name,sit:r.sit,latest:null,disciplines:new Map()});const student=students.get(key);if(!student.latest||bimestreNumber(r.bimestre)>bimestreNumber(student.latest.bimestre)||(bimestreNumber(r.bimestre)===bimestreNumber(student.latest.bimestre)&&r.freqGeral!==null&&student.latest.freqGeral===null))student.latest=r;
+  const dk=disciplineKey(r.disc);if(!student.disciplines.has(dk))student.disciplines.set(dk,new Map());const byBim=student.disciplines.get(dk),old=byBim.get(r.bimestre);if(!old||(old.grade===null&&r.grade!==null))byBim.set(r.bimestre,r);}
+ const periods=selectedBims||BIMESTRES;
+ const result=[...students.values()].map(student=>{const disciplineResults=disciplineKeys.map(dk=>{const byBim=student.disciplines.get(dk)||new Map(),values=periods.map(b=>byBim.get(b)?.grade??null),absences=periods.map(b=>byBim.get(b)?.abs??null),valid=values.filter(v=>v!==null),average=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:null;return{name:disciplineLabels.get(dk),values,absences,average};});const validAverages=disciplineResults.map(d=>d.average).filter(v=>v!==null),generalAverage=validAverages.length?validAverages.reduce((a,b)=>a+b,0)/validAverages.length:null;return{turma:student.turma,name:student.name,sit:student.latest?.sit||student.sit,freqGeral:student.latest?.freqGeral??null,disciplines:disciplineResults,generalAverage};}).sort((a,b)=>a.turma.localeCompare(b.turma,"pt-BR",{numeric:true})||a.name.localeCompare(b.name,"pt-BR"));
+ return{students:result,disciplines:disciplineNames,turmas:[...new Set(result.map(s=>s.turma))]};
+}
+function councilOverallResult(student,gradeMin,freqMin){if(student.generalAverage===null)return{txt:"SEM MÉDIA",cls:"missing"};return getResultado(student.generalAverage,student.freqGeral,gradeMin,freqMin);}
+function councilFileName(ext){const turma=$("turma").value||"Todas_as_turmas";return ("Conselho_de_Classe_"+turma).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9_-]+/g,"_")+"."+ext;}
+function exportCouncilExcel(){
+ if(!DATA.length)return;
+ if(typeof XLSX==="undefined"){alert("A biblioteca Excel não foi carregada.");return;}
+ const data=getCouncilData();
+ if(!data.students.length){alert("Não há alunos para gerar o relatório com os filtros atuais.");return;}
+ const gradeMin=num($("grade").value)??5, freqMin=num($("freqGeral").value)??75;
+ const wb=XLSX.utils.book_new();
+ const border={top:{style:"thin",color:{rgb:"D0D5DD"}},bottom:{style:"thin",color:{rgb:"D0D5DD"}},left:{style:"thin",color:{rgb:"D0D5DD"}},right:{style:"thin",color:{rgb:"D0D5DD"}}};
+ const style=(fill,fontColor="172033",bold=false,align="center")=>({fill:{patternType:"solid",fgColor:{rgb:fill}},font:{name:"Arial",sz:10,bold,color:{rgb:fontColor}},alignment:{horizontal:align,vertical:"center",wrapText:true},border});
+ const titleStyle=style("FFFFFF","17365D",true,"left"),subtitleStyle=style("FFFFFF","17365D",true,"left"),coordinatorStyle=style("FFFFFF","17365D",true,"left"),metaStyle=style("F2F4F7","344054",false,"left"),headerStyle=style("185ABD","FFFFFF",true),subHeaderStyle=style("DCE6F7","17365D",true),normalStyle=style("FFFFFF"),alternateStyle=style("F5F8FC"),approvedStyle=style("E2F0D9","26713B",true),failedStyle=style("FCE4D6","C00000",true),missingStyle=style("FFF2CC","7F6000",true),neutralStyle=style("EAF0F8","344054",true);
+ const applyTop=(ws,lastCol,title,subtitle,meta,headerRow)=>{for(let c=0;c<=lastCol;c++){for(const [r,st] of [[0,titleStyle],[1,subtitleStyle],[2,coordinatorStyle],[3,metaStyle],[headerRow,headerStyle]]){const a=XLSX.utils.encode_cell({r,c});if(ws[a])ws[a].s=st;}}ws["!rows"]=[{hpt:28},{hpt:26},{hpt:22},{hpt:22},{hpt:8},{hpt:25}];};
+ const rows=[["📖  E.E. Prof. \"Neydy de Campos Melges\""],["CONSELHO DE CLASSE — CONSOLIDADO ANUAL"],["PROFESSOR COORDENADOR: ______________________________________________"],["Turma(s): "+(data.turmas.join(", ")||"—"),"Ano letivo: 2026","Notas bimestrais e médias finais por disciplina"],[]];
+ const top=["ALUNO","SITUAÇÃO"],bottom=["",""],merges=[];let col=2;
+ for(const d of data.disciplines){top.push(shortDiscipline(d),"","",""," ");bottom.push(...BIMESTRES,"MÉDIA");merges.push({s:{r:4,c:col},e:{r:4,c:col+4}});col+=5;}
+ top.push("MÉDIA GERAL","FRE GERAL ANUAL (%)","RESULTADO FINAL");bottom.push("","","");rows.push(top,bottom);
+ for(const st of data.students){const line=[st.name,st.sit];for(const d of st.disciplines){for(const value of d.values)line.push(value===null?"—":Math.round(value));line.push(d.average===null?"—":Math.round(d.average));}const overall=councilOverallResult(st,gradeMin,freqMin);line.push(st.generalAverage===null?"—":Math.round(st.generalAverage),st.freqGeral===null?"—":Number(st.freqGeral.toFixed(1)),overall.txt.toUpperCase());rows.push(line);}
+ const ws=XLSX.utils.aoa_to_sheet(rows),lastCol=top.length-1,lastRow=rows.length-1;
+ ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:lastCol}},{s:{r:1,c:0},e:{r:1,c:lastCol}},{s:{r:2,c:0},e:{r:2,c:lastCol}},{s:{r:3,c:0},e:{r:3,c:lastCol}},...merges,{s:{r:4,c:0},e:{r:5,c:0}},{s:{r:4,c:1},e:{r:5,c:1}},{s:{r:4,c:col},e:{r:5,c:col}},{s:{r:4,c:col+1},e:{r:5,c:col+1}},{s:{r:4,c:col+2},e:{r:5,c:col+2}}];
+ ws["!cols"]=[{wch:38},{wch:15},...data.disciplines.flatMap(()=>[{wch:9},{wch:9},{wch:9},{wch:9},{wch:10}]),{wch:14},{wch:20},{wch:20}];
+ ws["!freeze"]={xSplit:2,ySplit:6};ws["!autofilter"]={ref:`A6:${XLSX.utils.encode_col(lastCol)}${rows.length}`};
+ applyTop(ws,lastCol,titleStyle,subtitleStyle,metaStyle,4);
+ for(let c=0;c<=lastCol;c++){const a=XLSX.utils.encode_cell({r:5,c});if(ws[a])ws[a].s=subHeaderStyle;}
+ for(let r=6;r<=lastRow;r++){const st=data.students[r-6],base=r%2?alternateStyle:normalStyle;for(let c=0;c<=lastCol;c++){const addr=XLSX.utils.encode_cell({r,c});if(!ws[addr])continue;let chosen=base;if(c===1)chosen=neutralStyle;if(c>=2&&c<col){const offset=(c-2)%5,disc=st.disciplines[Math.floor((c-2)/5)];if(offset===4)chosen=disc.average===null?missingStyle:(disc.average<gradeMin?failedStyle:approvedStyle);else {const value=disc.values[offset];chosen=value===null?missingStyle:(value<gradeMin?failedStyle:base);}}if(c===col)chosen=st.generalAverage===null?missingStyle:(st.generalAverage<gradeMin?failedStyle:approvedStyle);if(c===col+1)chosen=st.freqGeral===null?missingStyle:(st.freqGeral<freqMin?failedStyle:approvedStyle);if(c===col+2){const result=councilOverallResult(st,gradeMin,freqMin);chosen=result.txt==="Aprovado"?approvedStyle:(result.txt==="SEM MÉDIA"?missingStyle:failedStyle);}ws[addr].s=chosen;}}
+ ws["!rows"]=[{hpt:28},{hpt:26},{hpt:22},{hpt:22},{hpt:8},{hpt:26},{hpt:24},...data.students.map(()=>({hpt:22}))];
+ XLSX.utils.book_append_sheet(wb,ws,"Consolidado");
+ for(let bi=0;bi<BIMESTRES.length;bi++){
+  const bim=BIMESTRES[bi],sheetRows=[["📖  E.E. Prof. \"Neydy de Campos Melges\""],[`CONSELHO DE CLASSE — ${bim.toUpperCase()}`],["PROFESSOR COORDENADOR: ______________________________________________"],["Turma(s): "+(data.turmas.join(", ")||"—"),"Ano letivo: 2026","Notas e faltas referentes somente a este bimestre"],[]];
+  const h=["ALUNO","SITUAÇÃO"],sub=["",""],disciplineStarts=[];let c=2;
+  for(const d of data.disciplines){h.push(shortDiscipline(d),"");sub.push("M","F");disciplineStarts.push(c);c+=2;}
+  h.push("MÉDIA DO BIMESTRE","FRE GERAL ANUAL (%)");sub.push("","");
+  sheetRows.push(h,sub);
+  for(const st of data.students){const line=[st.name,st.sit],marks=[];for(const d of st.disciplines){const value=d.values[bi]??null,absence=d.absences[bi]??null;marks.push(value);line.push(value===null?"—":Math.round(value),absence===null?"—":Number(absence.toFixed(1)));}const valid=marks.filter(v=>v!==null),avg=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:null;line.push(avg===null?"—":Math.round(avg),st.freqGeral===null?"—":Number(st.freqGeral.toFixed(1)));sheetRows.push(line);}
+  const sh=XLSX.utils.aoa_to_sheet(sheetRows),lc=h.length-1,lr=sheetRows.length-1;
+  sh["!merges"]=[{s:{r:0,c:0},e:{r:0,c:lc}},{s:{r:1,c:0},e:{r:1,c:lc}},{s:{r:2,c:0},e:{r:2,c:lc}},{s:{r:3,c:0},e:{r:3,c:lc}},{s:{r:4,c:0},e:{r:5,c:0}},{s:{r:4,c:1},e:{r:5,c:1}},...disciplineStarts.map(x=>({s:{r:4,c:x},e:{r:4,c:x+1}})),{s:{r:4,c:c},e:{r:5,c:c}},{s:{r:4,c:c+1},e:{r:5,c:c+1}}];
+  sh["!cols"]=[{wch:38},{wch:15},...data.disciplines.flatMap(()=>[{wch:12},{wch:12}]),{wch:18},{wch:20}];
+  sh["!freeze"]={xSplit:2,ySplit:6};sh["!autofilter"]={ref:`A6:${XLSX.utils.encode_col(lc)}${sheetRows.length}`};
+  for(let x=0;x<=lc;x++){for(const [r,st] of [[0,titleStyle],[1,subtitleStyle],[2,coordinatorStyle],[3,metaStyle],[4,headerStyle],[5,subHeaderStyle]]){const a=XLSX.utils.encode_cell({r,c:x});if(sh[a])sh[a].s=st;}}
+  for(let r=6;r<=lr;r++){const st=data.students[r-6],base=r%2?alternateStyle:normalStyle;for(let x=0;x<=lc;x++){const a=XLSX.utils.encode_cell({r,c:x});if(!sh[a])continue;let chosen=base;if(x===1)chosen=neutralStyle;else if(x>=2&&x<c){const di=Math.floor((x-2)/2),offset=(x-2)%2,value=offset===0?st.disciplines[di].values[bi]??null:st.disciplines[di].absences[bi]??null;chosen=value===null?missingStyle:(offset===0&&value<gradeMin?failedStyle:base);}else if(x===c){const marks=st.disciplines.map(d=>d.values[bi]).filter(v=>v!==null),avg=marks.length?marks.reduce((a,b)=>a+b,0)/marks.length:null;chosen=avg===null?missingStyle:(avg<gradeMin?failedStyle:approvedStyle);}else if(x===c+1)chosen=st.freqGeral===null?missingStyle:(st.freqGeral<freqMin?failedStyle:approvedStyle);sh[a].s=chosen;}}
+  sh["!rows"]=[{hpt:28},{hpt:26},{hpt:22},{hpt:22},{hpt:8},{hpt:26},{hpt:24},...data.students.map(()=>({hpt:22}))];
+  XLSX.utils.book_append_sheet(wb,sh,`${bi+1}º Bimestre`);
+ }
+ XLSX.writeFile(wb,councilFileName("xlsx"));
+}
+function seriesNumber(turma){
+ const t=norm(turma).replace(/\s+/g," ").trim();
+ const explicit=t.match(/(?:^|\b)([1-3])\s*(?:ª|º|a|o)\s*(?:serie|ano)\b/);
+ if(explicit)return Number(explicit[1]);
+ const named=t.match(/(?:^|\b)([1-3])\s*(?:serie|ano)\b/);
+ if(named)return Number(named[1]);
+ const short=t.match(/(?:^|\b)([1-3])\s*(?:ª|º)\s*[a-f]?(?:\b|$)/);
+ return short?Number(short[1]):null;
+}
+function exportAtaConsolidada(){
+ if(!DATA.length)return;
+ if(typeof XLSX==="undefined"){alert("A biblioteca Excel não foi carregada.");return;}
+ const selectedBims=[...$("ataBimestres").selectedOptions].map(o=>o.value).sort((a,b)=>bimestreNumber(a)-bimestreNumber(b));
+ if(!selectedBims.length){alert("Selecione pelo menos um bimestre para a ATA.");return;}
+ const showAverages=selectedBims.length>1;
+ const ataOverallResult=(student,gradeMin,freqMin)=>{ if(student.generalAverage===null)return{txt:"SEM MÉDIA",cls:"missing"}; const failedDisciplines=student.disciplines.filter(d=>d.average!==null&&d.average<gradeMin).length; const freqFail=student.freqGeral!==null&&student.freqGeral<freqMin; if(failedDisciplines>3&&freqFail)return{txt:"Reprovado por Nota e Frequência",cls:"bad"}; if(failedDisciplines>3)return{txt:"Reprovado por Nota",cls:"bad"}; return getResultado(student.generalAverage,student.freqGeral,gradeMin,freqMin); };
+ const allowedStudents=new Set(VIEW.map(r=>norm(r.turma)+"|"+norm(r.name)));
+ const data=getCouncilData(false,selectedBims,allowedStudents,true);
+ if(!data.students.length){alert("Não há alunos que correspondam aos filtros atuais e aos bimestres selecionados.");return;}
+ const gm=num($("grade").value)??5;
+ const fm=num($("freqGeral").value)??75;
+ const wb=XLSX.utils.book_new();
+ const border={top:{style:"thin",color:{rgb:"D0D5DD"}},bottom:{style:"thin",color:{rgb:"D0D5DD"}},left:{style:"thin",color:{rgb:"D0D5DD"}},right:{style:"thin",color:{rgb:"D0D5DD"}}};
+ const st=(fill,color="172033",bold=false,align="center")=>({fill:{patternType:"solid",fgColor:{rgb:fill}},font:{name:"Arial",sz:10,bold,color:{rgb:color}},alignment:{horizontal:align,vertical:"center",wrapText:true},border});
+ const title=st("FFFFFF","17365D",true,"left");
+ const sub=st("FFFFFF","17365D",true,"left");
+ const meta=st("F2F4F7","344054",false,"left");
+ const head=st("185ABD","FFFFFF",true);
+ const normal=st("FFFFFF");
+ const alt=st("F5F8FC");
+ const ok=st("E2F0D9","26713B",true);
+ const bad=st("FCE4D6","C00000",true);
+ const missing=st("FFF2CC","7F6000",true);
+ const neutral=st("EAF0F8","344054",true);
+ const makeSheet=(students,sheetName)=>{
+  const sheetTurmas=[...new Set(students.map(x=>norm(x.turma)))];
+  const disciplineIndexes=data.disciplines.map((d,i)=>({d,i})).filter(({d})=>sheetTurmas.some(turmaKey=>{const turma=students.find(x=>norm(x.turma)===turmaKey)?.turma;return turma ? disciplineBelongsToTurma(d,turma) : false;})).map(x=>x.i);
+  const sheetDisciplines=disciplineIndexes.map(i=>data.disciplines[i]);
+  const rows=[["📖  E.E. Prof. \"Neydy de Campos Melges\""],[`ATA CONSOLIDADA — ${sheetName.toUpperCase()} — ${selectedBims.join(" / ").toUpperCase()}`],["PROFESSOR COORDENADOR: ______________________________________________"],[`Turmas: ${[...new Set(students.map(x=>x.turma))].join(", ")} | Ano letivo: 2026`],[]];
+  const h=["TURMA","ALUNO","SITUAÇÃO"];
+  // ATA: MAT 1,2,3,4 | próxima matéria... | depois TODAS as médias juntas antes da média geral
+  for(const d of sheetDisciplines){
+   for(let bi=0;bi<selectedBims.length;bi++){
+    h.push(bi===0 ? shortDiscipline(d)+" "+bimestreNumber(selectedBims[bi]) : String(bimestreNumber(selectedBims[bi])));
+   }
+  }
+  if(showAverages){
+   for(const d of sheetDisciplines){
+    h.push(shortDiscipline(d)+" MÉDIA");
+   }
+  }
+  if(showAverages){h.push("MÉDIA GERAL");}
+  h.push("FRE GERAL ANUAL (%)");
+  if(showAverages){h.push("RESULTADO FINAL");}
+  rows.push(h);
+  for(const student of students){
+   const studentDisciplines=disciplineIndexes.map(i=>student.disciplines[i]);
+   const line=[student.turma,student.name,student.sit];
+   for(const d of studentDisciplines){
+    for(const v of d.values){line.push(v===null?"—":Math.round(v));}
+   }
+   if(showAverages){
+    for(const d of studentDisciplines){
+     line.push(d.average===null?"—":Math.round(d.average));
+    }
+   }
+   if(showAverages){line.push(student.generalAverage===null?"—":Math.round(student.generalAverage));}
+   line.push(student.freqGeral===null?"—":Number(student.freqGeral.toFixed(1)));
+   if(showAverages){const result=ataOverallResult(student,gm,fm);line.push(result.txt.toUpperCase());}
+   rows.push(line);
+  }
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  const lastCol=h.length-1;
+  const lastRow=rows.length-1;
+  const bimesterColumns=sheetDisciplines.length*selectedBims.length;
+  const averageStart=3+bimesterColumns;
+  const averageColumns=showAverages?sheetDisciplines.length:0;
+  const generalAverageCol=showAverages?averageStart+averageColumns:-1;
+  const frequencyCol=showAverages?generalAverageCol+1:lastCol;
+  const resultCol=showAverages?lastCol:-1;
+  ws["!merges"]=[0,1,2,3].map(r=>({s:{r,c:0},e:{r,c:lastCol}}));
+  const columns=[{wch:16},{wch:36},{wch:15}];
+  for(const d of sheetDisciplines){
+   for(const bim of selectedBims){columns.push({wch:11});}
+  }
+  if(showAverages){
+   for(const d of sheetDisciplines){columns.push({wch:12});}
+   columns.push({wch:14});
+  }
+  columns.push({wch:20});
+  if(showAverages){columns.push({wch:22});}
+  ws["!cols"]=columns;
+  ws["!freeze"]={xSplit:3,ySplit:6};
+  ws["!autofilter"]={ref:`A6:${XLSX.utils.encode_col(lastCol)}${rows.length}`};
+  ws["!rows"]=[{hpt:28},{hpt:26},{hpt:22},{hpt:22},{hpt:8},{hpt:30},...students.map(()=>({hpt:22}))];
+  for(let c=0;c<=lastCol;c++){for(const [r,style] of [[0,title],[1,sub],[2,sub],[3,meta],[5,head]]){const a=XLSX.utils.encode_cell({r,c});if(ws[a])ws[a].s=style;}}
+  for(let r=6;r<=lastRow;r++){
+   const student=students[r-6];
+   const studentDisciplines=disciplineIndexes.map(i=>student.disciplines[i]);
+   for(let c=0;c<=lastCol;c++){
+    const a=XLSX.utils.encode_cell({r,c});
+    if(!ws[a])continue;
+    let style=r%2?alt:normal;
+    if(c===2){style=neutral;}
+    else if(c>=3&&c<3+bimesterColumns){
+     const di=Math.floor((c-3)/selectedBims.length);
+     const off=(c-3)%selectedBims.length;
+     const v=studentDisciplines[di].values[off];
+     style=v===null?missing:(v<gm?bad:style);
+    }
+    else if(showAverages&&c>=averageStart&&c<averageStart+averageColumns){const di=c-averageStart;const v=studentDisciplines[di].average;style=v===null?missing:(v<gm?bad:ok);}
+    else if(showAverages&&c===generalAverageCol){style=student.generalAverage===null?missing:(student.generalAverage<gm?bad:ok);}
+    else if(c===frequencyCol){style=student.freqGeral===null?missing:(student.freqGeral<fm?bad:ok);}
+    else if(showAverages&&c===resultCol){const result=ataOverallResult(student,gm,fm);style=result.txt==="Aprovado"?ok:(result.txt==="SEM MÉDIA"?missing:bad);}
+    ws[a].s=style;
+   }
+  }
+  XLSX.utils.book_append_sheet(wb,ws,sheetName.slice(0,31));
+ };
+ makeSheet(data.students,"Geral");
+ const turmaGroups=new Map();
+ for(const student of data.students){const key=norm(student.turma);if(!turmaGroups.has(key)){turmaGroups.set(key,{label:student.turma,students:[]});}turmaGroups.get(key).students.push(student);}
+ const usedNames=new Set(["geral"]);
+ for(const group of [...turmaGroups.values()].sort((a,b)=>a.label.localeCompare(b.label,"pt-BR",{numeric:true}))){
+  let base=String(group.label||"Turma").replace(/[\\/?*\[\]:]/g,"-").trim().slice(0,31)||"Turma";
+  let sheetName=base;let n=2;
+  while(usedNames.has(norm(sheetName))){const suffix=` (${n++})`;sheetName=base.slice(0,31-suffix.length)+suffix;}
+  usedNames.add(norm(sheetName));
+  makeSheet(group.students,sheetName);
+ }
+ const suffix=selectedBims.map(b=>bimestreNumber(b)).join("_");
+ XLSX.writeFile(wb,`ATA_Consolidada_Bimestre_${suffix}.xlsx`);
+}
+
+// ATA REUNIÃO — Nome, Média por matéria, Situação, Assinatura dos Pais (à direita)
+// Abaixo: matérias com nome completo + assinatura do professor (à direita)
+// Abaixo de tudo: Diretor (esquerda) | CGP (centro) | GOE (direita)
+function exportAtaReuniaoExcel(){
+ if(!DATA.length)return;
+ if(typeof XLSX==="undefined"){alert("A biblioteca Excel não foi carregada.");return;}
+ const selectedBims=[...$("ataBimestres").selectedOptions].map(o=>o.value).sort((a,b)=>bimestreNumber(a)-bimestreNumber(b));
+ const useBims=selectedBims.length?selectedBims:null;
+ const allowedStudents=new Set(VIEW.map(r=>norm(r.turma)+"|"+norm(r.name)));
+ const quintoData=getQuintoData();
+ const data=quintoData||getCouncilData(false,useBims,allowedStudents,true);
+ const isQuinto=!!quintoData;
+ const mentionByKey=new Map();
+ if(isQuinto){ for(const r of DATA.filter(x=>norm(x.bimestre).includes("quinto"))){ if(r.mention) mentionByKey.set(norm(r.turma)+"|"+norm(r.name)+"|"+norm(r.disc), r.mention); } }
+ if(!data.students.length){alert("Não há alunos para gerar a ATA Reunião com os filtros atuais.");return;}
+ const gm=num($("grade").value)??5, fm=num($("freqGeral").value)??75;
+ const ataOverall=(student)=>{ const hasMention=student.disciplines.some(d=>mentionByKey.has(norm(student.turma)+"|"+norm(student.name)+"|"+norm(d.name))); if(hasMention&&student.generalAverage===null){ const epCount=student.disciplines.filter(d=>mentionByKey.get(norm(student.turma)+"|"+norm(student.name)+"|"+norm(d.name))==="EP").length; if(epCount>0) return{txt: epCount>3?"Reprovado por Nota":"Reprovado por Nota"}; return{txt:"Aprovado"}; } if(student.generalAverage===null)return{txt:"SEM MÉDIA"}; const failed=student.disciplines.filter(d=>d.average!==null&&d.average<gm).length; const freqFail=student.freqGeral!==null&&student.freqGeral<fm; if(failed>3&&freqFail)return{txt:"Reprovado por Nota e Frequência"}; if(failed>3)return{txt:"Reprovado por Nota"}; return getResultado(student.generalAverage,student.freqGeral,gm,fm); };
+ const wb=XLSX.utils.book_new();
+ const border={top:{style:"thin",color:{rgb:"D0D5DD"}},bottom:{style:"thin",color:{rgb:"D0D5DD"}},left:{style:"thin",color:{rgb:"D0D5DD"}},right:{style:"thin",color:{rgb:"D0D5DD"}}};
+ const st=(fill,color="172033",bold=false,align="center")=>({fill:{patternType:"solid",fgColor:{rgb:fill}},font:{name:"Arial",sz:10,bold,color:{rgb:color}},alignment:{horizontal:align,vertical:"center",wrapText:true},border});
+ const title=st("FFFFFF","17365D",true,"left"), sub=st("FFFFFF","17365D",true,"left"), meta=st("F2F4F7","344054",false,"left"), head=st("185ABD","FFFFFF",true), normal=st("FFFFFF"), alt=st("F5F8FC"), ok=st("E2F0D9","26713B",true), bad=st("FCE4D6","C00000",true), missing=st("FFF2CC","7F6000",true), neutral=st("EAF0F8","344054",true), center=st("FFFFFF","172033",false,"center"), centerBold=st("FFFFFF","172033",true,"center");
+ const makeSheet=(students,sheetName)=>{
+  const sheetTurmas=[...new Set(students.map(x=>norm(x.turma)))];
+  const discIdx=data.disciplines.map((d,i)=>({d,i})).filter(({d})=>sheetTurmas.some(k=>{const t=students.find(x=>norm(x.turma)===k)?.turma;return t?disciplineBelongsToTurma(d,t):false;})).map(x=>x.i);
+  const sheetDiscs=discIdx.map(i=>data.disciplines[i]);
+  const bimLabel=useBims?useBims.join(" / "):"Todos os bimestres";
+  const rows=[
+   ["\uD83D\uDCD6  E.E. Prof. \"Neydy de Campos Melges\""],
+   [`ATA REUNIÃO — ${sheetName.toUpperCase()} — ${(isQuinto?"QUINTO CONCEITO (AVALIAÇÃO FINAL)":bimLabel).toUpperCase()}`],
+   ["PROFESSOR COORDENADOR: ______________________________________________"],
+   [`Turmas: ${[...new Set(students.map(x=>x.turma))].join(", ")} | Ano letivo: 2026 | Critério: média mínima ${gm} e FRE mínima ${fm}%`],
+   []
+  ];
+  // Cabeçalho: Nome | Média por matéria... | Situação | Assinatura dos Pais (direita)
+  const h=["ALUNO"];
+  for(const d of sheetDiscs) h.push(shortDiscipline(d)+(isQuinto?" QUINTO":" MÉDIA"));
+  h.push("MÉDIA GERAL","SITUAÇÃO DO ALUNO","ASSINATURA DOS PAIS / RESPONSÁVEL");
+  rows.push(h);
+  const firstDataRow=rows.length;
+  for(const student of students){
+   const sDiscs=discIdx.map(i=>student.disciplines[i]);
+   const line=[student.name];
+   for(const d of sDiscs){ const men=mentionByKey.get(norm(student.turma)+"|"+norm(student.name)+"|"+norm(d.name)); line.push(men?men:(d.average===null?"—":Math.round(d.average))); }
+   line.push(student.generalAverage===null?"—":Math.round(student.generalAverage));
+   line.push(ataOverall(student).txt.toUpperCase());
+   line.push(""); // assinatura dos pais
+   rows.push(line);
+  }
+  const lastDataRow=rows.length-1;
+  const lastCol=h.length-1;
+  // Bloco 2: matérias com nome completo + assinatura do professor à direita
+  rows.push([],["MATÉRIAS — NOME COMPLETO","ASSINATURA DO PROFESSOR"]);
+  const profHeaderRow=rows.length-1;
+  for(const d of sheetDiscs){ rows.push([d,""]); }
+  const lastProfRow=rows.length-1;
+  // Bloco 3: Diretor | CGP | GOE — esquerda, centro, direita
+  rows.push([],[],["_________________________________","_________________________________","_________________________________"],["DIRETOR","CGP","GOE"],["","",""],["_________________________________","_________________________________","_________________________________"],["DIRETOR(A)","CGP","GOE"]);
+  // Na prática o bloco acima usa 3 colunas; vamos mapear para a largura total com merges abaixo
+  const ws=XLSX.utils.aoa_to_sheet(rows);
+  // Merges do cabeçalho
+  ws["!merges"]=[
+   {s:{r:0,c:0},e:{r:0,c:lastCol}},
+   {s:{r:1,c:0},e:{r:1,c:lastCol}},
+   {s:{r:2,c:0},e:{r:2,c:lastCol}},
+   {s:{r:3,c:0},e:{r:3,c:lastCol}},
+   // Bloco professores: título ocupa toda a largura? Mantém 2 colunas: matéria (larga) + assinatura
+   {s:{r:profHeaderRow,c:0},e:{r:profHeaderRow,c:Math.max(1,lastCol-2)}},
+   {s:{r:profHeaderRow,c:Math.max(2,lastCol-1)},e:{r:profHeaderRow,c:lastCol}},
+  ];
+  // Merges do rodapé Diretor/CGP/GOE: divide a largura total em 3 partes
+  const totalCols=lastCol+1;
+  const part=Math.floor(totalCols/3);
+  const footerStart=lastProfRow+3; // linha das linhas de assinatura
+  const footerLabelRow=footerStart+1;
+  // footerStart e footerLabelRow já existem em rows; adiciona merges para esses 2 pares de linhas
+  // rows: [blank, blank, linhas, labels] -> precisamos localizar: lastProfRow+1=blank, +2=blank, +3=linhas, +4=labels, +5=blank, +6=linhas2, +7=labels2
+  // Usamos apenas o primeiro conjunto (linhas+labels) para Diretor/CGP/GOE
+  ws["!merges"].push(
+   {s:{r:footerStart,c:0},e:{r:footerStart,c:part-1}},
+   {s:{r:footerStart,c:part},e:{r:footerStart,c:part*2-1}},
+   {s:{r:footerStart,c:part*2},e:{r:footerStart,c:lastCol}},
+   {s:{r:footerLabelRow,c:0},e:{r:footerLabelRow,c:part-1}},
+   {s:{r:footerLabelRow,c:part},e:{r:footerLabelRow,c:part*2-1}},
+   {s:{r:footerLabelRow,c:part*2},e:{r:footerLabelRow,c:lastCol}}
+  );
+  // Larguras: Aluno larga, médias estreitas, situação média, assinatura dos pais larga
+  const cols=[{wch:38}];
+  for(const d of sheetDiscs) cols.push({wch:12});
+  cols.push({wch:14},{wch:24},{wch:34});
+  ws["!cols"]=cols;
+  ws["!freeze"]={xSplit:1,ySplit:6};
+  ws["!autofilter"]={ref:`A6:${XLSX.utils.encode_col(lastCol)}${lastDataRow+1}`};
+  ws["!rows"]=[{hpt:28},{hpt:26},{hpt:22},{hpt:22},{hpt:8},{hpt:30},...students.map(()=>({hpt:24}))];
+  // Estilos cabeçalho
+  for(let c=0;c<=lastCol;c++){ for(const [r,style] of [[0,title],[1,sub],[2,sub],[3,meta],[5,head]]){ const a=XLSX.utils.encode_cell({r,c}); if(ws[a]) ws[a].s=style; } }
+  // Estilos dados alunos
+  for(let r=firstDataRow;r<=lastDataRow;r++){
+   const student=students[r-firstDataRow];
+   const sDiscs=discIdx.map(i=>student.disciplines[i]);
+   for(let c=0;c<=lastCol;c++){
+    const a=XLSX.utils.encode_cell({r,c}); if(!ws[a]) continue;
+    let style=r%2?alt:normal;
+    if(c===0) style=normal;
+    else if(c>=1&&c<=sheetDiscs.length){ const v=sDiscs[c-1].average; style=v===null?missing:(v<gm?bad:ok); }
+    else if(c===sheetDiscs.length+1){ style=student.generalAverage===null?missing:(student.generalAverage<gm?bad:ok); }
+    else if(c===sheetDiscs.length+2){ const res=ataOverall(student).txt; style=res==="Aprovado"?ok:(res==="SEM MÉDIA"?missing:bad); }
+    else if(c===lastCol){ style=center; }
+    ws[a].s=style;
+   }
+  }
+  // Estilos bloco professores
+  for(let r=profHeaderRow;r<=lastProfRow;r++){
+   for(let c=0;c<=lastCol;c++){
+    const a=XLSX.utils.encode_cell({r,c}); if(!ws[a]) continue;
+    if(r===profHeaderRow) ws[a].s=head;
+    else if(c===0) ws[a].s=st("FFFFFF","172033",false,"left");
+    else ws[a].s=center;
+   }
+  }
+  // Estilos rodapé Diretor/CGP/GOE
+  for(const r of [footerStart,footerLabelRow]){
+   for(let c=0;c<=lastCol;c++){ const a=XLSX.utils.encode_cell({r,c}); if(ws[a]) ws[a].s=(r===footerLabelRow?centerBold:center); }
+  }
+  // Altura das linhas de assinatura do rodapé
+  ws["!rows"][footerStart]={hpt:28};
+  XLSX.utils.book_append_sheet(wb,ws,sheetName.slice(0,31));
+ };
+ makeSheet(data.students,"Geral");
+ const groups=new Map();
+ for(const st of data.students){ const k=norm(st.turma); if(!groups.has(k)) groups.set(k,{label:st.turma,students:[]}); groups.get(k).students.push(st); }
+ const used=new Set(["geral"]);
+ for(const g of [...groups.values()].sort((a,b)=>a.label.localeCompare(b.label,"pt-BR",{numeric:true}))){
+  let base=String(g.label||"Turma").replace(/[\\/?*\[\]:]/g,"-").trim().slice(0,31)||"Turma";
+  let name=base, n=2;
+  while(used.has(norm(name))){ const suf=` (${n++})`; name=base.slice(0,31-suf.length)+suf; }
+  used.add(norm(name)); makeSheet(g.students,name);
+ }
+ XLSX.writeFile(wb,`ATA_Reuniao_${useBims?useBims.map(b=>bimestreNumber(b)).join("_"):"todos"}.xlsx`);
+}
+
+function exportCouncilWord(){if(!DATA.length)return;const data=getCouncilData();if(!data.students.length){alert("Não há alunos para gerar o relatório com os filtros atuais.");return;}const gradeMin=num($("grade").value)??5,freqMin=num($("freqGeral").value)??75,headers=["Aluno","Situação"];for(const d of data.disciplines)headers.push(d+" 1º",d+" 2º",d+" 3º",d+" 4º",d+" Média",d+" Resultado");headers.push("Média geral","FRE geral","Resultado geral");const head=headers.map(h=>`<th>${esc(h)}</th>`).join("");const body=data.students.map((st,index)=>{let cells=`<td>${esc(st.name)}</td><td>${esc(st.sit)}</td>`;for(const d of st.disciplines){for(const v of d.values)cells+=`<td class="${v===null?"missing":""}">${v===null?"—":fmt(v)}</td>`;const status=d.average===null?"—":(d.average<gradeMin?"REPROVADO":"APROVADO"),cls=d.average===null?"missing":(d.average<gradeMin?"fail":"pass");cells+=`<td class="${cls}"><b>${d.average===null?"—":fmt(d.average)}</b></td><td class="${cls}"><b>${status}</b></td>`;}const overall=councilOverallResult(st,gradeMin,freqMin),cls=overall.txt==="Aprovado"?"pass":(overall.txt==="SEM MÉDIA"?"missing":"fail");cells+=`<td class="${st.generalAverage===null?"missing":cls}"><b>${st.generalAverage===null?"—":fmt(st.generalAverage)}</b></td><td class="${st.freqGeral===null?"missing":(st.freqGeral<freqMin?"fail":"pass")}">${st.freqGeral===null?"—":pct(st.freqGeral)}</td><td class="${cls}"><b>${esc(overall.txt.toUpperCase())}</b></td>`;return `<tr class="${index%2?"alt":""}">${cells}</tr>`;}).join("");const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>@page{size:A3 landscape;margin:1.2cm}body{font-family:Arial,sans-serif;font-size:8pt}.header{display:flex;align-items:center;gap:18px;border-bottom:3px solid #185abd;padding:0 0 12px;margin-bottom:14px}.crest{width:78px;height:78px;flex:0 0 78px;border:3px solid #185abd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38pt;color:#185abd}.headtext{flex:1}.school{font-size:17pt;font-weight:bold;color:#17365d}.subtitle{font-size:14pt;font-weight:bold;margin:5px 0;color:#17365d}.coordinator{font-size:12pt;font-weight:bold;margin-top:5px;color:#17365d}.meta{margin:12px 0}.data{border-collapse:collapse;width:100%;font-size:7pt}.data th,.data td{border:1px solid #aab4c3;padding:4px;text-align:center}.data th{background:#185abd;color:white}.data td:first-child{text-align:left;min-width:180px}.data tr.alt{background:#f3f6fb}.pass{background:#e2f0d9;color:#26713b;font-weight:bold}.fail{background:#fce4d6;color:#c00000;font-weight:bold}.missing{background:#fff2cc;color:#7f6000}.legend{margin-top:10px;font-size:8pt}.green{color:#26713b}.red{color:#c00000}</style></head><body><div class="header"><div class="crest">📖</div><div class="headtext"><div class="school">E.E. Prof. “Neydy de Campos Melges”</div><div class="subtitle">CONSELHO DE CLASSE — CONSOLIDADO ANUAL</div><div class="coordinator">PROFESSOR COORDENADOR: __________________________________</div></div></div><div><b>Ano letivo:</b> 2026</div><div class="meta"><b>Turma(s):</b> ${esc(data.turmas.join(", ")||"—")} &nbsp;&nbsp; <b>Alunos:</b> ${data.students.length} &nbsp;&nbsp; <b>Critério:</b> média mínima ${fmt(gradeMin)} e frequência mínima ${fmt(freqMin)}%</div><table class="data"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table><div class="legend"><b>Legenda:</b> <span class="green">APROVADO</span> &nbsp; <span class="red">REPROVADO</span> &nbsp; <span style="background:#fff2cc">Amarelo: dado não disponível</span></div></body></html>`;const blob=new Blob(["\ufeff",html],{type:"application/msword;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=councilFileName("doc");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$("file").addEventListener("change",async event=>{const files=[...event.target.files];if(!files.length)return;if(typeof XLSX==="undefined"){$("msg").className="error";$("msg").textContent="A biblioteca XLSX não carregou. Verifique sua conexão com a internet e atualize a página.";return;}DATA=[];VIEW=[];const failures=[];for(let i=0;i<files.length;i++){try{$("msg").className="status";$("msg").textContent=`Lendo ${i+1}/${files.length}: ${files[i].name}`;const workbook=XLSX.read(await files[i].arrayBuffer(),{type:"array"}),bim=detectBimestre(files[i].name),parsed=parseWorkbook(workbook,bim);DATA.push(...parsed);}catch(error){failures.push(files[i].name+": "+error.message);}}if(!DATA.length){$("msg").className="error";$("msg").textContent="Nenhum arquivo foi importado. "+failures.join(" | ");render();return;}populateFilters();const turmaCount=new Set(DATA.map(r=>r.turma)).size,studentCount=new Set(DATA.map(r=>r.turma+"|"+r.name)).size,loaded=[...new Set(DATA.map(r=>r.bimestre))].sort((a,b)=>bimestreNumber(a)-bimestreNumber(b));$("msg").className=failures.length?"error":"status";$("msg").textContent=`Importados: ${files.length-failures.length}/${files.length} arquivos | Bimestres: ${loaded.join(", ")} | ${turmaCount} turmas | ${studentCount} alunos | ${DATA.length} registros`+(failures.length?" | Falhas: "+failures.join(" ; "):"");apply();});
+["q","grade","abs","freq","freqGeral"].forEach(id=>$(id).addEventListener("input",apply));["turma","bimestre","disc","situation","useGrade","useAbs","useFreq","useFreqGeral","andMode","accumMode","onlyFail"].forEach(id=>$(id).addEventListener("change",apply));
+$("clear").addEventListener("click",()=>{DATA=[];VIEW=[];$("file").value="";$("q").value="";$("grade").value="5";$("freqGeral").value="75";$("abs").value="";$("freq").value="75";$("useGrade").checked=false;$("useFreqGeral").checked=false;$("useAbs").checked=false;$("useFreq").checked=false;$("andMode").checked=false;$("accumMode").checked=true;$("onlyFail").checked=false;$("situation").value="ativo";$("msg").textContent="";$("msg").className="";$("turma").innerHTML='<option value="">Todas</option>';$("bimestre").innerHTML='<option value="">Todos</option>';$("disc").innerHTML='<option value="">Todas</option>';$("ataBimestres").innerHTML="";render();});
+$("exportExcel").addEventListener("click",()=>{if(!VIEW.length)return;const gm=num($("grade").value)??5,fm=num($("freqGeral").value)??75,rows=VIEW.map(r=>({Turma:r.turma,Bimestre:r.bimestre,Aluno:r.name,"Situação":r.sit,Disciplina:r.disc,"Nota / Média":r.grade??"","FRE Geral (%)":r.freqGeral!==null?Number(r.freqGeral.toFixed(1)):"",Resultado:getResultado(r.grade,r.freqGeral,gm,fm).txt,Faltas:r.abs??"","FRE Disc. (%)":r.freq!==null?Number(r.freq.toFixed(1)):""}));const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Filtrado");XLSX.writeFile(wb,"mapao_com_resultado.xlsx");});
+$("exportWord").addEventListener("click",()=>{if(!VIEW.length)return;const turma=$("turma").value||"Todas",bim=$("accumMode").checked?"Média acumulada":($("bimestre").value||"Todos"),discipline=$("disc").value||"Todas",gm=num($("grade").value)??5,fm=num($("freqGeral").value)??75,unique=new Map();VIEW.forEach(r=>unique.set([norm(r.turma),norm(r.bimestre),norm(r.name),norm(r.disc)].join("|"),r));const wordRows=[...unique.values()].sort((a,b)=>a.turma.localeCompare(b.turma,"pt-BR",{numeric:true})||a.disc.localeCompare(b.disc,"pt-BR")||a.name.localeCompare(b.name,"pt-BR")),lines=wordRows.map(r=>{const result=getResultado(r.grade,r.freqGeral,gm,fm);return `<tr><td>${esc(r.bimestre)}</td><td>${esc(r.name)}</td><td>${esc(r.disc)}</td><td>${fmt(r.grade)}</td><td>${pct(r.freqGeral)}</td><td><b>${esc(result.txt)}</b></td></tr>`;}).join(""),html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>@page{size:A4 landscape;margin:1.5cm}body{font-family:Arial,sans-serif;font-size:10pt}.center{text-align:center}.school{font-size:14pt;font-weight:bold}.data{width:100%;border-collapse:collapse;font-size:9pt}.data th,.data td{border:1px solid #000;padding:5px}</style></head><body><div class="center"><div class="school">E.E. PROFª NEYDY DE CAMPOS MELGES</div><b>UNIDADE REGIONAL DE ENSINO LESTE 2</b><p>Ano letivo — 2026</p></div><p><b>Bimestre:</b> ${esc(bim)} &nbsp; <b>Disciplina:</b> ${esc(discipline)} &nbsp; <b>Turma:</b> ${esc(turma)} &nbsp; <b>Critério:</b> Nota menor que ${gm} | FRE menor que ${fm}%</p><h3 style="text-align:center">Relação dos alunos - Resultado Final</h3><table class="data"><thead><tr><th>Bimestre</th><th>Aluno</th><th>Disciplina</th><th>Nota/Média</th><th>FRE Geral Anual</th><th>Resultado</th></tr></thead><tbody>${lines}</tbody></table></body></html>`,blob=new Blob(["\ufeff",html],{type:"application/msword;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`relatorio_resultado_${bim}_${turma}.doc`.replace(/[^a-zA-Z0-9._-]+/g,"_");document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$("exportAta").addEventListener("click",exportAtaConsolidada);$("exportAtaReuniao").addEventListener("click",exportAtaReuniaoExcel);
+render();
+</script>
+</body>
+</html>
