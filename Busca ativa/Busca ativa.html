@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🚨 Radar da Busca Ativa — Quem está sumindo?</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#fef2f2;color:#0f172a;min-height:100vh}
+.top{max-width:1150px;margin:0 auto;padding:22px 16px 0}
+.hero{background:linear-gradient(135deg,#7f1d1d,#dc2626 45%,#f97316 80%,#facc15);position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:26px;box-shadow:0 16px 40px rgba(220,38,38,.3)}
+.hero:after{content:"📡";position:absolute;right:18px;top:8px;font-size:110px;opacity:.18}
+.hero h1{font-size:30px;margin:8px 0 6px;line-height:1.15}.hero p{opacity:.92;font-size:14px;line-height:1.6}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 26px rgba(15,23,42,.08);max-width:1150px;margin:14px auto}
+.card h2{font-size:17px;margin-bottom:8px}.card p{color:#64748b;font-size:13px;line-height:1.6}
+input,select{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;margin:6px 0}
+button{border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+.btn-red{background:#dc2626;color:#fff}.btn-gray{background:#e2e8f0;color:#0f172a}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fef2f2;border-radius:16px;padding:14px;text-align:center}.kpi b{font-size:26px;display:block}.kpi span{font-size:12px;color:#64748b}
+.gridTurmas{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:14px}@media(max-width:900px){.gridTurmas{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.gridTurmas{grid-template-columns:repeat(2,1fr)}}
+.cardTurma{background:#fff;border:2px solid #e2e8f0;border-radius:18px;padding:16px 12px;text-align:center;cursor:pointer;transition:.15s}
+.cardTurma:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,.14)}
+.cardTurma.ativo{border-color:#dc2626;background:#fef2f2}
+.cardTurma b{font-size:22px;display:block}.cardTurma .num{font-size:30px;font-weight:900;color:#dc2626;line-height:1}.cardTurma .num.ok{color:#059669}
+.cardTurma span{font-size:12px;color:#64748b}.cardTurma .serie{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th{text-align:left;background:#f1f5f9;padding:10px;border-bottom:1px solid #e2e8f0}td{padding:10px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.alerta{background:#fee2e2;color:#991b1b;padding:4px 10px;border-radius:999px;font-weight:800;font-size:12px}
+.atencao{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px}
+.footer{max-width:1150px;margin:0 auto;padding:0 16px 24px;display:flex;justify-content:space-between;color:#64748b;font-size:12px}
+#printArea{display:none}
+@media print{
+  body{background:#fff} body *{visibility:hidden}
+  #printArea, #printArea *{visibility:visible}
+  #printArea{display:block;position:absolute;left:0;top:0;width:100%;padding:16px}
+  .no-print{display:none !important}
+}
+</style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="top"><div class="hero"><span class="badge">🔍 RADAR INTELIGENTE • E.E. Prof. Neydy de Campos Melges</span><h1>🚨 Radar da Busca Ativa<br><span style="font-size:22px;font-weight:400;opacity:.95">Quem está sumindo da escola?</span></h1><p>Este radar varre as faltas e aponta na hora quem está se afastando — por turma, por série, com a quantidade que <b>você</b> escolher. Achou, ligou para a família, trouxe de volta. 💙</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700">🎯 Encontra quem falta</span><span style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700">📞 Prioriza quem ligar primeiro</span><span style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700">🏫 Traz o aluno de volta</span></div></div></div>
+
+<div class="card no-print">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<label style="background:#dc2626;color:#fff;border-radius:999px;padding:14px 26px;font-weight:700;cursor:pointer;font-size:15px">📤 Subir planilha<input type="file" id="arquivoPlanilha" accept=".csv,.xlsx,.xls" onchange="lerPlanilha(event)" style="display:none"></label>
+<span id="status" style="font-size:13px;color:#64748b">Escolha a planilha de respostas (CSV ou Excel) para ver os alunos.</span>
+</div>
+<p style="margin-top:8px">Como subir: na planilha do Google, clique em <b>Arquivo → Fazer download → CSV</b> (ou Excel), depois clique em <b>📤 Subir planilha</b> e escolha o arquivo que baixou. Ele lê na hora.</p>
+</div>
+
+<div class="card no-print">
+<h2>🎛️ Ajuste o radar do seu jeito</h2>
+<div class="row">
+<div><label>Série</label><select id="fSerie" onchange="render()"><option value="">Todas as séries</option><option value="1">1ª série</option><option value="2">2ª série</option><option value="3">3ª série</option></select></div>
+<div><label>Turma</label><select id="fTurma" onchange="render()"><option value="">Todas as turmas</option></select></div>
+<div><label>Buscar aluno</label><input id="fAluno" placeholder="Nome do aluno..." oninput="render()"></div>
+</div>
+<div class="row" style="margin-top:10px">
+<div><label>🔢 Quantidade mínima de faltas que quero ver</label><input id="fMin" type="number" min="1" value="15" oninput="render()" placeholder="Ex: 5, 10, 15, 20..."></div>
+<div><label>📅 Contar as faltas como?</label><select id="fModo" onchange="render()"><option value="total">Total geral (soma todas as faltas)</option><option value="janela">Só dentro de 15 dias</option></select></div>
+<div><label>&nbsp;</label><button class="btn-gray" style="width:100%" onclick="document.getElementById('fMin').value=15;document.getElementById('fModo').value='total';render()">Voltar para 15 faltas</button></div>
+</div>
+<p style="margin-top:8px">Ex: coloque <b>5</b> para ver quem tem 5 faltas ou mais. Coloque <b>1</b> para ver todo mundo que já faltou.</p>
+<div class="kpis">
+<div class="kpi"><b id="kAlunos">0</b><span id="kAlunosLabel">Alunos com 15+ faltas</span></div>
+<div class="kpi"><b id="kTotal">0</b><span>Total de faltas contadas</span></div>
+<div class="kpi"><b id="kSerie1">0</b><span>Na 1ª série</span></div>
+<div class="kpi"><b id="kSerie2">0</b><span>Na 2ª / 3ª série</span></div>
+</div>
+
+<h2 style="margin-top:18px">👆 Clique no card da turma para ver quem o radar achou nela</h2>
+<p style="margin-top:4px">Cada card já conta quantos alunos daquela turma atendem o filtro de quantidade que você colocou lá em cima.</p>
+<div class="gridTurmas" id="cardsTurmas"></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn-gray" onclick="limparTurma()">↩️ Mostrar todas as turmas de novo</button><span id="turmaSel" style="align-self:center;font-size:13px;color:#64748b"></span></div>
+
+<div style="overflow-x:auto"><table><thead><tr><th>Aluno</th><th>Série / Turma</th><th>Faltas</th><th>Período</th><th>Telefone do responsável</th><th>Situação</th></tr></thead><tbody id="tbody"><tr><td colspan="6" style="color:#64748b">Carregando... clique em "Pegar dados do site" se demorar.</td></tr></tbody></table></div>
+</div>
+
+<div class="card no-print" id="cardImprimir" style="display:none">
+<h2>🖨️ Imprimir lista da Busca Ativa</h2>
+<p>Imprime só os alunos que estão na tabela agora (com o filtro que você escolheu), com turma, aluno, faltas e um campo de observação para anotar a busca ativa de cada um.</p>
+<button class="btn-red" onclick="imprimirBuscaAtiva()">🖨️ Imprimir lista da Busca Ativa</button>
+</div>
+
+<div id="printArea"></div>
+<div class="footer"><span>Desenvolvido por <b>Professor Michel, Raquel e Tamires</b></span><span>Escola Estadual Prof. Neydy de Campos Melges</span></div>
+
+<script>
+const LINK_FIXO="https://docs.google.com/spreadsheets/d/e/2PACX-1vQAR79mvMxywTCgRUIVPJeh9Wrn350dOAXP1_B4TXTnPqU0jKoKEOfjwzDT7CLijMsSBQtCvX9DK8nF/pub?output=csv";
+let dados=[]; let alertas=[];
+const TURMAS_TODAS=["1ºA","1ºB","1ºC","1ºD","1ºE","1ºF","2ºA","2ºB","2ºC","2ºD","2ºE","2ºF","3ºA","3ºB","3ºC","3ºD","3ºE","3ºF"];
+function parseCSV(text){
+  const linhas=[]; let cur="", dentro=false, linha=[];
+  for(let i=0;i<text.length;i++){ const ch=text[i];
+    if(ch=='"'){ if(dentro && text[i+1]=='"'){cur+='"';i++;} else dentro=!dentro; }
+    else if(ch=="," && !dentro){ linha.push(cur); cur=""; }
+    else if((ch=="\n"||ch=="\r") && !dentro){ if(ch=="\r"&&text[i+1]=="\n") i++; linha.push(cur); linhas.push(linha); linha=[]; cur=""; }
+    else cur+=ch;
+  }
+  if(cur!==""||linha.length){ linha.push(cur); linhas.push(linha); }
+  return linhas.filter(r=>r.some(c=>c.trim()!==""));
+}
+function soDigitos(tel){ return String(tel||"").replace(/[^0-9]/g,""); }
+function numeroWhats(tel){ let d=soDigitos(tel); if(d.length===10||d.length===11) d="55"+d; if(d.length===12&&d.startsWith("550")) d="55"+d.slice(3); return d; }
+function linkWhats(a){ const d=numeroWhats(a.tel); const msg="Olá! Aqui é da E.E. Prof. Neydy de Campos Melges. Estamos entrando em contato sobre "+a.aluno+" ("+(a.turma||"")+") — notamos algumas faltas e queremos ajudar no retorno às aulas. Podemos conversar?"; return "https://wa.me/"+d+"?text="+encodeURIComponent(msg); }
+function normalizar(rows){
+  if(!rows.length) return [];
+  const head=rows[0].map(h=>h.trim().toLowerCase());
+  const idx=(...nomes)=>head.findIndex(h=>nomes.some(n=>h.includes(n)));
+  const iData=idx("carimbo","data","timestamp"), iTurma=idx("turma"), iAluno=idx("aluno","nome"), iPres=idx("presença","presenca","presente"), iTel=idx("telefone do respons","telefone respons","telefone","celular","fone","contato");
+  return rows.slice(1).map(r=>{
+    let turma=(r[iTurma]||"").trim();
+    const mTurma=turma.match(/^([123])\s*º?\s*([A-Fa-f])$/);
+    if(mTurma) turma=mTurma[1]+"º"+mTurma[2].toUpperCase();
+    return {data:(r[iData]||"").trim(), turma, aluno:(r[iAluno]||"").trim(), pres:(r[iPres]||"").trim(), tel:iTel>=0?(r[iTel]||"").trim():""};
+  }).filter(x=>x.aluno);
+}
+function parseData(str){
+  const m=str.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m) return new Date(+m[3], +m[2]-1, +m[1]);
+  const d=new Date(str); return isNaN(d)?null:d;
+}
+function calcularAlertas(){
+  const porAluno={};
+  dados.forEach(d=>{
+    if(!/falta/i.test(d.pres)) return;
+    const dt=parseData(d.data); if(!dt) return;
+    const chave=d.aluno+"|"+d.turma;
+    if(!porAluno[chave]) porAluno[chave]={aluno:d.aluno, turma:d.turma, tel:d.tel||"", datas:[]}; else if(!porAluno[chave].tel && d.tel) porAluno[chave].tel=d.tel;
+    const chaveDia=dt.toISOString().slice(0,10);
+    if(!porAluno[chave].datas.some(x=>x.toISOString().slice(0,10)===chaveDia)) porAluno[chave].datas.push(dt);
+  });
+  alertas=[];
+  Object.values(porAluno).forEach(a=>{
+    a.datas.sort((x,y)=>x-y);
+    let melhor={qtd:0, inicio:null, fim:null};
+    for(let i=0;i<a.datas.length;i++){
+      let qtd=0; let fim=a.datas[i];
+      for(let j=i;j<a.datas.length;j++){
+        const diff=(a.datas[j]-a.datas[i])/(1000*60*60*24);
+        if(diff<=14){ qtd++; fim=a.datas[j]; } else break;
+      }
+      if(qtd>melhor.qtd) melhor={qtd, inicio:a.datas[i], fim};
+    }
+    const serie=(a.turma.match(/^[123]/)||[""])[0];
+    alertas.push({...a, qtd:melhor.qtd, qtdJanela:melhor.qtd, qtdTotal:a.datas.length, inicio:melhor.inicio, fim:melhor.fim, serie, totalFaltas:a.datas.length});
+  });
+  alertas.sort((x,y)=>y.qtdTotal-x.qtdTotal);
+  const sel=document.getElementById("fTurma");
+  const atual=sel.value;
+  sel.innerHTML='<option value="">Todas as turmas</option>'+TURMAS_TODAS.map(t=>`<option>${t}</option>`).join("");
+  [...new Set(alertas.map(a=>a.turma))].forEach(t=>{ if(!TURMAS_TODAS.includes(t) && ![...sel.options].some(o=>o.value===t)){ const o=document.createElement("option"); o.value=t; o.textContent=t; sel.appendChild(o); } });
+  sel.value=atual;
+}
+function renderCardsTurmas(){
+  const minFaltas=parseInt(document.getElementById("fMin").value||"15",10);
+  const modo=document.getElementById("fModo").value||"total";
+  const fSerie=document.getElementById("fSerie").value;
+  const fAluno=(document.getElementById("fAluno").value||"").toLowerCase();
+  const turmaSel=document.getElementById("fTurma").value;
+  const box=document.getElementById("cardsTurmas");
+  if(!box) return;
+  box.innerHTML=TURMAS_TODAS.map(t=>{
+    const serie=t[0];
+    if(fSerie && serie!==fSerie) return "";
+    const alunos=alertas.filter(a=>{
+      if(a.turma!==t) return false;
+      if(fAluno && !a.aluno.toLowerCase().includes(fAluno)) return false;
+      const qtd = modo==="janela" ? a.qtdJanela : a.qtdTotal;
+      return qtd>=minFaltas;
+    });
+    const ativo = turmaSel===t ? "ativo" : "";
+    const numCls = alunos.length===0 ? "ok" : "";
+    return `<button class="cardTurma ${ativo}" onclick="clicarTurma('${t}')"><span class="serie">${serie}ª série</span><b>${t}</b><div class="num ${numCls}">${alunos.length}</div><span>${alunos.length===1?"aluno":"alunos"} com ${minFaltas}+ faltas</span></button>`;
+  }).join("");
+  const lbl=document.getElementById("turmaSel");
+  if(lbl) lbl.textContent = turmaSel ? `Mostrando só: ${turmaSel} — clique em outra turma ou em "Mostrar todas"` : "";
+}
+function clicarTurma(t){
+  document.getElementById("fTurma").value=t;
+  const sel=document.getElementById("fTurma");
+  if(![...sel.options].some(o=>o.value===t)){ const o=document.createElement("option"); o.value=t; o.textContent=t; sel.appendChild(o); sel.value=t; }
+  render();
+  document.getElementById("tbody").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function limparTurma(){ document.getElementById("fTurma").value=""; render(); }
+function render(){
+  const fSerie=document.getElementById("fSerie").value;
+  const fTurma=document.getElementById("fTurma").value;
+  const fAluno=(document.getElementById("fAluno").value||"").toLowerCase();
+  const minFaltas=parseInt(document.getElementById("fMin").value||"15",10);
+  const modo=document.getElementById("fModo").value||"total";
+  const lista=alertas.filter(a=>{
+    if(fSerie && a.serie!==fSerie) return false;
+    if(fTurma && a.turma!==fTurma) return false;
+    if(fAluno && !a.aluno.toLowerCase().includes(fAluno)) return false;
+    const qtd = modo==="janela" ? a.qtdJanela : a.qtdTotal;
+    if(qtd < minFaltas) return false;
+    return true;
+  }).map(a=>({...a, qtdExibir: modo==="janela" ? a.qtdJanela : a.qtdTotal}));
+  renderCardsTurmas();
+  document.getElementById("kAlunos").textContent=lista.length;
+  const lbl=document.getElementById("kAlunosLabel"); if(lbl) lbl.textContent=`Alunos com ${minFaltas}+ faltas`;
+  document.getElementById("kTotal").textContent=lista.reduce((s,a)=>s+a.totalFaltas,0);
+  document.getElementById("kSerie1").textContent=alertas.filter(a=>a.serie==="1").length;
+  document.getElementById("kSerie2").textContent=alertas.filter(a=>a.serie==="2"||a.serie==="3").length;
+  const fmt=d=>d?d.toLocaleDateString("pt-BR"):"—";
+  document.getElementById("tbody").innerHTML=lista.map(a=>{
+    const cls=a.qtdExibir>=15?"alerta":"atencao";
+    const txt=a.qtdExibir>=15?"🚨 URGENTE — Busca Ativa":"⚠️ Atenção";
+    return `<tr><td><b>${a.aluno}</b><br><span style="color:#64748b;font-size:12px">Total de faltas: ${a.totalFaltas}</span></td><td>${a.serie? a.serie+"ª série":"—"} • ${a.turma}</td><td><b>${a.qtdExibir} faltas</b><br><span style="color:#64748b;font-size:12px">${modo==='janela'?'em 15 dias':'no total'}</span></td><td>${fmt(a.inicio)} até ${fmt(a.fim)}</td><td>${a.tel?`<div style="display:flex;flex-direction:column;gap:6px;min-width:150px"><span>${a.tel}</span><a href="${linkWhats(a)}" target="_blank" rel="noopener" style="display:inline-block;text-align:center;background:#25D366;color:#fff;padding:8px 10px;border-radius:999px;font-weight:700;font-size:12px;text-decoration:none">💬 WhatsApp</a><a href="tel:${soDigitos(a.tel)}" style="display:inline-block;text-align:center;background:#e2e8f0;color:#0f172a;padding:8px 10px;border-radius:999px;font-weight:700;font-size:12px;text-decoration:none">📞 Ligar</a></div>`:"—"}</td><td><span class="${cls}">${txt}</span></td></tr>`;
+  }).join("")||'<tr><td colspan="6" style="color:#64748b">Nenhum aluno com essa quantidade de faltas e esses filtros. Tente baixar o número no filtro. 🎉</td></tr>';
+  const ci=document.getElementById("cardImprimir"); if(ci) ci.style.display = lista.length? "block":"none";
+  window._listaAtual = lista; window._minAtual = minFaltas; window._modoAtual = modo;
+}
+function imprimirBuscaAtiva(){
+  const lista=window._listaAtual||[];
+  if(!lista.length){ alert("Nenhum aluno na tabela para imprimir. Ajuste o filtro primeiro."); return; }
+  const minFaltas=window._minAtual||15;
+  const modo=window._modoAtual||"total";
+  const hoje=new Date().toLocaleDateString("pt-BR");
+  const turmas=[...new Set(lista.map(a=>a.turma))].join(", ");
+  const fmt=d=>d?d.toLocaleDateString("pt-BR"):"—";
+  const linhas=lista.map((a,i)=>{
+    const faltas = modo==="janela" ? a.qtdJanela : a.qtdTotal;
+    return `<tr><td style="text-align:center">${i+1}</td><td>${a.turma}</td><td><b>${a.aluno}</b></td><td style="text-align:center">${faltas}</td><td style="text-align:center">${fmt(a.inicio)} até ${fmt(a.fim)}</td><td style="text-align:center">${a.tel||"—"}</td><td style="min-width:220px;border-bottom:1px solid #000">&nbsp;</td></tr>`;
+  }).join("");
+  document.getElementById("printArea").innerHTML=`
+    <div style="font-family:Arial,sans-serif;color:#000">
+      <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px">
+        <div style="font-size:13px">E.E. PROF. NEYDY DE CAMPOS MELGES</div>
+        <div style="font-size:20px;font-weight:800">🚨 BUSCA ATIVA — LISTA DE ALUNOS</div>
+        <div style="font-size:12px">Data: ${hoje} &nbsp;•&nbsp; Filtro: ${minFaltas}+ faltas (${modo==="janela"?"dentro de 15 dias":"total geral"}) &nbsp;•&nbsp; Turma(s): ${turmas}</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:14px">
+        <thead><tr><th style="border:1px solid #000;padding:8px">Nº</th><th style="border:1px solid #000;padding:8px">Turma</th><th style="border:1px solid #000;padding:8px">Aluno</th><th style="border:1px solid #000;padding:8px">Faltas</th><th style="border:1px solid #000;padding:8px">Período</th><th style="border:1px solid #000;padding:8px">Telefone do responsável</th><th style="border:1px solid #000;padding:8px">Observação da Busca Ativa</th></tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>
+      <p style="font-size:12px;margin-top:10px">Observação: anotar contato com a família, motivo da falta, retorno à escola e encaminhamentos.</p>
+      <div style="display:flex;justify-content:space-between;margin-top:44px;font-size:13px">
+        <div style="text-align:center">___________________________<br>Coordenação</div>
+        <div style="text-align:center">___________________________<br>Direção</div>
+        <div style="text-align:center">___________________________<br>Data: ____/____/________</div>
+      </div>
+    </div>`;
+  window.print();
+}
+function lerPlanilha(ev){
+  const f=ev.target.files[0]; if(!f) return;
+  const nome=f.name.toLowerCase();
+  document.getElementById("status").textContent="⏳ Lendo planilha "+f.name+"...";
+  if(nome.endsWith(".xlsx") || nome.endsWith(".xls")){
+    const leitor=new FileReader();
+    leitor.onload=()=>{
+      try{
+        const wb=XLSX.read(leitor.result,{type:"array"});
+        const nomeAba=wb.SheetNames.find(n=>n.toLowerCase().includes("resposta"))||wb.SheetNames[0];
+        const rows=XLSX.utils.sheet_to_json(wb.Sheets[nomeAba],{header:1});
+        const rowsStr=rows.map(r=>r.map(c=>c==null?"":String(c)));
+        dados=normalizar(rowsStr);
+        calcularAlertas(); render();
+        document.getElementById("status").textContent=`✅ ${dados.length} respostas lidas da planilha ${f.name}.`;
+      }catch(e){ document.getElementById("status").textContent="❌ Não consegui ler esse Excel: "+e.message; }
+    };
+    leitor.readAsArrayBuffer(f);
+  } else {
+    const leitor=new FileReader();
+    leitor.onload=()=>{ dados=normalizar(parseCSV(leitor.result)); calcularAlertas(); render(); document.getElementById("status").textContent=`✅ ${dados.length} respostas lidas do arquivo ${f.name}.`; };
+    leitor.readAsText(f);
+  }
+  ev.target.value="";
+}
+async function carregar(){
+  const st=document.getElementById("status");
+  st.textContent="⏳ Buscando dados do site...";
+  const tentativas=[LINK_FIXO, LINK_FIXO.replace("pub?output=csv","export?format=csv")];
+  for(const url of tentativas){
+    try{
+      const res=await fetch(url); if(!res.ok) continue;
+      const txt=await res.text(); if(!txt||txt.length<10) continue;
+      dados=normalizar(parseCSV(txt));
+      if(!dados.length) continue;
+      calcularAlertas(); render();
+      st.textContent=`✅ ${dados.length} respostas lidas do site. ${alertas.length} aluno(s) com pelo menos 1 falta.`;
+      return;
+    }catch(e){}
+  }
+  st.textContent="❌ Não consegui pegar os dados do site. Confira se a planilha está publicada como CSV.";
+}
+// Não carrega sozinho — espera você subir a planilha
+</script>
+</body>
+</html>
