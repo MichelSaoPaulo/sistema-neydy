@@ -3,302 +3,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATPC — Apresentação Livre + Ata</title>
+<title>ATPC — Cadastrar + Cards</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:#eef2ff;color:#0f172a}
-.top{max-width:1060px;margin:0 auto;padding:20px 16px 0}
+.top{max-width:1180px;margin:0 auto;padding:20px 16px 0}
 .hero{background:linear-gradient(135deg,#1e3a8a,#4f46e5 55%,#7c3aed);color:#fff;border-radius:26px;padding:24px}
-.hero h1{font-size:28px}
-.hero p{opacity:.92;font-size:14px;margin-top:8px;line-height:1.6;max-width:760px}
-.wrap{max-width:1060px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 26px rgba(15,23,42,.08);margin-bottom:14px}
-.card h2{font-size:18px;margin-bottom:4px}
-.sub{font-size:13px;color:#64748b;line-height:1.5;margin-bottom:12px}
-label{font-size:12px;font-weight:800;text-transform:uppercase;color:#475569;display:block;margin:11px 0 5px}
+.hero h1{font-size:26px}.hero p{opacity:.92;font-size:14px;margin-top:8px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 26px rgba(15,23,42,.08);margin-bottom:16px}
+.card h2{font-size:19px;margin-bottom:4px}.sub{font-size:13px;color:#64748b;line-height:1.5;margin-bottom:12px}
+label{font-size:12px;font-weight:800;text-transform:uppercase;color:#475569;display:block;margin:12px 0 5px}
 input,textarea{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none;font-family:inherit}
-textarea{min-height:70px;resize:vertical}
-input:focus,textarea:focus{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+textarea{min-height:70px;resize:vertical}input:focus,textarea:focus{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:640px){.row{grid-template-columns:1fr}}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;font-size:14px}
-.btn-p{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
-.btn-g{background:#dcfce7;color:#166534}
-.btn-y{background:#fef3c7;color:#92400e}
-.btn-r{background:#fee2e2;color:#991b1b}
-.btn-d{background:#f1f5f9;color:#334155}
+.btn{border:0;border-radius:999px;padding:13px 18px;font-weight:800;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 2px 8px rgba(15,23,42,.10);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;white-space:nowrap}.btn:active{transform:scale(.97)}.btn:hover{filter:brightness(1.05);box-shadow:0 4px 14px rgba(15,23,42,.16)}
+.btn-p{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}.btn-g{background:#16a34a;color:#fff}.btn-y{background:#fef3c7;color:#92400e}.btn-r{background:#fee2e2;color:#991b1b}.btn-d{background:#f1f5f9;color:#334155}
+.btn-grande{width:100%;padding:17px;font-size:17px;border-radius:999px;margin-top:16px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.bloco{border:2px solid #e2e8f0;border-radius:18px;padding:16px;margin-bottom:12px;background:#fff}
-.bloco img{border-radius:14px;display:block;background:#f8fafc}
-.bloco h3{font-size:22px;line-height:1.3}
-.bloco p{font-size:15px;line-height:1.7;color:#334155;white-space:pre-wrap;margin-top:8px}
-.bloco .legenda{font-size:13px;color:#64748b;text-align:center;margin-top:8px}
-.mini{font-size:12px;color:#64748b;line-height:1.6}
-.empty{text-align:center;padding:28px;color:#64748b;line-height:1.6}
-.ata{background:#fff;border:2px solid #0f172a;border-radius:4px;padding:28px;font-size:14px;line-height:1.8;white-space:pre-wrap}
-.ata h3{text-align:center;font-size:18px}
-.ata table{width:100%;border-collapse:collapse;margin-top:10px}
-.ata table th{ text-align:left;background:#f1f5f9;padding:10px;border:1px solid #0f172a;font-size:13px}
-.ata table td{padding:14px 10px;border:1px solid #0f172a;vertical-align:bottom}
-.ata table td.ass{width:55%}
-.ata table td.nome{width:45%;font-weight:600}
-.ata .linha{border-bottom:1px solid #94a3b8;height:28px;margin:8px 0 14px}
-.footer{max-width:1060px;margin:0 auto;padding:0 16px 30px;color:#64748b;font-size:12px}
-body.apresentar .edit-only{display:none!important}
-body.apresentar .top,body.apresentar .footer{display:none}
-body.apresentar .wrap{max-width:900px}
-body.apresentar .bloco{border:0;box-shadow:none;padding:28px 10px;border-bottom:1px solid #e2e8f0;border-radius:0}
-body.apresentar .bloco h3{font-size:32px}
-body.apresentar .bloco p{font-size:19px}
-.hero-apres{display:none}
-body.apresentar .hero-apres{display:block!important;background:linear-gradient(135deg,#1e3a8a,#4f46e5,#7c3aed);color:#fff;border-radius:26px;padding:36px;text-align:center;margin-bottom:10px}
-#barraApres{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:999px;padding:8px;gap:8px;z-index:99}
-body.apresentar #barraApres{display:flex}
-#barraApres button{border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;background:#fff;color:#0f172a}
-@media print{
-  body{background:#fff}
-  body *{visibility:hidden}
-  #areaImprimir,#areaImprimir *{visibility:visible}
-  #areaImprimir{position:absolute;left:0;top:0;width:100%;padding:0}
-  .no-print{display:none!important}
-}
+.bloco{border:2px solid #e2e8f0;border-radius:16px;padding:14px;margin-bottom:12px;background:#f8fafc}
+.bloco img{border-radius:12px;display:block;max-width:100%}
+.mini{font-size:12px;color:#64748b;line-height:1.6}.empty{text-align:center;padding:24px;color:#64748b;line-height:1.6}
+.aviso{margin-top:12px;padding:11px 12px;border-radius:12px;font-size:13px;font-weight:700;display:none}
+.aviso.ok{display:block;background:#dcfce7;color:#166534}.aviso.erro{display:block;background:#fee2e2;color:#991b1b}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card-atpc{background:#f8fafc;border:2px solid #e2e8f0;border-radius:22px;padding:20px}
+.card-atpc.editando{border-color:#4f46e5;background:#eef2ff}
+.card-atpc h3{font-size:18px;line-height:1.3}.card-atpc .meta{font-size:13px;color:#64748b;margin:6px 0;line-height:1.6}
+.badge{display:inline-block;background:#dbeafe;color:#1e3a8a;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;margin-bottom:8px}
+.footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:#64748b;font-size:12px;text-align:center}
+
+
+/* Botões dentro do card — 2 por linha, redondinhos, alinhados */
+.botoes-card{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.botoes-card .btn{width:100%;padding:14px 10px;font-size:14px}
+.botoes-card .btn-excluir{grid-column:1 / -1;justify-content:center;padding:11px 10px;font-size:13px;box-shadow:none}
+@media(max-width:560px){.botoes-card{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
-<div class="top no-print">
-  <div class="hero">
-    <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9">E.E. Prof. Neydy de Campos Melges • Ensino Médio • ATPC</div>
-    <h1>🎤 ATPC — Apresentação Livre + Ata</h1>
-    <p><b>O que é o ATPC?</b> ATPC é a <b>Aula de Trabalho Pedagógico Coletivo</b> — o momento em que a coordenação e os professores se reúnem para planejar juntos as aulas, discutir como os alunos estão aprendendo, analisar resultados, trocar ideias e combinar o que vai ser feito nas próximas semanas.</p>
-  </div>
-</div>
+<div class="top"><div class="hero"><div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9">E.E. Prof. Neydy de Campos Melges • Ensino Médio • ATPC</div><h1>🎤 ATPC</h1><p>Cadastra o ATPC, salva, e ele vira um card aqui embaixo. Dentro do card tem o botão para baixar a tratativa em PDF daquele ATPC.</p></div></div>
 
 <div class="wrap">
-  <!-- 1 CABEÇALHO -->
-  <div class="card no-print">
-    <h2>1️⃣ Cabeçalho do ATPC</h2>
-    <p class="sub">Preenche aqui os dados do ATPC.</p>
-    <label>Tema do ATPC</label>
-    <input type="text" id="tema" placeholder="">
-    <div class="row">
-      <div><label>Data</label><input type="date" id="data"></div>
-      <div><label>Horário / Local</label><input type="text" id="horaLocal" placeholder=""></div>
-    </div>
-    <label>Quem apresenta / Coordenação</label>
-    <input type="text" id="quem" placeholder="">
-  </div>
-
-  <div class="hero-apres"><h2 id="tituloApres" style="font-size:34px;line-height:1.2"></h2><p id="subApres" style="opacity:.9;margin-top:10px"></p></div>
-  <div id="lista"></div>
-  <div id="vazio" class="card empty no-print">Nenhum bloco ainda.<br>Clica em <b>＋ Título</b>, <b>＋ Texto</b> ou <b>＋ Foto</b> pra começar.</div>
-
-  <!-- 2 APRESENTAÇÃO -->
-  <div class="card no-print">
-    <h2>2️⃣ Montar a apresentação — fica sempre embaixo do último bloco</h2>
-    <p class="sub">Ele vai descendo conforme você inclui blocos. Não precisa subir a página pra inserir um novo item — o botão fica sempre logo abaixo do último bloco que você criou.</p>
-    <div class="btns">
-      <button class="btn btn-p" onclick="addBloco('titulo')">＋ Título</button>
-      <button class="btn btn-p" onclick="addBloco('texto')">＋ Texto</button>
-      <button class="btn btn-p" onclick="addBloco('foto')">＋ Foto</button>
-      <button class="btn btn-g" onclick="apresentar(true)">🎤 Apresentar</button>
-    </div>
-  </div>
-
-  <!-- 3 ATA -->
-  <div class="card no-print">
-    <h2>3️⃣ Ata — preencher no final</h2>
-    <p class="sub">Preenche depois do ATPC. A ata lá embaixo atualiza sozinha, com todos os textos e todas as fotos.</p>
-    <label>Participantes presentes</label>
-    <textarea id="presentes" placeholder=""></textarea>
-    <label>O que foi apresentado (resumo)</label>
-    <textarea id="resumo" placeholder=""></textarea>
-    <label>Decisões / Combinados</label>
-    <textarea id="decisoes" placeholder=""></textarea>
-    <label>Próximos passos</label>
-    <textarea id="proximos" placeholder=""></textarea>
-    <label>Lista de presença para assinar — um professor por linha</label>
-    <textarea id="assinaturas" placeholder="Exemplo: Maria Silva - Matemática"></textarea>
-    <p class="sub">Na ata vai sair um grid: <b>nome do professor à esquerda</b> e <b>campo de assinatura à direita</b>. Um professor por linha.</p>
-    <div class="btns"><button class="btn btn-d" onclick="addLinhaAssinatura()">＋ Adicionar linha de professor</button></div>
-    <div id="listaAssinaturas"></div>
-    <div class="btns">
-      <button class="btn btn-g" onclick="imprimirAta()">🖨️ Imprimir Ata + Salvar em Word com data</button>
-      <button class="btn btn-y" onclick="copiarAta()">📋 Copiar Ata</button>
-      <button class="btn btn-d" onclick="salvar()">💾 Salvar em Word</button>
-      <button class="btn btn-r" onclick="novoATPC()">🗑️ Começar um ATPC novo (limpar tudo)</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>📄 Ata para imprimir e assinar</h2>
-    <p class="sub no-print">É essa parte que vai sair na impressão — com tudo: textos, fotos, decisões e assinaturas.</p>
-    <div id="areaImprimir"><div class="ata" id="ata"></div></div>
-    <div class="btns no-print"><button class="btn btn-g" onclick="imprimirAta()">🖨️ Imprimir Ata + Salvar em Word com data</button></div>
-  </div>
-
-  <div class="card no-print">
-    <h2>💾 Backup</h2>
-    <p class="sub">Só salva quando você clicar em Salvar. Ao abrir, o HTML sempre começa vazio.</p>
-    <div class="btns">
-      <button class="btn btn-g" onclick="exportar()">⬇️ Exportar backup</button>
-      <label class="btn btn-y" style="cursor:pointer">⬆️ Importar backup<input type="file" id="imp" accept=".json" style="display:none" onchange="importar(event)"></label>
-    </div>
-  </div>
+<div class="card" style="padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+<div id="statusOnline" style="font-size:13px;font-weight:800">🔄 Sincronizando...</div>
+<button class="btn btn-p" style="padding:10px 16px" onclick="recarregarOnline()">🔄 Atualizar lista</button>
 </div>
 
-<div id="barraApres">
-  <button onclick="apresentar(false)">✖ Sair da apresentação</button>
-  <button onclick="imprimirAta()">🖨️ Imprimir Ata</button>
+<!-- PASSO 1: CAMPOS PARA CADASTRAR -->
+<div class="card" id="secaoCadastro">
+<h2 id="tituloCadastro">1️⃣ Cadastrar ATPC</h2>
+<p class="sub" id="subCadastro">Preenche os campos e clica em salvar. Simples assim.</p>
+
+<label>Tema do ATPC *</label>
+<input type="text" id="tema" placeholder="Ex: Análise de resultados do 1º bimestre">
+
+<div class="row">
+<div><label>Data *</label><input type="date" id="data"></div>
+<div><label>Horário / Local</label><input type="text" id="horaLocal" placeholder="Ex: 13h • Sala dos professores"></div>
 </div>
-<div class="footer no-print">ATPC — Apresentação Livre + Ata • E.E. Prof. Neydy de Campos Melges</div>
+
+<label>Quem apresenta / Coordenação</label>
+<input type="text" id="quem" placeholder="Ex: Coordenação">
+
+<label style="margin-top:20px">🧩 Conteúdo da apresentação (opcional)</label>
+<p class="sub">Se quiser, monta os blocos que vão para a ata. Se não quiser, pode deixar vazio e salvar só o cadastro.</p>
+<div id="listaBlocos"></div>
+<div class="btns">
+<button class="btn btn-p" onclick="addBloco('titulo')">＋ Título</button>
+<button class="btn btn-p" onclick="addBloco('texto')">＋ Texto</button>
+<button class="btn btn-p" onclick="addBloco('foto')">＋ Foto</button>
+</div>
+
+<!-- PASSO 2: BOTÃO PARA SALVAR -->
+<button class="btn btn-g btn-grande" id="btnSalvar" onclick="salvarComoCard()">💾 SALVAR O ATPC CADASTRADO</button>
+<div id="avisoSalvar" class="aviso"></div>
+<div class="btns" style="justify-content:center"><button class="btn btn-d" id="btnCancelarEdicao" style="display:none" onclick="cancelarEdicao()">✖ Cancelar edição e voltar para um ATPC novo</button></div>
+</div>
+
+<!-- PASSO 3: CARDS EMBAIXO -->
+<div class="card" id="secaoCards">
+<h2>2️⃣ ATPCs cadastrados</h2>
+<p class="sub">Um card para cada ATPC que você salvou. Dentro do card tem o botão para baixar a tratativa em PDF daquele ATPC.</p>
+<input type="text" id="buscaATPC" placeholder="🔍 Buscar por tema ou data..." oninput="renderLista()">
+<div id="listaATPCs" class="cards"></div>
+<div id="vazioATPCs" class="empty">Nenhum ATPC cadastrado ainda.<br>Cadastra lá em cima e clica em <b>Salvar o ATPC cadastrado</b>.</div>
+<div id="avisoCards" class="aviso"></div>
+</div>
+
+
+</div>
+<div class="footer">ATPC • E.E. Prof. Neydy de Campos Melges</div>
 
 <script>
-let blocos=[];
-function uid(){return "b"+Date.now()+Math.floor(Math.random()*999)}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function dataBR(d){if(!d)return "___/___/______";const p=d.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d}
-function v(id){return document.getElementById(id).value}
-function addBloco(tipo){
-  const b={id:uid(),tipo,titulo:"",texto:"",foto:"",legenda:"",tamanho:100,ajuste:"contain"};
-  blocos.push(b); render(); renderAta();
-  setTimeout(()=>{const els=document.querySelectorAll(".bloco");const el=els[els.length-1];if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},100);
+const KEY = "neyde_atpc_lista_v2";
+const API_URL = "https://script.google.com/macros/s/AKfycbxIQCpp4dRZKxCMrLdBXs3t4s7R1AY5Lx_A-1NJ4zdxWozYzZxI1VE3OK-4JJEiqAbX/exec"; // <-- cola aqui o link /exec do Apps Script
+let onlineOK = false;
+let lista = [];
+let blocos = [];
+let editandoId = null;
+function uid(){ return "b"+Date.now()+Math.floor(Math.random()*999); }
+function esc(s){ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function dataBR(d){ if(!d) return "___/___/______"; const p=d.split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d; }
+function v(id){ return document.getElementById(id).value; }
+function setV(id,val){ document.getElementById(id).value = val||""; }
+function aviso(id,msg,ok){ const el=document.getElementById(id); el.textContent=msg; el.className="aviso "+(ok?"ok":"erro"); setTimeout(()=>{ el.className="aviso"; el.textContent=""; },5000); }
+
+function carregarLista(){
+  // Online: busca a lista no Apps Script (todo mundo vê a mesma lista)
+  if(!API_URL || API_URL.indexOf("COLE_AQUI")>=0){
+    try{ const l=JSON.parse(localStorage.getItem(KEY)||"[]"); lista=Array.isArray(l)?l:[]; }catch(e){ lista=[]; }
+    atualizarStatusOnline("⚠️ Cola o link /exec no código para ficar online", false);
+    return Promise.resolve();
+  }
+  atualizarStatusOnline("🔄 Sincronizando...", false);
+  return fetch(API_URL).then(r=>r.json()).then(d=>{
+    lista = Array.isArray(d.lista) ? d.lista : [];
+    onlineOK = true;
+    try{ localStorage.setItem(KEY, JSON.stringify(lista)); }catch(e){}
+    atualizarStatusOnline("🟢 Online — todo mundo vendo a mesma lista ("+lista.length+" ATPCs)", true);
+  }).catch(e=>{
+    // Se a internet falhar, mostra o que ficou salvo no aparelho
+    try{ const l=JSON.parse(localStorage.getItem(KEY)||"[]"); lista=Array.isArray(l)?l:[]; }catch(err){ lista=[]; }
+    atualizarStatusOnline("🟡 Sem internet agora — mostrando o que ficou salvo aqui", false);
+  });
 }
-function up(id){const i=blocos.findIndex(b=>b.id===id);if(i>0){[blocos[i-1],blocos[i]]=[blocos[i],blocos[i-1]];render();renderAta();}}
-function down(id){const i=blocos.findIndex(b=>b.id===id);if(i<blocos.length-1){[blocos[i+1],blocos[i]]=[blocos[i],blocos[i+1]];render();renderAta();}}
-function del(id){if(!confirm("Apagar esse bloco?"))return;blocos=blocos.filter(b=>b.id!==id);render();renderAta();}
-function fotoInput(id,ev){
-  const f=ev.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=()=>{const b=blocos.find(x=>x.id===id);b.foto=r.result;if(!b.tamanho)b.tamanho=100;if(!b.ajuste)b.ajuste="contain";render();renderAta();};r.readAsDataURL(f);
+function gravarLista(){
+  // Salva online para todo mundo + guarda cópia no aparelho
+  try{ localStorage.setItem(KEY, JSON.stringify(lista)); }catch(e){}
+  if(!API_URL || API_URL.indexOf("COLE_AQUI")>=0) return true;
+  atualizarStatusOnline("🔄 Salvando para todo mundo...", false);
+  fetch(API_URL, { method:"POST", body: JSON.stringify({ lista: lista }) })
+    .then(r=>r.json()).then(d=>{
+      onlineOK = true;
+      atualizarStatusOnline("🟢 Online — salvo para todo mundo ("+lista.length+" ATPCs)", true);
+    })
+    .catch(e=>{ atualizarStatusOnline("🟡 Salvo aqui, mas sem internet para enviar para todo mundo", false); });
+  return true;
 }
-function render(){
-  const lista=document.getElementById("lista");
-  document.getElementById("vazio").style.display=blocos.length?"none":"block";
-  document.getElementById("tituloApres").textContent=v("tema")||"";
-  document.getElementById("subApres").textContent=(v("data")?dataBR(v("data"))+" • ":"")+(v("horaLocal")||"")+(v("quem")?" • "+v("quem"):"");
-  lista.innerHTML=blocos.map(b=>{
-    let inner="";
-    if(b.tipo==="titulo") inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Digite o título desse bloco" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value;renderAta()">`;
-    if(b.tipo==="texto") inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Título (opcional)" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value;renderAta()"><textarea style="margin-top:10px;min-height:110px" placeholder="" oninput="blocos.find(x=>x.id==='${b.id}').texto=this.value;renderAta()">${esc(b.texto)}</textarea>`;
-    if(b.tipo==="foto"){
-      const tam=b.tamanho||100, aj=b.ajuste||"contain";
-      inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Título da foto" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value;renderAta()">
-      ${b.foto?`<div style="text-align:center;margin-top:10px"><img src="${b.foto}" style="width:${tam}%;max-width:100%;height:${aj==="contain"?"auto":"320px"};object-fit:${aj}"></div>`:`<div class="empty">Nenhuma foto ainda. Clica em Escolher foto.</div>`}
-      <label class="btn btn-p" style="display:inline-block;margin-top:10px;cursor:pointer">📷 Escolher foto<input type="file" accept="image/*" style="display:none" onchange="fotoInput('${b.id}',event)"></label>
-      <input type="text" value="${esc(b.legenda)}" placeholder="Legenda da foto (opcional)" style="margin-top:10px" oninput="blocos.find(x=>x.id==='${b.id}').legenda=this.value;renderAta()">
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:12px">
-        <label style="margin:0 0 8px">📐 Tamanho da foto — clica em um:</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn ${tam===30?"btn-p":"btn-d"}" onclick="blocos.find(x=>x.id==='${b.id}').tamanho=30;render();renderAta()">Pequena</button>
-          <button class="btn ${tam===60?"btn-p":"btn-d"}" onclick="blocos.find(x=>x.id==='${b.id}').tamanho=60;render();renderAta()">Média</button>
-          <button class="btn ${tam===100?"btn-p":"btn-d"}" onclick="blocos.find(x=>x.id==='${b.id}').tamanho=100;render();renderAta()">Grande</button>
-        </div>
-        <p class="mini" style="margin-top:8px">A foto sempre fica inteira, sem cortar. Só escolhe o tamanho e pronto.</p>
-      </div>`;
-    }
-    return `<div class="bloco" data-id="${b.id}">
-      <div class="edit-only">${inner}</div>
-      <div class="view-only" style="display:none">
-        ${b.titulo?`<h3>${esc(b.titulo)}</h3>`:""}
-        ${b.tipo==="texto"&&b.texto?`<p>${esc(b.texto)}</p>`:""}
-        ${b.foto?`<div style="text-align:center"><img src="${b.foto}" style="width:${b.tamanho||100}%;max-width:100%;height:${(b.ajuste||"contain")==="contain"?"auto":"380px"};object-fit:${b.ajuste||"contain"}"></div><div class="legenda">${esc(b.legenda)}</div>`:""}
+function atualizarStatusOnline(msg, ok){
+  const el=document.getElementById("statusOnline"); if(!el) return;
+  el.textContent=msg;
+  el.style.display="block";
+  el.style.background = ok ? "#dcfce7" : "#fef3c7";
+  el.style.color = ok ? "#166534" : "#92400e";
+}
+function recarregarOnline(){ carregarLista().then(()=>{ renderLista(); renderBlocos(); }); }
+
+function dadosDoCadastro(){
+  const existente = editandoId ? lista.find(x=>x.id===editandoId) : null;
+  return { id: editandoId || uid(), tema:v("tema"), data:v("data"), horaLocal:v("horaLocal"), quem:v("quem"), presentes: existente?existente.presentes:"", resumo: existente?existente.resumo:"", decisoes: existente?existente.decisoes:"", proximos: existente?existente.proximos:"", assinaturas: existente?existente.assinaturas:"", blocos: JSON.parse(JSON.stringify(blocos)), salvoEm: new Date().toISOString() };
+}
+
+function salvarComoCard(){
+  const tema = v("tema").trim();
+  const data = v("data");
+  if(!tema){ aviso("avisoSalvar","⚠️ Escreve o tema do ATPC antes de salvar.",false); document.getElementById("tema").focus(); return; }
+  if(!data){ aviso("avisoSalvar","⚠️ Escolhe a data do ATPC antes de salvar.",false); document.getElementById("data").focus(); return; }
+  const dados = dadosDoCadastro();
+  const idx = lista.findIndex(x=>x.id===dados.id);
+  if(idx>=0) lista[idx]=dados; else lista.unshift(dados);
+  if(!gravarLista()) return;
+  editandoId = dados.id;
+  document.getElementById("tituloCadastro").textContent = "✏️ Editando: " + dados.tema;
+  document.getElementById("btnSalvar").textContent = "💾 SALVAR ALTERAÇÕES DESTE ATPC";
+  document.getElementById("btnCancelarEdicao").style.display = "inline-block";
+  renderLista();
+  aviso("avisoSalvar","✅ ATPC salvo! O card dele está aqui embaixo.",true);
+  aviso("avisoCards","✅ Card salvo: "+dados.tema+" — "+dataBR(dados.data),true);
+  document.getElementById("secaoCards").scrollIntoView({behavior:"smooth"});
+}
+
+function renderLista(){
+  const q = (document.getElementById("buscaATPC")?.value||"").toLowerCase();
+  const filtrada = lista.filter(a=>!q || ((a.tema||"")+" "+(a.data||"")).toLowerCase().includes(q));
+  const el = document.getElementById("listaATPCs");
+  document.getElementById("vazioATPCs").style.display = filtrada.length?"none":"block";
+  el.innerHTML = filtrada.map(a=>{
+    const nFotos=(a.blocos||[]).filter(b=>b.foto).length;
+    const nAss=(a.assinaturas||"").split("\n").filter(s=>s.trim()).length;
+    const sel = a.id===editandoId ? " editando" : "";
+    const ataId = "ata-"+a.id;
+    return `<div class="card-atpc${sel}">
+      <span class="badge">📅 ${dataBR(a.data)}${a.horaLocal?" • "+esc(a.horaLocal):""}</span>
+      <h3>${esc(a.tema)||"(Sem tema)"}</h3>
+      <div class="meta">👤 ${esc(a.quem)||"—"}<br>🧩 ${(a.blocos||[]).length} bloco(s) • 📷 ${nFotos} foto(s) • ✍️ ${nAss} assinatura(s)</div>
+      <div class="btns botoes-card">
+        <button class="btn btn-g" onclick="baixarAtaPDF('${a.id}')">⬇️ Baixar PDF</button>
+        <button class="btn btn-p" onclick="toggleAta('${a.id}')">📝 Tratativa</button>
+        <button class="btn btn-p" onclick="abrirCard('${a.id}')">✏️ Abrir / Editar</button>
+        <button class="btn btn-y" onclick="duplicarCard('${a.id}')">📋 Duplicar</button>
+        <button class="btn btn-r btn-excluir" onclick="excluirCard('${a.id}')">🗑️ Excluir</button>
       </div>
-      <div class="tools edit-only" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn btn-d" onclick="up('${b.id}')">⬆️ Subir</button>
-        <button class="btn btn-d" onclick="down('${b.id}')">⬇️ Descer</button>
-        <button class="btn btn-r" onclick="del('${b.id}')">🗑️ Apagar bloco</button>
+      <div id="${ataId}" style="display:none;margin-top:16px;padding-top:14px;border-top:2px dashed #cbd5e1">
+        <div style="font-weight:800;font-size:15px;margin-bottom:4px">📝 Tratativa — ${esc(a.tema)||"ATPC"} — ${dataBR(a.data)}</div>
+        <div class="mini" style="margin-bottom:8px">Essa tratativa é só deste ATPC. Preenche aqui dentro e salva aqui dentro.</div>
+        <label>Participantes presentes</label>
+        <textarea id="presentes-${a.id}" placeholder="Um por linha ou separados por vírgula">${esc(a.presentes||"")}</textarea>
+        <label>O que foi apresentado (resumo)</label>
+        <textarea id="resumo-${a.id}" placeholder="">${esc(a.resumo||"")}</textarea>
+        <label>Decisões / Combinados</label>
+        <textarea id="decisoes-${a.id}" placeholder="">${esc(a.decisoes||"")}</textarea>
+        <label>Próximos passos</label>
+        <textarea id="proximos-${a.id}" placeholder="">${esc(a.proximos||"")}</textarea>
+        <label>Lista de presença para assinar — um professor por linha</label>
+        <textarea id="assinaturas-${a.id}" placeholder="Exemplo: Maria Silva - Matemática">${esc(a.assinaturas||"")}</textarea>
+        <div class="btns"><button class="btn btn-d" onclick="addLinhaAssinaturaCard('${a.id}')">＋ Adicionar linha de professor</button></div>
+        <button class="btn btn-g btn-grande" onclick="salvarAtaDoCard('${a.id}')">💾 SALVAR TRATATIVA</button>
+        <div id="aviso-ata-${a.id}" class="aviso"></div>
       </div>
     </div>`;
   }).join("");
-  document.querySelectorAll(".bloco").forEach(el=>{
-    const isA=document.body.classList.contains("apresentar");
-    el.querySelector(".edit-only").style.display=isA?"none":"block";
-    el.querySelector(".view-only").style.display=isA?"block":"none";
-  });
 }
-function apresentar(on){document.body.classList.toggle("apresentar",on);render();if(on)window.scrollTo({top:0,behavior:"smooth"});}
-function renderAta(){
-  const ass=(v("assinaturas")||"").split("\n").filter(s=>s.trim());
-  // Grid: nome à esquerda, assinatura à direita
-  let tabelaAss = "";
-  if(ass.length){
-    tabelaAss = `<table><tr><th>Nome do(a) professor(a)</th><th>Assinatura</th></tr>` + ass.map(a=>`<tr><td class="nome">${esc(a)}</td><td class="ass">&nbsp;</td></tr>`).join("") + `</table>`;
-  } else {
-    tabelaAss = `<table><tr><th>Nome do(a) professor(a)</th><th>Assinatura</th></tr><tr><td class="nome">Coordenação</td><td class="ass">&nbsp;</td></tr><tr><td class="nome">Professor(a)</td><td class="ass">&nbsp;</td></tr><tr><td class="nome">Professor(a)</td><td class="ass">&nbsp;</td></tr></table>`;
-  }
-  const conteudo=blocos.map((b,i)=>{
-    let h=`<div style="margin-top:18px;padding-top:14px;border-top:1px solid #cbd5e1"><b>${i+1}. ${b.tipo==="foto"?"FOTO":b.tipo==="titulo"?"TÍTULO":"TEXTO"}</b><br>`;
-    if(b.titulo)h+=`<div style="font-size:17px;font-weight:800;margin:6px 0">${esc(b.titulo)}</div>`;
-    if(b.tipo==="texto"&&b.texto)h+=`<div style="white-space:pre-wrap">${esc(b.texto)}</div>`;
-    if(b.foto)h+=`<div style="text-align:center;margin:10px 0"><img src="${b.foto}" style="width:${b.tamanho||100}%;max-width:100%;height:${(b.ajuste||"contain")==="contain"?"auto":"320px"};object-fit:${b.ajuste||"contain"};border:1px solid #cbd5e1;border-radius:8px"></div>`;
-    if(b.legenda)h+=`<div style="font-size:12px;color:#475569;text-align:center">${esc(b.legenda)}</div>`;
-    h+=`</div>`;return h;
-  }).join("");
-  const norma = `<div style="margin-top:22px;padding:14px;border:1px solid #0f172a;border-radius:8px;background:#f8fafc;font-size:12.5px;line-height:1.7"><b>FUNDAMENTAÇÃO LEGAL — ATPC / SEDUC-SP</b><br>
-<b>Resolução SEDUC nº 105, de 29 de novembro de 2024</b> — Dispõe sobre a jornada de trabalho ou carga horária dos docentes da rede estadual de ensino.<br>
-<b>Art. 2º, II e § 1º:</b> A jornada docente é constituída de aulas com estudantes, <b>Aula de Trabalho Pedagógico Coletivo — ATPC, de 50 minutos cada aula</b>, e ATPL/APD. Entende-se por ATPC aquela aula que se destina a <b>reuniões semanais, de caráter coletivo, para a realização de atividades pedagógicas, preferencialmente de formação continuada, planejamento, análise de resultados das avaliações internas e externas e demais estudos com vistas à melhoria dos processos de ensino e de aprendizagem, além do atendimento aos pais e responsáveis dos estudantes</b>.<br>
-<b>Art. 5º:</b> As ATPC devem ser organizadas <b>presencialmente</b>, no mesmo turno das aulas que o docente ministra quando houver viabilidade, ou em turno diverso, durante o horário de funcionamento da unidade escolar. A unidade escolar deverá organizar as ATPC em horário que garanta a <b>participação simultânea do maior número possível de professores</b>.<br>
-<b>Documento Orientador ATPC e ATPL/APD 2026 (EFAPE / SEDUC-SP):</b> A ATPC é o momento destinado à <b>formação continuada e ao alinhamento pedagógico coletivo</b>, com foco em estudo e planejamento pedagógico, análise de resultados e acompanhamento da aprendizagem, organização do trabalho docente e fortalecimento do trabalho colaborativo. Compete à gestão organizar e garantir o caráter coletivo da ATPC, e ao docente participar conforme a organização da unidade escolar e registrar suas ações.<br>
-<i>Conferir sempre o texto vigente da Resolução e do Documento Orientador no site da SEDUC-SP / EFAPE, pois pode haver atualização.</i></div>`;
-  document.getElementById("ata").innerHTML=`<h3>ATA DE ATPC</h3><p style="text-align:center">E.E. Prof. Neydy de Campos Melges — Ensino Médio</p><br>${norma}<br><b>Tema:</b> ${esc(v("tema"))||"___"}<br><b>Data:</b> ${dataBR(v("data"))}<br><b>Horário / Local:</b> ${esc(v("horaLocal"))||"___"}<br><b>Coordenação / Apresentação:</b> ${esc(v("quem"))||"___"}<br><br><b>PARTICIPANTES PRESENTES:</b><br>${esc(v("presentes"))||"___"}<br><br><b>O QUE FOI APRESENTADO — CONTEÚDO COMPLETO (textos e fotos):</b><br>${esc(v("resumo"))||""}${conteudo||"___"}<br><br><b>DECISÕES / COMBINADOS:</b><br>${esc(v("decisoes"))||"___"}<br><br><b>PRÓXIMOS PASSOS:</b><br>${esc(v("proximos"))||"___"}<br><br><b>LISTA DE PRESENÇA / ASSINATURAS:</b><br>${tabelaAss}<br><p style="text-align:center;font-size:12px;color:#475569">E.E. Prof. Neydy de Campos Melges — ATPC — ${dataBR(v("data"))}</p>`;
+function toggleAta(id){
+  const el=document.getElementById("ata-"+id);
+  if(!el) return;
+  el.style.display = el.style.display==="none" ? "block" : "none";
+  if(el.style.display==="block") el.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function addLinhaAssinatura(){
-  const el=document.getElementById("assinaturas");
-  el.value=(el.value?el.value.replace(/\s+$/,"")+"\n":"")+"Professor(a) - ";
-  el.focus(); renderAta();
+function salvarAtaDoCard(id){
+  const idx=lista.findIndex(x=>x.id===id); if(idx<0) return;
+  const get=(n)=>{ const e=document.getElementById(n+"-"+id); return e?e.value:""; };
+  lista[idx].presentes=get("presentes");
+  lista[idx].resumo=get("resumo");
+  lista[idx].decisoes=get("decisoes");
+  lista[idx].proximos=get("proximos");
+  lista[idx].assinaturas=get("assinaturas");
+  if(!gravarLista()) return;
+  renderLista();
+  const avisoEl=document.getElementById("aviso-ata-"+id);
+  if(avisoEl){ avisoEl.textContent="✅ Tratativa salva dentro deste card!"; avisoEl.className="aviso ok"; }
+  const ataEl=document.getElementById("ata-"+id);
+  if(ataEl) ataEl.style.display="block";
+  aviso("avisoCards","✅ Tratativa salva: "+(lista[idx].tema||"ATPC"),true);
 }
-async function nomeArquivoAta(){
-  const d=v("data")||new Date().toISOString().slice(0,10);
-  const tema=(v("tema")||"ATPC").replace(/[^a-zA-Z0-9À-ÿ ]/g,"").trim().replace(/\s+/g,"_").slice(0,40)||"ATPC";
-  return "ATA_ATPC_"+d+"_"+tema+".doc";
+function addLinhaAssinaturaCard(id){
+  const el=document.getElementById("assinaturas-"+id); if(!el) return;
+  el.value=(el.value?el.value.replace(/\s+$/,"")+"\n":"")+"Professor(a) - "; el.focus();
 }
-function htmlCompletoAta(){
-  const conteudo=document.getElementById("ata").innerHTML;
-  const titulo="ATA DE ATPC - "+(v("tema")||"ATPC")+" - "+dataBR(v("data"));
-  // .doc em formato que o Word abre direto (HTML compatível com Word)
-  return "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>"+titulo+"</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;color:#000}table{width:100%;border-collapse:collapse;margin-top:10px}th{text-align:left;background:#f1f5f9;padding:10px;border:1px solid #000}td{padding:14px 10px;border:1px solid #000}img{max-width:100%}</style></head><body>"+conteudo+"<hr><p style='font-size:10pt;color:#64748b'>Arquivo gerado pelo HTML do ATPC — E.E. Prof. Neydy de Campos Melges.</p></body></html>";
+function abrirCard(id){
+  const a=lista.find(x=>x.id===id); if(!a) return;
+  editandoId=a.id; blocos=JSON.parse(JSON.stringify(a.blocos||[]));
+  ["tema","data","horaLocal","quem"].forEach(i=>setV(i,a[i]));
+  document.getElementById("tituloCadastro").textContent="✏️ Editando: "+(a.tema||"ATPC");
+  document.getElementById("btnSalvar").textContent="💾 SALVAR ALTERAÇÕES DESTE ATPC";
+  document.getElementById("btnCancelarEdicao").style.display="inline-block";
+  renderBlocos(); renderLista();
+  document.getElementById("secaoCadastro").scrollIntoView({behavior:"smooth"});
 }
-async function salvarAtaNaPasta(){
-  renderAta();
-  const nome=await nomeArquivoAta();
-  const conteudo=htmlCompletoAta();
-  // Tenta salvar direto na pasta que você escolher (Chrome/Edge)
-  try{
-    if(window.showSaveFilePicker){
-      const handle=await window.showSaveFilePicker({suggestedName:nome, types:[{description:"Documento Word", accept:{"application/msword":[".doc"]}}]});
-      const w=await handle.createWritable(); await w.write(conteudo); await w.close();
-      alert("Ata salva em Word como:\n"+nome+"\n\nSalva na mesma pasta onde está o HTML do ATPC (ex: 2027 > ATPC). Abre direto no Word. ✅");
-      return true;
-    }
-  }catch(e){ if(e && e.name==="AbortError") return false; }
-  // Se o navegador não deixa escolher a pasta, baixa com o nome com data
-  const blob=new Blob([conteudo],{type:"application/msword"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=nome; a.click();
-  alert("Ata em Word baixada como:\n"+nome+"\n\nO navegador não deixa salvar direto na pasta sozinho, então ele baixou. É só mover esse arquivo para a mesma pasta onde está o HTML do ATPC (2027 > ATPC). Abre direto no Word. ✅");
-  return true;
+function cancelarEdicao(){
+  editandoId=null; blocos=[];
+  ["tema","data","horaLocal","quem"].forEach(i=>setV(i,""));
+  document.getElementById("tituloCadastro").textContent="1️⃣ Cadastrar ATPC";
+  document.getElementById("btnSalvar").textContent="💾 SALVAR O ATPC CADASTRADO";
+  document.getElementById("btnCancelarEdicao").style.display="none";
+  renderBlocos(); renderLista();
 }
-async function imprimirAta(){
-  renderAta();
-  await salvarAtaNaPasta();
-  setTimeout(()=>window.print(), 400);
+function duplicarCard(id){
+  const a=lista.find(x=>x.id===id); if(!a) return;
+  const c=JSON.parse(JSON.stringify(a)); c.id=uid(); c.tema=(c.tema||"ATPC")+" (cópia)"; c.salvoEm=new Date().toISOString();
+  lista.unshift(c); gravarLista(); renderLista(); aviso("avisoCards","✅ Cópia criada: "+c.tema,true);
+}
+function excluirCard(id){
+  const a=lista.find(x=>x.id===id); if(!a) return;
+  if(!confirm("Excluir este card?\n\n"+(a.tema||"Sem tema")+" — "+dataBR(a.data))) return;
+  lista=lista.filter(x=>x.id!==id);
+  if(editandoId===id) cancelarEdicao();
+  gravarLista(); renderLista();
 }
 
-function copiarAta(){renderAta();navigator.clipboard.writeText(document.getElementById("ata").innerText).then(()=>alert("Ata copiada! ✅"));}
-function salvar(){
-  const dados={blocos,tema:v("tema"),data:v("data"),horaLocal:v("horaLocal"),quem:v("quem"),presentes:v("presentes"),resumo:v("resumo"),decisoes:v("decisoes"),proximos:v("proximos"),assinaturas:v("assinaturas")};
-  localStorage.setItem("neyde_atpc_apres",JSON.stringify(dados));
-  // Também salva a ata em Word
-  salvarAtaNaPasta();
+// Blocos
+function addBloco(tipo){ blocos.push({id:uid(),tipo,titulo:"",texto:"",foto:"",legenda:"",tamanho:100}); renderBlocos(); }
+function up(id){ const i=blocos.findIndex(b=>b.id===id); if(i>0){ [blocos[i-1],blocos[i]]=[blocos[i],blocos[i-1]]; renderBlocos(); } }
+function down(id){ const i=blocos.findIndex(b=>b.id===id); if(i<blocos.length-1){ [blocos[i+1],blocos[i]]=[blocos[i],blocos[i+1]]; renderBlocos(); } }
+function delBloco(id){ if(!confirm("Apagar esse bloco?")) return; blocos=blocos.filter(b=>b.id!==id); renderBlocos(); }
+function fotoInput(id,ev){
+  const f=ev.target.files[0]; if(!f) return;
+  const r=new FileReader(); r.onload=()=>{
+    const img=new Image(); img.onload=()=>{
+      const maxLado=1000; let w=img.width,h=img.height;
+      if(w>maxLado||h>maxLado){ const e=Math.min(maxLado/w,maxLado/h); w=Math.round(w*e); h=Math.round(h*e); }
+      const cv=document.createElement("canvas"); cv.width=w; cv.height=h; cv.getContext("2d").drawImage(img,0,0,w,h);
+      const b=blocos.find(x=>x.id===id); b.foto=cv.toDataURL("image/jpeg",0.75); renderBlocos();
+    }; img.src=r.result;
+  }; r.readAsDataURL(f);
 }
-function novoATPC(){
-  if(!confirm("Começar um ATPC novo? Isso limpa tudo que está na tela."))return;
-  blocos=[];["tema","data","horaLocal","quem","presentes","resumo","decisoes","proximos","assinaturas"].forEach(id=>document.getElementById(id).value="");
-  localStorage.removeItem("neyde_atpc_apres");render();renderAta();
+function renderBlocos(){
+  const el=document.getElementById("listaBlocos");
+  el.innerHTML=blocos.map(b=>{
+    let inner="";
+    if(b.tipo==="titulo") inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Digite o título" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value">`;
+    if(b.tipo==="texto") inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Título (opcional)" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value"><textarea style="margin-top:10px" oninput="blocos.find(x=>x.id==='${b.id}').texto=this.value">${esc(b.texto)}</textarea>`;
+    if(b.tipo==="foto"){
+      inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Título da foto" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value">
+      ${b.foto?`<div style="text-align:center;margin-top:10px"><img src="${b.foto}" style="width:${b.tamanho||100}%"></div>`:`<div class="empty">Nenhuma foto ainda.</div>`}
+      <label class="btn btn-p" style="display:inline-block;margin-top:10px;cursor:pointer">📷 Escolher foto<input type="file" accept="image/*" style="display:none" onchange="fotoInput('${b.id}',event)"></label>
+      <input type="text" value="${esc(b.legenda)}" placeholder="Legenda (opcional)" style="margin-top:10px" oninput="blocos.find(x=>x.id==='${b.id}').legenda=this.value">`;
+    }
+    return `<div class="bloco">${inner}<div class="btns"><button class="btn btn-d" onclick="up('${b.id}')">⬆️ Subir</button><button class="btn btn-d" onclick="down('${b.id}')">⬇️ Descer</button><button class="btn btn-r" onclick="delBloco('${b.id}')">🗑️ Apagar</button></div></div>`;
+  }).join("");
 }
-function exportar(){salvar();const blob=new Blob([localStorage.getItem("neyde_atpc_apres")||"{}"],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-ATPC-apresentacao.json";a.click();}
-function importar(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);blocos=d.blocos||[];["tema","data","horaLocal","quem","presentes","resumo","decisoes","proximos","assinaturas"].forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]});render();renderAta();alert("Backup importado! ✅")}catch(err){alert("Arquivo inválido.")}};r.readAsText(f);}
-// Ao abrir, sempre começa vazio - não carrega nada sozinho
-["tema","data","horaLocal","quem","presentes","resumo","decisoes","proximos","assinaturas"].forEach(id=>{document.getElementById(id).addEventListener("input",renderAta)});
-render();renderAta();
+function addLinhaAssinatura(){ /* legado - agora é por card */ return; }
+function addLinhaAssinatura_OLD(){ const el=document.getElementById("assinaturas"); el.value=(el.value?el.value.replace(/\s+$/,"")+"\n":"")+"Professor(a) - "; el.focus(); }
+
+// Tratativa — só gerada dentro do card, na hora de imprimir
+function normaHTML(){
+  return `<div style="margin-top:22px;padding:14px;border:1px solid #0f172a;border-radius:8px;background:#f8fafc;font-size:12.5px;line-height:1.7"><b>FUNDAMENTAÇÃO LEGAL — ATPC / SEDUC-SP</b><br><b>Resolução SEDUC nº 105, de 29 de novembro de 2024</b> — Dispõe sobre a jornada de trabalho ou carga horária dos docentes da rede estadual de ensino.<br><b>Art. 2º, II e § 1º:</b> A jornada docente é constituída de aulas com estudantes, <b>Aula de Trabalho Pedagógico Coletivo — ATPC, de 50 minutos cada aula</b>, e ATPL/APD. Entende-se por ATPC aquela aula que se destina a <b>reuniões semanais, de caráter coletivo, para a realização de atividades pedagógicas, preferencialmente de formação continuada, planejamento, análise de resultados das avaliações internas e externas e demais estudos com vistas à melhoria dos processos de ensino e de aprendizagem, além do atendimento aos pais e responsáveis dos estudantes</b>.<br><b>Art. 5º:</b> As ATPC devem ser organizadas <b>presencialmente</b>, no mesmo turno das aulas que o docente ministra quando houver viabilidade, ou em turno diverso, durante o horário de funcionamento da unidade escolar. A unidade escolar deverá organizar as ATPC em horário que garanta a <b>participação simultânea do maior número possível de professores</b>.<br><b>Documento Orientador ATPC e ATPL/APD 2026 (EFAPE / SEDUC-SP):</b> A ATPC é o momento destinado à <b>formação continuada e ao alinhamento pedagógico coletivo</b>, com foco em estudo e planejamento pedagógico, análise de resultados e acompanhamento da aprendizagem, organização do trabalho docente e fortalecimento do trabalho colaborativo. Compete à gestão organizar e garantir o caráter coletivo da ATPC, e ao docente participar conforme a organização da unidade escolar e registrar suas ações.</div>`;
+}
+function construirAtaHTML(d){
+  const ass=(d.assinaturas||"").split("\n").filter(s=>s.trim());
+  let tabela=ass.length?`<table><tr><th>Nome do(a) professor(a)</th><th>Assinatura</th></tr>`+ass.map(a=>`<tr><td>${esc(a)}</td><td>&nbsp;</td></tr>`).join("")+`</table>`:`<table><tr><th>Nome do(a) professor(a)</th><th>Assinatura</th></tr><tr><td>Coordenação</td><td>&nbsp;</td></tr><tr><td>Professor(a)</td><td>&nbsp;</td></tr><tr><td>Professor(a)</td><td>&nbsp;</td></tr></table>`;
+  const conteudo=(d.blocos||[]).map((b,i)=>{
+    let h=`<div style="margin-top:18px;padding-top:14px;border-top:1px solid #cbd5e1"><b>${i+1}. ${b.tipo==="foto"?"FOTO":b.tipo==="titulo"?"TÍTULO":"TEXTO"}</b><br>`;
+    if(b.titulo) h+=`<div style="font-size:17px;font-weight:800;margin:6px 0">${esc(b.titulo)}</div>`;
+    if(b.tipo==="texto"&&b.texto) h+=`<div style="white-space:pre-wrap">${esc(b.texto)}</div>`;
+    if(b.foto) h+=`<div style="text-align:center;margin:10px 0"><img src="${b.foto}" style="width:${b.tamanho||100}%;max-width:100%"></div>`;
+    if(b.legenda) h+=`<div style="font-size:12px;color:#475569;text-align:center">${esc(b.legenda)}</div>`;
+    return h+`</div>`;
+  }).join("");
+  return `<h3 style="text-align:center">TRATATIVA</h3><p style="text-align:center">E.E. Prof. Neydy de Campos Melges — Ensino Médio</p><br>${normaHTML()}<br><b>Tema:</b> ${esc(d.tema)||"___"}<br><b>Data:</b> ${dataBR(d.data)}<br><b>Horário / Local:</b> ${esc(d.horaLocal)||"___"}<br><b>Coordenação / Apresentação:</b> ${esc(d.quem)||"___"}<br><br><b>PARTICIPANTES PRESENTES:</b><br>${esc(d.presentes)||"___"}<br><br><b>O QUE FOI APRESENTADO:</b><br>${esc(d.resumo)||""}${conteudo||"___"}<br><br><b>DECISÕES / COMBINADOS:</b><br>${esc(d.decisoes)||"___"}<br><br><b>PRÓXIMOS PASSOS:</b><br>${esc(d.proximos)||"___"}<br><br><b>LISTA DE PRESENÇA / ASSINATURAS:</b><br>${tabela}<br><p style="text-align:center;font-size:12px;color:#475569">E.E. Prof. Neydy de Campos Melges — ATPC — ${dataBR(d.data)}</p>`;
+}
+function baixarAtaPDF(id){
+  const a=lista.find(x=>x.id===id); if(!a) return;
+  const htmlAta=construirAtaHTML(a);
+  const titulo="TRATATIVA - "+(a.tema||"ATPC")+" - "+dataBR(a.data);
+  const win=window.open("","_blank");
+  if(!win){ alert("O navegador bloqueou a aba. Permite pop-up e clica de novo."); return; }
+  const estilo = "body{font-family:Arial,sans-serif;max-width:900px;margin:20px auto;padding:20px}table{width:100%;border-collapse:collapse}th{text-align:left;background:#f1f5f9;padding:10px;border:1px solid #000}td{padding:14px 10px;border:1px solid #000}img{max-width:100%}@media print{.no-print{display:none}body{margin:0;padding:0}}";
+  const topo = "<div class='no-print' style='text-align:center;margin-bottom:16px;background:#eef2ff;padding:16px;border-radius:12px'><div style='font-weight:800;font-size:16px;margin-bottom:6px'>Baixar PDF</div><div style='font-size:13px;color:#475569;margin-bottom:12px'>Clica no botao e escolhe <b>Salvar como PDF</b>.</div><button onclick='window.print()' style='padding:14px 22px;font-weight:800;border-radius:999px;cursor:pointer;background:#16a34a;color:#fff;border:0;font-size:15px'>Baixar PDF</button> <button onclick='window.close()' style='padding:14px 22px;border-radius:999px;cursor:pointer;font-size:15px'>Fechar</button></div>";
+  win.document.write("<html><head><meta charset='utf-8'><title>"+esc(titulo)+"</title><style>"+estilo+"<"+"/style></head><body>"+topo+htmlAta+"</body></html>");
+  win.document.close();
+}
+function imprimirAtaDoCard(id){ return baixarAtaPDF(id); }
+
+carregarLista().then(()=>{ renderBlocos(); renderLista(); });
+setInterval(()=>{ carregarLista().then(()=>{ renderLista(); }); }, 15000); // atualiza sozinho a cada 15s para ver o ATPC que o outro cadastrou
 </script>
 </body>
 </html>
