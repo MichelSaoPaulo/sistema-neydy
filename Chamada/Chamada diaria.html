@@ -1,0 +1,727 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chamada — Controle de Presença — E.E. Neydy de Campos Melges</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<style>
+:root{--bg:#eef2f9;--card:#fff;--ink:#101c33;--muted:#5b6b85;--blue:#1a4fa0;--blue2:#2f6fd0;--green:#067647;--red:#b42318;--line:#dde4ef;--gold:#e8a91c;--shadow:0 10px 30px rgba(16,28,51,.08);--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:linear-gradient(180deg,#dbe7fa 0%,#eef2f9 320px,#eef2f9 100%);color:var(--ink);min-height:100vh}
+.topbar{background:linear-gradient(120deg,#0f2f5e,#1a4fa0 55%,#2f6fd0);color:#fff;box-shadow:0 8px 28px rgba(15,47,94,.35)}
+.topbar-inner{max-width:1200px;margin:auto;padding:22px 24px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.crest{width:64px;height:64px;flex:0 0 64px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:32px}
+.topbar h1{margin:0;font-size:26px}.topbar .school{margin:0 0 3px;font-size:13px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:#ffd97a}
+.topbar .sub{margin:6px 0 0;font-size:14px;color:#dbe7ff}
+.topbar .badge{margin-left:auto;display:flex;gap:8px}.badge span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.badge span.gold{background:#ffd97a;color:#3a2600;border-color:#ffd97a}
+.wrap{max-width:1200px;margin:auto;padding:22px 24px 40px}
+.card{background:var(--card);border:1px solid #e2e9f4;border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;min-height:42px;box-shadow:0 6px 16px rgba(26,79,160,.25)}
+.btn:hover{filter:brightness(1.07)}.btn.green{background:linear-gradient(135deg,#046c43,#0a8a5c)}.btn.gray{background:linear-gradient(135deg,#3d4a63,#5b6b85)}.btn.red{background:linear-gradient(135deg,#8f1d16,#c0392b)}.btn.small{padding:8px 14px;min-height:36px;font-size:13px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcfe;width:100%;font:inherit;color:var(--ink)}
+label{display:block;font-size:12px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#33415e;margin-bottom:6px}
+/* Calendário */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cal-head h2{margin:0;font-size:20px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
+.cal-dow{font-size:12px;font-weight:800;text-align:center;color:var(--muted);text-transform:uppercase}
+.cal-day{border:1.5px solid #e2e9f4;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;background:#fbfcfe;font-weight:700;position:relative;transition:.12s}
+.cal-day:hover{border-color:var(--blue2);background:#eaf1fd}.cal-day.today{border-color:var(--blue2);background:#eaf1fd}
+.cal-day.selected{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:var(--blue)}
+.cal-day .dot{position:absolute;top:6px;right:8px;width:9px;height:9px;border-radius:50%;background:#067647}
+.cal-day .dot.partial{background:#e8a91c}.cal-day.empty{background:transparent;border-color:transparent;cursor:default}
+/* Menus expansíveis e cards das turmas */
+.grupo-anos{margin:14px 0;border:1px solid #dce5f2;border-radius:18px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.grupo-anos>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:linear-gradient(110deg,#f7faff,#edf4ff);font-size:17px;font-weight:850;color:#173d75;user-select:none}
+.grupo-anos>summary::-webkit-details-marker{display:none}
+.grupo-anos>summary::after{content:"＋";width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:#dce9fb;color:#1a4fa0;font-size:20px;line-height:1}
+.grupo-anos[open]>summary::after{content:"−"}
+.grupo-anos>summary:hover{background:#eaf1fd}
+.grupo-conteudo{padding:2px 18px 18px}
+.series-title{margin:18px 0 10px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
+.series-title::before{content:"";width:7px;height:19px;border-radius:99px;background:linear-gradient(180deg,var(--gold),#f2c94c)}
+.turmas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;align-items:stretch;width:100%}
+.eja-turmas{grid-template-columns:repeat(4,minmax(0,1fr))}
+.turma-card{min-width:0;min-height:146px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px solid #e2e9f4;border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer;background:#fff;box-shadow:var(--shadow);transition:transform .15s,border-color .15s,background .15s}
+.turma-card:hover{transform:translateY(-2px);border-color:var(--blue2)}
+.turma-card .big{font-size:clamp(19px,2vw,27px);line-height:1.2;font-weight:800;overflow-wrap:anywhere}.turma-card .small{font-size:12px;line-height:1.35;color:var(--muted);margin:0;min-height:30px;display:flex;align-items:center;justify-content:center}
+.turma-card .mini{font-size:12px;line-height:1.3;font-weight:700;margin:0;min-height:16px}.turma-card.active{border-color:var(--blue);background:#eaf1fd;box-shadow:0 0 0 3px rgba(47,111,208,.18)}
+/* Lista de chamada */
+.chamada-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chamada-head h2{margin:0}.resumo{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px}.pill.g{background:#e6f6ec;color:#067647}.pill.r{background:#fdecea;color:#b42318}.pill.b{background:#eaf1fd;color:#1a4fa0}
+.aluno{display:flex;align-items:center;gap:12px;padding:12px 10px;border-bottom:1px solid #edf1f8;flex-wrap:wrap}
+/* Solicitações para Coordenação/Direção */
+.solicitacoes{margin-top:22px;border:1px solid #dce5f2;border-radius:16px;background:#f8fbff;padding:18px}
+.solicitacoes-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.solicitacoes-head h3{margin:0;color:#173d75;font-size:18px}
+.solicitacoes-form{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr);gap:12px;margin-top:14px}
+.solicitacoes-form .campo-largo{grid-column:1/-1}
+.solicitacoes-form label{margin-bottom:6px}
+.solicitacoes-acoes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+.solicitacoes-lista{display:grid;gap:9px;margin-top:14px}
+.solicitacao-item{background:#fff;border:1px solid #e2e9f4;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.solicitacao-item p{margin:5px 0 0;color:#475569;white-space:pre-wrap;overflow-wrap:anywhere}
+.solicitacao-meta{font-size:12px;color:#64748b;margin-top:5px}
+.solicitacao-vazia{font-size:13px;color:#64748b;padding:12px 0}
+@media(max-width:600px){.solicitacoes{padding:13px}.solicitacoes-form{grid-template-columns:1fr}.solicitacoes-form .campo-largo,.solicitacoes-acoes{grid-column:1}.solicitacao-item{flex-direction:column}}
+.aluno:hover{background:#f3f7ff}.aluno .num{width:30px;height:30px;border-radius:50%;background:#eaf1fd;color:#1a4fa0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 30px}
+.aluno .nome{font-weight:700;flex:1;min-width:180px}
+.bolinhas{display:flex;gap:16px;align-items:center}
+.opcao{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:700;font-size:13px;padding:7px 10px;border-radius:999px;border:1.5px solid #e2e9f4;background:#fff;transition:.12s}
+.opcao input{display:none}
+.opcao .bola{width:22px;height:22px;border-radius:50%;border:2.5px solid #cbd5e1;background:#fff;display:inline-block;position:relative}
+.opcao.presente.on{background:#e6f6ec;border-color:#067647;color:#067647}.opcao.presente.on .bola{border-color:#067647;background:#067647;box-shadow:inset 0 0 0 4px #fff}
+.opcao.falta.on{background:#fdecea;border-color:#b42318;color:#b42318}.opcao.falta.on .bola{border-color:#b42318;background:#b42318;box-shadow:inset 0 0 0 4px #fff}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn-limpar-dia{display:block;width:100%;border:0;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#3d4a63,#5b6b85);color:#fff;letter-spacing:.3px;box-shadow:0 4px 12px rgba(61,74,99,.2)}
+.btn-limpar-dia:hover{filter:brightness(1.1)}
+.footer-credits{margin-top:10px;display:flex;justify-content:flex-end}
+.credits-card{background:linear-gradient(120deg,#0f2f5e,#1a4fa0);color:#fff;border-radius:16px;padding:14px 20px;box-shadow:0 10px 24px rgba(15,47,94,.28);text-align:right}
+.credits-card .label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#ffd97a;margin-bottom:5px}
+.credits-card .names{font-size:14px;font-weight:700}.credits-card .names span{color:#ffd97a}.credits-card .school-small{font-size:12px;color:#dbe7ff;margin-top:4px}
+.hidden{display:none}
+@media(max-width:1050px){.turmas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.grupo-anos>summary{padding:15px 14px;font-size:16px}.grupo-conteudo{padding:2px 12px 14px}.turmas{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.eja-turmas{grid-template-columns:repeat(2,minmax(0,1fr))}.turma-card{min-height:132px;padding:13px 8px}.cal-grid{gap:5px}.cal-day{padding:9px 2px;font-size:13px}.topbar .badge{margin-left:0}.wrap{padding:12px}.credits-card{width:100%}}
+@media(max-width:460px){.turmas{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.turma-card{min-height:126px;padding:12px 7px}.turma-card .big{font-size:20px}.series-title{font-size:16px}}
+@media(max-width:340px){.turmas{grid-template-columns:1fr}}
+
+/* Painel e relatórios de solicitações */
+.painel-solicitacoes{background:#fff;border:1px solid #dce5f2;border-radius:18px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.painel-solicitacoes h2{margin:0;color:#173d75}.sol-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.sol-kpi{background:#f3f7fd;border:1px solid #e2e9f4;border-radius:14px;padding:14px}.sol-kpi strong{display:block;font-size:25px;color:#173d75}.sol-kpi span{font-size:12px;color:var(--muted);font-weight:700}
+.sol-filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.sol-filtros label{margin:0}.sol-relatorio-lista{display:grid;gap:10px;margin-top:14px}
+.sol-relatorio-item{border:1px solid #e2e9f4;border-radius:12px;padding:13px;background:#fbfdff;break-inside:avoid}.sol-relatorio-item h4{margin:0 0 6px;color:#173d75}.sol-relatorio-item p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.sol-relatorio-meta{font-size:12px;color:#64748b}
+.sol-status{max-width:210px;padding:7px 9px;font-size:13px}.sol-encaminhamento{margin-top:8px;font-size:13px}.sol-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:760px){.sol-filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.sol-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.painel-solicitacoes{padding:13px}.sol-filtros{grid-template-columns:1fr}.sol-kpis{gap:7px}.sol-kpi{padding:10px}.sol-kpi strong{font-size:21px}.sol-kpi span{font-size:10px}}
+@media print{
+  body.print-solicitacoes{background:#fff!important}
+  body.print-solicitacoes .topbar,body.print-solicitacoes .wrap>*:not(#painelSolicitacoes){display:none!important}
+  body.print-solicitacoes #painelSolicitacoes{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+  body.print-solicitacoes #painelSolicitacoes .no-print{display:none!important}
+  body.print-solicitacoes .sol-relatorio-item{break-inside:avoid}
+  body.print-solicitacoes .painel-solicitacoes{border:0!important;box-shadow:none!important;padding:0!important}
+}
+
+@media print{body{background:#fff}.topbar,.no-print,.footer-credits{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;border:0}}
+</style></head><body>
+<header class="topbar"><div class="topbar-inner"><div class="crest">📋</div><div><p class="school">Escola Estadual Prof. Neydy de Campos Melges</p><h1>Chamada — Controle de Presença</h1><p class="sub">Escolha o dia no calendário, abra a turma e marque as bolinhas.</p></div><div class="badge"><span class="gold">✦ ANO LETIVO 2027</span><span>COORDENAÇÃO</span></div></div></header>
+<main class="wrap">
+<div class="card"><div class="cal-head"><button class="btn gray small no-print" onclick="mudarMes(-1)">◀ Mês anterior</button><h2 id="mesTitulo"></h2><button class="btn gray small no-print" onclick="mudarMes(1)">Próximo mês ▶</button></div>
+<div class="cal-grid" id="calGrid"></div>
+<p style="color:var(--muted);font-size:13px;margin:10px 0 0">🟢 Dia com chamada salva &nbsp;•&nbsp; 🟡 Dia com chamada parcial (faltou marcar alguém) &nbsp;•&nbsp; Clique em um dia para fazer a chamada dele.</p></div>
+
+<div class="card no-print"><div class="chamada-head"><h2>📁 Pasta 2027 &gt; Chamada</h2><span class="pill b" id="statusPasta">Verificando...</span></div>
+<p style="color:var(--muted);font-size:13px;margin:8px 0 0">Você atualiza o Excel na pasta <b>2027 &gt; Chamada</b> e o HTML lê o atualizado sozinho no clique do card. Sem me mandar nada.</p>
+<div class="toolbar"><button class="btn green" id="btnConectarPasta" onclick="conectarPasta()">📁 Conectar pasta Chamada (1 vez só)</button></div>
+<p id="logPlanilha" style="font-size:13px;color:var(--muted);margin:0"></p></div>
+
+<div class="card no-print"><div class="chamada-head"><h2>📅 Dia selecionado: <span id="diaSel" style="color:var(--blue)">—</span></h2><span class="pill b" id="resumoGeral">Selecione um dia e uma turma</span></div></div>
+
+<div id="series"></div>
+
+<div class="card no-print" id="googleCard" style="display:none">
+<div class="chamada-head"><h2>🔗 Conectar com Google Forms</h2><span class="pill b" id="statusGoogle">Não conectado</span></div>
+<p style="color:var(--muted);font-size:13px;margin:8px 0 0">Depois de conectar, ao clicar em <b>Salvar chamada</b> cada aluno é enviado automaticamente para o seu Google Forms, e as respostas aparecem na planilha do Google em tempo real.</p>
+<div class="grid g2" style="margin-top:14px">
+<div><label>Link do Google Forms (até /viewform)</label><input id="gfUrl" value="https://docs.google.com/forms/d/e/1FAIpQLSfopPxbKsb-bPDF1loqUb_DvegeTGfd2VS-M3JPJd5ORI4QDw/viewform"></div>
+<div><label>Código da pergunta DATA (entry.xxx)</label><input id="gfData" value="entry.2075778294"></div>
+<div><label>Código da pergunta TURMA (entry.xxx)</label><input id="gfTurma" value="entry.1082849277"></div>
+<div><label>Código da pergunta ALUNO (entry.xxx)</label><input id="gfAluno" value="entry.2134964353"></div>
+<div><label>Código da pergunta PRESENÇA (entry.xxx)</label><input id="gfPres" value="entry.2081078285"></div>
+<div><label>Código da pergunta TELEFONE DO RESPONSÁVEL (entry.xxx)</label><input id="gfTel" value="entry.1044861738"></div>
+<div><label>Enviar automaticamente ao salvar?</label><select id="gfAtivo"><option value="1">Sim — enviar ao salvar</option><option value="0">Não — só salvar aqui</option></select></div>
+</div>
+<div class="toolbar"><button class="btn green" onclick="salvarConexaoGoogle()">💾 Salvar conexão</button><button class="btn gray" onclick="testarGoogle()">🧪 Testar envio (1 aluno)</button><button class="btn red" onclick="desconectarGoogle()">Desconectar</button></div>
+<p id="logGoogle" style="font-size:13px;color:var(--muted);margin:0"></p>
+</div>
+
+<div class="card" id="chamadaCard" style="display:none">
+<div class="chamada-head"><h2>📝 Chamada — <span id="turmaTitulo"></span></h2><div class="resumo"><span class="pill g" id="rPres">✅ 0 presentes</span><span class="pill r" id="rFalta">❌ 0 faltas</span><span class="pill b" id="rTotal">Total: 0</span></div></div>
+<div id="listaAlunos" style="margin-top:12px"></div>
+<div class="toolbar no-print"><button class="btn green" onclick="salvar()">💾 Salvar chamada</button><span id="avisoSalvo" style="display:none;background:#e6f6ec;color:#067647;font-weight:800;padding:10px 16px;border-radius:999px;font-size:13px">✅ Salvo! Já apareceu no formulário abaixo.</span><button class="btn" onclick="marcarTodos('P')">✅ Todos presentes</button><button class="btn gray" onclick="document.getElementById('editBox').classList.toggle('hidden')">✏️ Editar lista de alunos</button><button class="btn gray" onclick="exportar()">📥 Exportar Excel</button><button class="btn gray" onclick="window.print()">🖨️ Imprimir</button></div>
+<div id="editBox" class="hidden" style="margin-top:14px"><label>Editar lista — um nome por linha (turma <span id="editTurma"></span>)</label><textarea id="editLista" rows="8"></textarea><label style="margin-top:10px">Telefones do responsável — um por linha: NOME - TELEFONE (ex: MARIA SILVA - 11977834685). Se a planilha da SED já tiver coluna de telefone, ela preenche sozinha.</label><textarea id="editTelefones" rows="5" placeholder="MARIA SILVA - 11977834685"></textarea><div class="toolbar"><button class="btn green" onclick="salvarLista()">Salvar lista</button><button class="btn gray" onclick="document.getElementById('editBox').classList.add('hidden')">Fechar</button></div></div>
+<div class="solicitacoes" id="solicitacoesBox">
+  <div class="solicitacoes-head"><h3>📨 Solicitações para a Coordenação ou Direção?</h3><span class="pill b">Registro reservado à equipe escolar</span></div>
+  <p style="margin:0;color:var(--muted);font-size:13px">Pergunte aos alunos durante a chamada. Registre aqui o pedido para que a equipe possa dar retorno depois, sem interromper a aula.</p>
+  <div class="solicitacoes-form">
+    <div><label for="solAluno">Aluno</label><select id="solAluno"><option value="">Selecione o aluno</option></select></div>
+    <div><label for="solDestino">Para quem?</label><select id="solDestino"><option value="Coordenação">Coordenação</option><option value="Direção">Direção</option><option value="Coordenação e Direção">Coordenação e Direção</option></select></div>
+    <div class="campo-largo"><label for="solTexto">Qual é a solicitação?</label><textarea id="solTexto" rows="3" placeholder="Descreva brevemente o que o aluno precisa..."></textarea></div>
+    <div class="solicitacoes-acoes"><button class="btn green" onclick="registrarSolicitacao()">＋ Registrar solicitação</button><span id="solAviso" style="font-size:13px;color:var(--green)"></span></div>
+  </div>
+  <div style="margin-top:18px;font-weight:800;color:#173d75">Solicitações registradas nesta turma e neste dia</div>
+  <div id="listaSolicitacoes" class="solicitacoes-lista"><div class="solicitacao-vazia">Nenhuma solicitação registrada.</div></div>
+</div>
+</div>
+
+<section class="painel-solicitacoes" id="painelSolicitacoes">
+  <div class="chamada-head"><div><h2>📨 Painel de Gestão de Solicitações</h2><p style="margin:6px 0 0;color:var(--muted);font-size:13px">Consulte, acompanhe e exporte as necessidades encaminhadas pelos alunos.</p></div><span class="pill b">Histórico geral</span></div>
+  <div class="sol-kpis"><div class="sol-kpi"><strong id="solKpiTotal">0</strong><span>Total de solicitações</span></div><div class="sol-kpi"><strong id="solKpiPend">0</strong><span>Pendentes</span></div><div class="sol-kpi"><strong id="solKpiResol">0</strong><span>Resolvidas</span></div></div>
+  <div class="sol-filtros no-print">
+    <label>Data inicial<input type="date" id="solFiltroInicio" onchange="renderPainelSolicitacoes()"></label>
+    <label>Data final<input type="date" id="solFiltroFim" onchange="renderPainelSolicitacoes()"></label>
+    <label>Turma<select id="solFiltroTurma" onchange="renderPainelSolicitacoes()"><option value="">Todas as turmas</option></select></label>
+    <label>Situação<select id="solFiltroStatus" onchange="renderPainelSolicitacoes()"><option value="">Todas</option><option>Pendente</option><option>Em andamento</option><option>Resolvida</option></select></label>
+  </div>
+  <div class="sol-acoes no-print"><button class="btn" onclick="imprimirRelatorioSolicitacoes()">🖨️ Imprimir / Salvar PDF</button><button class="btn green" onclick="exportarSolicitacoesExcel()">📊 Exportar Excel</button><button class="btn gray" onclick="baixarBackupSolicitacoes()">💾 Baixar backup JSON</button><label class="btn gray" style="display:inline-flex;align-items:center;cursor:pointer">♻️ Restaurar backup<input type="file" accept=".json,application/json" onchange="restaurarBackupSolicitacoes(event)" style="display:none"></label></div>
+  <p id="solRelatorioContagem" class="solicitacao-meta">0 solicitações no relatório</p><div id="solRelatorioLista" class="sol-relatorio-lista"><div class="solicitacao-vazia">Nenhuma solicitação registrada ainda.</div></div>
+  <p class="solicitacao-meta no-print" style="margin-top:16px">Os dados ficam neste navegador. Antes de atualizar ou trocar de computador, baixe o backup JSON e depois use “Restaurar backup” na nova versão.</p>
+</section>
+
+<div class="card" id="registrosCard">
+<div class="chamada-head"><h2>📋 Formulário — Registros salvos em tempo real</h2><div class="resumo"><span class="pill g" id="regPres">✅ 0 presentes</span><span class="pill r" id="regFalta">❌ 0 faltas</span><span class="pill b" id="regTotal">0 registros</span></div></div>
+<p style="color:var(--muted);font-size:13px;margin:8px 0 0">Ao clicar em <b>Salvar chamada</b>, o registro aparece aqui na hora — sem recarregar a página.</p>
+<div class="toolbar no-print" style="margin-bottom:0">
+<label style="margin:0;min-width:180px">Filtrar por dia<select id="filtroDia" onchange="renderRegistros()"><option value="">Todos os dias</option></select></label>
+<label style="margin:0;min-width:150px">Filtrar por turma<select id="filtroTurma" onchange="renderRegistros()"><option value="">Todas as turmas</option></select></label>
+<input id="buscaReg" placeholder="🔎 Buscar aluno..." oninput="renderRegistros()" style="flex:1;min-width:160px">
+<button class="btn gray small" onclick="limparFiltros()">Limpar filtros</button>
+</div>
+<div class="tablebox" style="margin-top:12px"><table><thead><tr><th>Data</th><th>Turma</th><th>Nº</th><th>Aluno</th><th>Presença</th><th>Ação</th></tr></thead><tbody id="tbodyRegistros"></tbody></table></div>
+</div>
+
+<div class="card no-print"><h3 style="margin:0 0 8px">💡 Como usar</h3><p style="color:var(--muted);margin:0">1) Clique no dia no calendário &nbsp;•&nbsp; 2) Clique no card da turma &nbsp;•&nbsp; 3) Marque a bolinha verde (presente) ou vermelha (falta) de cada aluno &nbsp;•&nbsp; 4) Clique em <b>Salvar chamada</b>. O dia fica com bolinha verde no calendário. Para trocar a lista de alunos, use <b>Editar lista</b> dentro da turma.</p></div>
+
+<button class="btn-limpar-dia" onclick="zerarDia()">🧹 Zerar tudo — limpar todos os registros do formulário para a próxima chamada</button>
+<div style="height:14px"></div>
+<footer class="footer-credits"><div class="credits-card"><div class="label">Desenvolvido por</div><div class="names">Professor <span>Michel</span> &nbsp;•&nbsp; <span>Raquel</span> &nbsp;•&nbsp; <span>Tamires</span></div><div class="school-small">E.E. Prof. Neydy de Campos Melges</div></div></footer>
+</main>
+<script>
+const TURMAS=[
+"1ºA","1ºB","1ºC","1ºD","1ºE","1ºF",
+"2ºA","2ºB","2ºC","2ºD","2ºE","2ºF",
+"3ºA","3ºB","3ºC","3ºD",
+
+"1 Termo A","1 Termo B","1 Termo C","1 Termo D",
+"2 Termo A","2 Termo B","2 Termo C","2 Termo D",
+"3 Termo A","3 Termo B","3 Termo C","3 Termo D"
+];
+const BASE=["ALANA DA SILVA","ALEXSANDRO NOGUEIRA","ALICIA REIS","ANA CLARA BARTOLO","ANDRE RICARDO","ANITA CUSTODIO","CARLOS MARCIEL","DANIEL SOARES","DANILO FERREIRA","EDER SILVA","EMERSON SAMUEL","ENZO SOUZA","FERNANDA SOARES","GEAN CARLOS","GIOVANNA SCHULZE"];
+const DADOS_EMBUTIDOS={"1ºA": ["ADRYAN HIAGO SILVA DE OLIVEIRA", "BRUNO NASCIMENTO DE SOUSA", "CAMILA NASCIMENTO DA CRUZ", "CAROLINE RIBEIRO DA SILVA", "DAVI DE CARVALHO DIAS", "EDUARDO ALVES DA SILVA", "EVERTON CRISBERG COSTA", "FENLEY PIERRE", "GEOVANA CARDOSO DA SILVA", "HENZO SANTOS DE SOUZA", "ISABELLY SOUZA DE MELO", "JAQUELINE DA SILVA CAMPOS", "KAMILY VICTORIA RODRIGUES CORREIA", "LETICIA LOPES PINHATI", "MARJORIE STEPHANNY AMARO DOS SANTOS", "MIRELLA LIMA DE BRITO", "PEDRO HENRIQUE RODRIGUES DA SILVA", "RENAN SILVA DOS SANTOS", "RICARDO HENRYQUE MARTINS OLIVEIRA", "RUAN VIEIRA ARAUJO", "SABRINA DE AZEVEDO EUGENIO", "WESLEY DE SOUZA SANTOS", "YAGO BARRETO SANTOS", "YASMIN TEIXEIRA DE SOUZA", "SAMUEL ANDERSON DE SOUZA COELHO LIMA", "KENNYD BARRETO DA SILVA", "PETERSON ROBERTO OLIVEIRA RODRIGUES", "MIGUEL OLIVEIRA DA COSTA", "DANIEL PEREIRA GOMES", "DANIEL HENRIQUE DE JESUS FARIAS", "MIGUEL JOSE ROCHA NUNES SILVA", "LEONARDO BITENCOURT DOS SANTOS", "EDILSON JUNIO DA SILVA SIMOES", "GUSTAVO DOS SANTOS CRAVEIRO", "ISABELA PEREIRA DE OLIVEIRA", "MURILO HÉBER COSTA BONFIM", "LUAN PABLO TAVARES BAEZA"], "1ºF": ["ADRYAN HIAGO SILVA DE OLIVEIRA", "BRUNO NASCIMENTO DE SOUSA", "CAMILA NASCIMENTO DA CRUZ", "CAROLINE RIBEIRO DA SILVA", "DAVI DE CARVALHO DIAS", "EDUARDO ALVES DA SILVA", "EVERTON CRISBERG COSTA", "FENLEY PIERRE", "GEOVANA CARDOSO DA SILVA", "HENZO SANTOS DE SOUZA", "ISABELLY SOUZA DE MELO", "JAQUELINE DA SILVA CAMPOS", "KAMILY VICTORIA RODRIGUES CORREIA", "LETICIA LOPES PINHATI", "MARJORIE STEPHANNY AMARO DOS SANTOS", "MIRELLA LIMA DE BRITO", "PEDRO HENRIQUE RODRIGUES DA SILVA", "RENAN SILVA DOS SANTOS", "RICARDO HENRYQUE MARTINS OLIVEIRA", "RUAN VIEIRA ARAUJO", "SABRINA DE AZEVEDO EUGENIO", "WESLEY DE SOUZA SANTOS", "YAGO BARRETO SANTOS", "YASMIN TEIXEIRA DE SOUZA", "SAMUEL ANDERSON DE SOUZA COELHO LIMA", "KENNYD BARRETO DA SILVA", "PETERSON ROBERTO OLIVEIRA RODRIGUES", "MIGUEL OLIVEIRA DA COSTA", "DANIEL PEREIRA GOMES", "DANIEL HENRIQUE DE JESUS FARIAS", "MIGUEL JOSE ROCHA NUNES SILVA", "LEONARDO BITENCOURT DOS SANTOS", "EDILSON JUNIO DA SILVA SIMOES", "GUSTAVO DOS SANTOS CRAVEIRO", "ISABELA PEREIRA DE OLIVEIRA", "MURILO HÉBER COSTA BONFIM", "LUAN PABLO TAVARES BAEZA"], "2ºF": ["ALBERTO TEXEIRA DA SILVA", "ALESSANDRA CRISTINA DE OLIVEIRA CAMARGO", "ANNA LUIZA ALVES DO NASCIMENTO", "BEATRIZ BARBOSA DA SILVA", "CALEBE SANTOS REIS", "ELOA FERREIRA FREIRES", "EMANUELLY RIBEIRO CORREA", "GUILHERME NASCIMENTO DA SILVA", "JOÃO VITOR CATOLE FERRAZ", "JOSE BRUNO ELENILDO ALVES", "JOSUE JUNIOR PIRES DOS SANTOS", "KAMILY VITORIA BARROS CARDOSO", "KAYQUE SOUZA BARROS", "KEMILY CRISTINI DA SILVA LIMA", "LAVINIA BERNARDO SOARES QUINTANILHA", "LAYANE GABRIELLE FERNANDES DA SILVA", "LEONARDO DA SILVA DA PAZ", "LIZ LANNY APARECIDA LANDU", "LUIGI DA COSTA FERREIRA", "MATEUS VICTOR MATOS LIMA", "MURILLO DANIEL DA SILVA VILELA", "NATHALLYA SANTOS GUERRA", "NICOLLY DE ANDRADE MARTINS", "PAULO HENRIQUE FEITOSA COSTA", "PEDRO OLIVEIRA DE MENEZES", "QUEROLAINE MARIANE MONTEIRO SOARES", "RUAN VITORINO ALVES PEREIRA", "TAIANE DA SILVA NASCIMENTO", "VICTOR GAMA DA SILVA LEITE", "YASMIN DOS SANTOS QUEIROZ", "YASMIN GOIS DE SOUZA", "RENAN SOUZA LOPES", "AMANDA MENDES ALVES", "GABRIELA OLIVEIRA SANTOS", "MICAELLA ALBINO ANDRIOTTI FONTES", "MARIANA VITORIA LIMA DA SILVA SOUZA", "YASMIN YONNE FERREIRA DOS SANTOS", "KAIO SOUZA LEITE"], "3ºA": ["ADRIEL BELO MACHADO VAZ", "AKYLES FERNANDES BOSCO", "ALICE GABRIELLI VIEIRA DE PAULA", "ANA CLARA ALVES BORGES SOUZA", "ANDRE LUIZ GUEDES MATIAS PEREIRA DOS SANTOS", "DANIEL GUIMARAES DOS SANTOS", "DAVI LUIZ DA SILVA SANTOS", "EMILLY DE SOUSA RODRIGUES", "ENZO VINICIUS VIEIRA KALICHAK", "GABRIELLA TAVARES DA SILVA", "GUSTAVO COSTA BRITO", "HELEN NAYARA DA SILVA SÃO PEDRO", "ISABELLY CHRISTINE COELHO PAULINO", "JELIANE MENDES DE OLIVEIRA", "JHONATA APARECIDO DE SOUZA VALE", "JULIANA PORTUGAL FERREIRA", "KAUA DA SILVA SANTOS", "KELVIN CACIANO MIRANDA", "LARA HELOÁ SILVA RAMOS", "LEONARDO APARECIDO OLIVEIRA MOREIRA SILVA", "LIVIA KETLYN BISSACO XAVIER", "LOHANN SANTOS", "LUCAS GABRIEL DO NASCIMENTO SOUSA", "LUÍS MIGUEL BATISTA DOS SANTOS", "MARIA EDUARDA SILVA LIMA", "MATEUS DOS PRAZERES SILVA", "MATHEUS SILVA CORREIA", "MAYSA LOPES DE SOUSA", "MOISES ELIAS LIMA PAES", "MURILLO VINICIUS BALLESTERO PESSOA", "PEDRO RIBEIRO PEREIRA", "PYETRO HENRIQUE CAVALCANTE DA SILVA", "REBECCA GUEDES DE FRANCA", "RYAN APOLINARIO SALDANA", "THAILLANY ANGELA MENDES", "YASMIM SANTOS ALMEIDA", "YASMIN SAORI DE CARVALHO ARROYO", "YASMIN GOMES DOS SANTOS", "WALLACE BARBOSA DE JESUS SANTOS", "ANGELO GABRIEL MOREIRA DE ALMEIDA"], "3ºB": ["ARTHUR DA SILVA ARAUJO", "ARTHUR FERREIRA CALAZANS", "ARTUR PEREIRA DAS NEVES", "BIANCA GALDINO MENDES", "BRENDO GUSTAVO SILVA ALMEIDA", "CAIO GABRIEL DA SILVA ANDRADE", "CAMILI VITORIA SANTOS DA SILVA", "CAUÃ BARBOSA RIOS", "DAVI BRITO DOS REIS", "DEBORA MIRANDA DOS REIS", "EDER SOARES BASTOS DE MEDEIROS", "ELOA CARVALHO DA SILVA", "FELIPE KASSM PEREIRA", "GUSTAVO SOUSA SILVA", "GUSTHAVO CASSIANO GUIMARAES DE OLIVEIRA", "HELBERTHY PEREIRA DOS SANTOS", "HENRIQUE SANTOS FERREIRA", "HENRIQUE SOUZA", "ISABELLY CRISTINA EVANGELISTA SILVA", "JAMILY FERREIRA DE ASSUNCAO", "JOAO PACCANARO", "JOSIANY ALVES VIANA", "JULIA BERNARDO DOS SANTOS", "KATHELLYN MORAES DIAS", "KAUANY GUILHERME DE OLIVEIRA", "KEVIN GABRIEL CAMARGO", "LEONARDO DOS SANTOS DAMIAO", "MARCELO SANTOS COELHO", "MARIANI FELIPE SILVEIRA", "NIKAELLY MARCELINO FRIDERIK BERNARDES", "OTÁVIO AUGUSTO GAIA BUCK", "RAFAELA GOMES ALVES", "RAYANE DE OLIVEIRA SANTOS", "RYAN MARCELO FRANCISCO DOS SANTOS", "SAMUEL DOS SANTOS COSTA", "SARA MIRIAM SALES DE OLIVEIRA", "SARA YASMIN SOUSA COSTA", "SARAH STEFFANY FERREIRA", "VITORIA VILELA DE MELO", "WESLEY DE OLIVEIRA DOMINGUES", "THIAGO FILIPE RAMON DE BARROS"], "3ºC": ["ALEXANDRA ROCHA FARIA", "ANA LUIZA VIEIRA BOSISIO", "AUGUSTO MIGUEL SANTIAGO DA SILVA", "BEATRIZ ALVES DOS SANTOS", "DAVID MARQUES DOS SANTOS", "EDUARDA ANDREIA DA SILVA SANTOS", "ELOISA ALVES DE CARVALHO", "FELIPE DOS SANTOS SOUZA", "GEOVANNA GONCALVES RIBEIRO", "GUILHERME FERNANDES DE AMORIM", "GUILHERME LIMA BEZERRA", "ISABELLY SANTOS SOUZA", "JULIA NATALLY SANTOS DA SILVA", "KAROLYNE PEREIRA LOPES", "KAWAN RODRIGUES DA SILVA", "KAYC JOSÉ DE ABREU", "LEONARDO SILVA BARBOSA", "LIVIA AMERICO DE SOUZA", "LUCAS GUILHERME SILVA", "LUDMILLA RENATA PEREIRA DA SILVA", "MARIA GABRIELA LAURINDO COUTINHO", "MILENA PEREIRA DO NASCIMENTO", "NICOLAS ALMEIDA DE SOUZA COELHO", "NIKOLLY ABREU DOMINGOS", "PEDRO HENRIQUE GOMES DO NASCIMENTO", "PIETRO GABRIEL MARTINS TOZATTO", "RAYANE VILELA DA SILVA", "RAYSSA ROCHA SANTOS", "REBECA KIMBERLY FERREIRA ZANZINI", "RENAN MARTINS GODOY", "RODRIGO ALVES DE SOUZA", "RYAN SILVA VIDAL", "VITORIA TORQUATO DE SOUZA LIMA", "WILLISON ALEXSSANDER DA SILVA", "YASMIM QUEIROZ RIBEIRO", "YASMIN DIAS", "KEMILY KAILANE SILVA ALMEIDA", "JOAO GUILHERME TEIXEIRA SANTOS DE SA", "RHAUAN JOSE SILVA DOS ANJOS", "MIRIELY NASCIMENTO SILVA", "RAISSA RAFAELA SOUZA DA SILVA"], "3ºD": ["ALEXSANDRO APARECIDO NOGUEIRA DOS SANTOS", "ALICIA REIS OLIVEIRA", "ANA CLARA BARTOLO SALAZAR", "ANDRE RICARDO MACEDO DA SILVA", "ANITA CUSTODIO SANTOS SOUZA", "CARLOS MARCIEL PEREIRA NEVES", "DANIEL SOARES DA SILVA", "DANILO FERREIRA SILVA", "EDER SILVA DOS SANTOS", "EMERSON SAMUEL SOUZA SANTOS DOMINGOS", "ENZO SOUZA SANTOS", "FERNANDA SOARES DE JESUS", "GEAN CARLOS RIBEIRO NASCIMENTO", "GIOVANNA SCHULZE DA SILVA", "JAMYLLE DE SOUZA COELHO LIMA", "JOÃO ARTHUR MARTINS DA SILVA NASCIMENTO", "JÚLIA MARIA PEDRO", "KAIO GUILHERME DA SILVA LIMA", "KAUÃ GOMES VIEIRA", "KAUAN FERNANDES NASCIMENTO", "KAUÊ HENRIQUE DA SILVA VIEIRA", "KELLVYN TEIXEIRA", "LARISSA FERREIRA DA SILVA", "LUANA VITORIA FREITAS DE MELO", "MARIANA PATRICIA GIOVANI DE SA", "MATHEUS JOSÉ LIMA ANTONIO", "MATIAS DA CONCEICAO SOUSA JUNIOR", "MIGUEL RIBEIRO DE CASTRO", "NICOLE VITORIA VIEIRA DE JESUS ALVES", "RAISSA RILLARY SOUZA SILVA", "RENAN GABRIEL CARDOSO DE OLIVEIRA", "RYAN MARTINS NERY", "SARAH INACIO MARTINS", "THAMIRES SANTANA VIANA", "THAYSSA ARRUDA DOS SANTOS MOREIRA", "VINICIUS AVELOIS NASCIMENTO", "WESLEY SANTOS BARROS DA SILVA", "KAIK VIEIRA GOMES", "ALANA DA SILVA MATIAS GONZAGA", "STELLA LEAL DE CAMPOS"]};
+let listas=JSON.parse(localStorage.getItem("chamada_listas")||"null");
+if(!listas) listas={};
+// Migra a estrutura sem apagar listas já editadas: acrescenta as novas turmas EJA.
+TURMAS.forEach(t=>{
+  if(!Array.isArray(listas[t])) listas[t]=(DADOS_EMBUTIDOS[t]||[]).slice();
+  else if(DADOS_EMBUTIDOS[t]) listas[t]=DADOS_EMBUTIDOS[t].slice();
+});
+localStorage.setItem("chamada_listas",JSON.stringify(listas));
+let chamadas=JSON.parse(localStorage.getItem("chamada_registros")||"{}"); // chave "AAAA-MM-DD|TURMA" -> {nome:"P"/"F"}
+let viewAno,viewMes,selData,selTurma=null;
+let chamadaAtivaId=null;
+const hoje=new Date();viewAno=hoje.getFullYear();viewMes=hoje.getMonth();selData=fmt(hoje);
+function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fmtBR(iso){const [a,m,d]=iso.split("-");return d+"/"+m+"/"+a;}
+function key(turma){return selData+"|"+turma;}
+function salvarListas(){localStorage.setItem("chamada_listas",JSON.stringify(listas));}
+function salvarChamadas(){localStorage.setItem("chamada_registros",JSON.stringify(chamadas));}
+let solicitacoes=JSON.parse(localStorage.getItem("chamada_solicitacoes")||"[]");
+if(!Array.isArray(solicitacoes)) solicitacoes=[];
+function salvarSolicitacoes(){localStorage.setItem("chamada_solicitacoes",JSON.stringify(solicitacoes));}
+function escaparHTML(valor){return String(valor??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function atualizarAlunosSolicitacao(){
+  const campo=document.getElementById("solAluno"); if(!campo)return;
+  const atual=campo.value, alunos=listas[selTurma]||[];
+  campo.innerHTML='<option value="">Selecione o aluno</option>'+alunos.map(n=>`<option value="${escaparHTML(n)}">${escaparHTML(n)}</option>`).join("");
+  if(alunos.includes(atual))campo.value=atual;
+}
+function renderSolicitacoes(){
+  const area=document.getElementById("listaSolicitacoes"); if(!area)return;
+  // Exibe apenas os registros da sessão de chamada atualmente aberta.
+  const itens=solicitacoes.filter(x=>x.chamadaId===chamadaAtivaId && x.data===selData && x.turma===selTurma).sort((a,b)=>(b.criadaEm||0)-(a.criadaEm||0));
+  area.innerHTML=itens.length?itens.map(x=>`<div class="solicitacao-item"><div style="min-width:0;flex:1"><strong>${escaparHTML(x.aluno)}</strong> <span class="pill b" style="padding:4px 9px;font-size:11px">${escaparHTML(x.destino)}</span><p>${escaparHTML(x.texto)}</p><div class="solicitacao-meta">${escaparHTML(x.horario||"")} · ${escaparHTML(x.data.split("-").reverse().join("/"))}</div><div class="solicitacoes-form" style="margin-top:10px"><div><label>Situação</label><select class="sol-status" onchange="atualizarSolicitacao('${x.id}','status',this.value)"><option ${(!x.status||x.status==='Pendente')?'selected':''}>Pendente</option><option ${x.status==='Em andamento'?'selected':''}>Em andamento</option><option ${x.status==='Resolvida'?'selected':''}>Resolvida</option></select></div><div><label>Encaminhamento / retorno</label><input class="sol-encaminhamento" value="${escaparHTML(x.encaminhamento||'')}" placeholder="Registrar providência..." onchange="atualizarSolicitacao('${x.id}','encaminhamento',this.value)"></div></div></div><button class="btn red small no-print" onclick="excluirSolicitacao('${x.id}')">Excluir</button></div>`).join(""):'<div class="solicitacao-vazia">Nenhuma solicitação registrada para esta turma e este dia.</div>';
+}
+let solicitacaoRegistrando=false;
+function registrarSolicitacao(){
+  if(solicitacaoRegistrando)return;
+  const campoAluno=document.getElementById("solAluno");
+  const aluno=campoAluno.value;
+  const destino=document.getElementById("solDestino").value;
+  const texto=document.getElementById("solTexto").value.trim();
+  const aviso=document.getElementById("solAviso");
+  if(!chamadaAtivaId || !selTurma){aviso.textContent="Abra uma turma antes de registrar.";return;}
+  if(!aluno || !(listas[selTurma]||[]).includes(aluno)){aviso.textContent="Selecione um aluno válido da turma atual.";return;}
+  if(!texto){aviso.textContent="Descreva a solicitação antes de registrar.";return;}
+  // Impede duplicidade do mesmo pedido dentro da mesma sessão.
+  const chave=x=>[x.chamadaId,x.aluno,x.destino,String(x.texto||"").trim().toLocaleLowerCase("pt-BR")].join("|");
+  const novo={chamadaId:chamadaAtivaId,aluno,destino,texto};
+  if(solicitacoes.some(x=>chave(x)===chave(novo))){aviso.textContent="Esta mesma solicitação já foi registrada nesta chamada.";return;}
+  solicitacaoRegistrando=true;
+  const agora=new Date();
+  solicitacoes.push({id:String(Date.now())+Math.random().toString(36).slice(2,7),...novo,data:selData,turma:selTurma,status:"Pendente",encaminhamento:"",criadaEm:agora.getTime(),horario:agora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})});
+  salvarSolicitacoes();campoAluno.value="";document.getElementById("solTexto").value="";aviso.textContent="Solicitação registrada!";
+  renderSolicitacoes();renderPainelSolicitacoes();solicitacaoRegistrando=false;
+}
+function excluirSolicitacao(id){if(!confirm("Excluir esta solicitação?"))return;solicitacoes=solicitacoes.filter(x=>x.id!==id);salvarSolicitacoes();renderSolicitacoes();renderPainelSolicitacoes();}
+function atualizarSolicitacao(id,campo,valor){const item=solicitacoes.find(x=>x.id===id);if(!item)return;item[campo]=String(valor||'').trim();salvarSolicitacoes();renderPainelSolicitacoes();}
+function filtrarSolicitacoes(){
+  // O painel mostra exclusivamente solicitações criadas na chamada atualmente aberta.
+  // Registros de chamadas anteriores permanecem armazenados, mas não se misturam ao relatório atual.
+  if(!chamadaAtivaId)return [];
+  const turma=document.getElementById('solFiltroTurma')?.value||'',status=document.getElementById('solFiltroStatus')?.value||'';
+  return solicitacoes.filter(x=>x.chamadaId===chamadaAtivaId&&(!turma||x.turma===turma)&&(!status||(x.status||'Pendente')===status)).sort((a,b)=>(b.criadaEm||0)-(a.criadaEm||0));
+}
+function renderPainelSolicitacoes(){
+  const area=document.getElementById('solRelatorioLista');if(!area)return;const itens=filtrarSolicitacoes();
+  const total=itens.length,pend=itens.filter(x=>(x.status||'Pendente')==='Pendente').length,and=itens.filter(x=>x.status==='Em andamento').length,res=itens.filter(x=>x.status==='Resolvida').length;
+  document.getElementById('solKpiTotal').textContent=total;document.getElementById('solKpiPend').textContent=pend;document.getElementById('solKpiResol').textContent=res;
+  area.innerHTML=itens.length?itens.map(x=>`<article class="sol-relatorio-item"><h4>${escaparHTML(x.aluno)} — ${escaparHTML(x.turma)}</h4><div class="sol-relatorio-meta">${escaparHTML(fmtBR(x.data))} · ${escaparHTML(x.destino)} · ${escaparHTML(x.horario||'')}</div><p>${escaparHTML(x.texto)}</p><div><b>Situação:</b> ${escaparHTML(x.status||'Pendente')}</div>${x.encaminhamento?`<p><b>Encaminhamento:</b> ${escaparHTML(x.encaminhamento)}</p>`:''}</article>`).join(''):'<div class="solicitacao-vazia">Nenhuma solicitação encontrada com os filtros selecionados.</div>';
+  document.getElementById('solRelatorioContagem').textContent=itens.length+' solicitação(ões) no relatório';
+}
+function dataNomeRelatorio(itens){const iso=itens?.[0]?.data||selData||fmt(new Date());return String(iso).split('-').reverse().join('-');}
+function imprimirRelatorioSolicitacoes(){const itens=filtrarSolicitacoes();renderPainelSolicitacoes();const tituloAnterior=document.title;document.title='Solicitacoes_'+dataNomeRelatorio(itens);document.body.classList.add('print-solicitacoes');const restaurar=()=>{document.title=tituloAnterior;document.body.classList.remove('print-solicitacoes');window.removeEventListener('afterprint',restaurar);};window.addEventListener('afterprint',restaurar);window.print();setTimeout(restaurar,1500);}
+function exportarSolicitacoesExcel(){if(typeof XLSX==='undefined'){alert('Biblioteca Excel não carregada.');return;}const itens=filtrarSolicitacoes();const rows=[['Data','Turma','Aluno','Destino','Solicitação','Situação','Encaminhamento','Horário']];itens.forEach(x=>rows.push([fmtBR(x.data),x.turma,x.aluno,x.destino,x.texto,x.status||'Pendente',x.encaminhamento||'',x.horario||'']));const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:13},{wch:16},{wch:30},{wch:24},{wch:55},{wch:18},{wch:45},{wch:10}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Solicitações');XLSX.writeFile(wb,'Solicitacoes_'+dataNomeRelatorio(itens)+'.xlsx');}
+function baixarBackupSolicitacoes(){const pacote={tipo:'backup-solicitacoes-ney​dy',versao:1,exportadoEm:new Date().toISOString(),solicitacoes};const blob=new Blob([JSON.stringify(pacote,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Backup_Solicitacoes_Alunos_'+fmt(new Date())+'.json';a.click();URL.revokeObjectURL(url);}
+function restaurarBackupSolicitacoes(ev){const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);const arr=Array.isArray(obj)?obj:obj.solicitacoes;if(!Array.isArray(arr))throw new Error('Arquivo não contém uma lista de solicitações válida.');if(!confirm('Importar '+arr.length+' registro(s)? Os registros atuais serão preservados e não haverá duplicação por identificador.'))return;const mapa=new Map(solicitacoes.map(x=>[String(x.id),x]));arr.forEach(x=>{if(x&&x.id!=null)mapa.set(String(x.id),{status:'Pendente',...x});});solicitacoes=[...mapa.values()];salvarSolicitacoes();renderPainelSolicitacoes();renderSolicitacoes();alert('Backup restaurado! Total atual: '+solicitacoes.length+' solicitação(ões).');}catch(e){alert('Não foi possível restaurar o backup: '+e.message);}finally{ev.target.value='';}};reader.readAsText(file,'utf-8');}
+
+function inicializarPainelSolicitacoes(){
+  const sel=document.getElementById('solFiltroTurma');
+  if(sel)sel.innerHTML='<option value="">Todas as turmas</option>'+TURMAS.map(t=>`<option value="${escaparHTML(t)}">${escaparHTML(t)}</option>`).join('');
+  const inicio=document.getElementById('solFiltroInicio'),fim=document.getElementById('solFiltroFim');
+  const dataPadrao=selData||fmt(new Date());
+  if(inicio&&!inicio.value)inicio.value=dataPadrao;
+  if(fim&&!fim.value)fim.value=dataPadrao;
+  renderPainelSolicitacoes();
+}
+function renderCalendario(){
+  const nomes=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  document.getElementById("mesTitulo").textContent=nomes[viewMes]+" de "+viewAno;
+  const grid=document.getElementById("calGrid");let h=["DOM","SEG","TER","QUA","QUI","SEX","SÁB"].map(d=>`<div class="cal-dow">${d}</div>`).join("");
+  const primeiro=new Date(viewAno,viewMes,1);const dias=new Date(viewAno,viewMes+1,0).getDate();
+  for(let i=0;i<primeiro.getDay();i++)h+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=dias;d++){
+    const iso=viewAno+"-"+String(viewMes+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    const isHoje=iso===fmt(hoje),isSel=iso===selData;
+    // status do dia
+    let tem=false,parcial=false;
+    for(const t of TURMAS){const ch=chamadas[iso+"|"+t];if(ch){tem=true;if(Object.keys(ch).length<(listas[t]||[]).length)parcial=true;}}
+    const fora=iso<fmt(hoje)||iso>"2027-12-31";
+    h+=`<div class="cal-day ${isHoje?"today":""} ${isSel?"selected":""} ${fora?"empty":""}" ${fora?"":`onclick="selecionarDia('${iso}')"`} style="${fora?"opacity:.35":""}">${d}${tem?`<span class="dot ${parcial?"partial":""}"></span>`:""}</div>`;
+  }
+  grid.innerHTML=h;
+  document.getElementById("diaSel").textContent=fmtBR(selData);
+}
+function selecionarDia(iso){selData=iso;selTurma=null;chamadaAtivaId=null;const fi=document.getElementById("solFiltroInicio"),ff=document.getElementById("solFiltroFim");if(fi)fi.value=iso;if(ff)ff.value=iso;document.getElementById("chamadaCard").style.display="none";renderCalendario();renderSeries();renderRegistros();inicializarPainelSolicitacoes();
+(async()=>{ pastaHandle=await carregarHandle(); atualizarStatusPasta(); })();}
+function mudarMes(n){let a=viewAno,m=viewMes+n;if(m<0){m=11;a--;}if(m>11){m=0;a++;}if(a<2026||(a===2026&&m<10))return;if(a>2027||(a===2027&&m>11))return;viewAno=a;viewMes=m;renderCalendario();}
+function renderSeries(){
+  const el=document.getElementById("series");let h="";
+  [1,2,3].forEach(s=>{
+    const regularSelecionada=selTurma===s+"ºA" || (selTurma && selTurma.startsWith(s+"º"));
+    const ejaSelecionada=selTurma && selTurma.startsWith(s+" Termo ");
+    h+=`<details class="grupo-anos" ${regularSelecionada||ejaSelecionada?"open":""}>`;
+    h+=`<summary>${s}º anos <span style="font-size:12px;font-weight:700;color:var(--muted);margin-left:auto;margin-right:8px">Ensino Médio + EJA</span></summary><div class="grupo-conteudo">`;
+    h+=`<div class="series-title">${s}ª Série — Ensino Médio Regular</div><div class="turmas">`;
+    for(let l=0;l<6;l++){
+      const t=s+"º"+String.fromCharCode(65+l);
+      const ch=chamadas[key(t)]||{},p=Object.values(ch).filter(v=>v==="P").length,f=Object.values(ch).filter(v=>v==="F").length,total=(listas[t]||[]).length;
+      h+=`<div class="turma-card ${selTurma===t?"active":""}" onclick="abrirTurma('${t}')"><div class="big">${t}</div><div class="small">${total?total+" alunos":"— toque para carregar do Excel —"}</div><div class="mini" style="color:${f>0?"#b42318":"#067647"}">${Object.keys(ch).length?"✅ "+p+" &nbsp; ❌ "+f:"— sem chamada —"}</div></div>`;
+    }
+    h+="</div>";
+    h+=`<div class="series-title">${s}º Termo — EJA</div><div class="turmas eja-turmas">`;
+    for(let l=0;l<4;l++){
+      const letra=String.fromCharCode(65+l);
+      const t=s+" Termo "+letra;
+      const ch=chamadas[key(t)]||{},p=Object.values(ch).filter(v=>v==="P").length,f=Object.values(ch).filter(v=>v==="F").length,total=(listas[t]||[]).length;
+      h+=`<div class="turma-card ${selTurma===t?"active":""}" onclick="abrirTurma('${t}')"><div class="big">${s}º Termo ${letra}</div><div class="small">${total?total+" alunos":"— toque para carregar do Excel —"}</div><div class="mini" style="color:${f>0?"#b42318":"#067647"}">${Object.keys(ch).length?"✅ "+p+" &nbsp; ❌ "+f:"— sem chamada —"}</div></div>`;
+    }
+    h+="</div></div></details>";
+  });
+  el.innerHTML=h;
+  document.getElementById("resumoGeral").textContent=selTurma? ("Dia "+fmtBR(selData)+" — Turma "+selTurma):("Dia "+fmtBR(selData)+" — abra o menu do ano desejado");
+}
+// --- Pasta 2027 > Chamada (File System Access API) ---
+let pastaHandle=null;
+function abrirBanco(){ return new Promise((res,rej)=>{ const rq=indexedDB.open("chamada_pasta",1); rq.onupgradeneeded=()=>rq.result.createObjectStore("h"); rq.onsuccess=()=>res(rq.result); rq.onerror=()=>rej(rq.error); }); }
+async function salvarHandle(h){ try{ const db=await abrirBanco(); const tx=db.transaction("h","readwrite"); tx.objectStore("h").put(h,"pasta"); await new Promise(r=>tx.oncomplete=r); }catch(e){} }
+async function carregarHandle(){ try{ const db=await abrirBanco(); return await new Promise((res,rej)=>{ const tx=db.transaction("h","readonly"); const rq=tx.objectStore("h").get("pasta"); rq.onsuccess=()=>res(rq.result||null); rq.onerror=()=>rej(rq.error); }); }catch(e){ return null; } }
+async function conectarPasta(){
+  if(!window.showDirectoryPicker){ alert("Seu navegador não permite escolher a pasta direto. Use o Chrome ou Edge e abra o HTML por ele."); return; }
+  try{
+    const h=await window.showDirectoryPicker();
+    // Verifica se dá para ler a pasta (pede permissão se precisar)
+    const perm=await h.requestPermission({mode:"read"});
+    if(perm!=="granted"){ alert("Precisa permitir a leitura da pasta para os cards lerem os Excels."); return; }
+    pastaHandle=h; await salvarHandle(h);
+    document.getElementById("statusPasta").textContent="✅ Conectada: "+h.name;
+    document.getElementById("logPlanilha").textContent="✅ Pasta '"+h.name+"' conectada! Agora clique em qualquer card de turma que ele lê o Excel dela.";
+    renderSeries();
+  }catch(e){ if(e.name!=="AbortError") alert("Não consegui conectar a pasta: "+e.message); }
+}
+async function testarPasta(){ const ok=await buscarArquivoTurma("1ºA"); if(ok) abrirTurma("1ºA"); }
+async function obterArquivosDaPasta(){
+  if(!pastaHandle) pastaHandle=await carregarHandle();
+  if(!pastaHandle) return [];
+  try{
+    const perm=await pastaHandle.queryPermission({mode:"read"});
+    if(perm!=="granted"){
+      const p2=await pastaHandle.requestPermission({mode:"read"});
+      if(p2!=="granted") return [];
+    }
+    const arquivos=[];
+    for await (const [nome,handle] of pastaHandle.entries()){
+      if(handle.kind==="file" && /\.xlsx?$/i.test(nome)) arquivos.push({nome,handle});
+    }
+    return arquivos;
+  }catch(e){ return []; }
+}
+function normalizarNomeArquivo(s){
+  return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function arquivoCorrespondeTurma(nome,t){
+  const n=normalizarNomeArquivo(nome.replace(/\.xlsx?$/i,""));
+  const eja=String(t).match(/^([123])\s+Termo\s+([A-D])$/i);
+  if(eja){
+    const termo=eja[1],letra=eja[2].toUpperCase();
+    // Aceita prefixos/sufixos do nome do arquivo, desde que identifique claramente o termo e a letra.
+    const padrao=new RegExp(`(?:^| )${termo} TERMO ${letra}(?: |$)`);
+    const abreviado=new RegExp(`(?:^| )${termo} T ${letra}(?: |$)`);
+    const compacto=new RegExp(`(?:^| )${termo}T${letra}(?: |$)`);
+    return padrao.test(n)||abreviado.test(n)||compacto.test(n);
+  }
+  const m=String(t).match(/^([123])º?([A-F])$/i);
+  if(m){
+    const padrao=new RegExp(`(?:^| )${m[1]} ${m[2].toUpperCase()}(?: |$)`);
+    const compacto=new RegExp(`(?:^| )${m[1]}${m[2].toUpperCase()}(?: |$)`);
+    return padrao.test(n)||compacto.test(n);
+  }
+  return false;
+}
+async function lerArquivoDaPasta(handle,t){
+  try{
+    const file=await handle.getFile();
+    const buf=await file.arrayBuffer();
+    const wb=XLSX.read(buf,{type:"array"});
+    const nomeAba=wb.SheetNames.find(n=>n.toLowerCase().includes("aluno"))||wb.SheetNames[0];
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[nomeAba],{header:1});
+    const res=aplicarAlunos(rows,t);
+    return !!res;
+  }catch(e){ return false; }
+}
+async function buscarArquivoTurma(t){
+  // Primeiro procura pelo nome exato e, depois, percorre os arquivos da pasta.
+  // Isso permite nomes longos como MAPAO_NEYDY_..._1_TERMO_A_....xlsx.
+  const arquivos=await obterArquivosDaPasta();
+  const encontrados=arquivos.filter(a=>arquivoCorrespondeTurma(a.nome,t));
+  for(const arq of encontrados){ if(await lerArquivoDaPasta(arq.handle,t)) return true; }
+  // Compatibilidade com arquivos publicados/servidos junto ao HTML.
+  const eja=String(t).match(/^([123])\s+Termo\s+([A-D])$/i);
+  const nomes=[];
+  if(eja){
+    const termo=eja[1],letra=eja[2].toUpperCase();
+    nomes.push(`${termo} Termo ${letra}_Noite.xlsx`,`${termo} Termo ${letra}.xlsx`,`${termo}º Termo ${letra}_Noite.xlsx`,`${termo}º Termo ${letra}.xlsx`,`${termo}T${letra}_Noite.xlsx`,`${termo}T${letra}.xlsx`);
+  }else{
+    const base=t.replace("º","");
+    nomes.push(`${base}_Noite.xlsx`,`${base}_Manha.xlsx`,`${base}_Manhã.xlsx`,`${base}_Tarde.xlsx`,`${base}.xlsx`);
+  }
+  for(const nome of nomes){
+    for(const caminho of [`2027/Chamada/${nome}`,`Chamada/${nome}`,nome]){
+      try{
+        const resp=await fetch(caminho); if(!resp.ok) continue;
+        const buf=await resp.arrayBuffer();
+        const wb=XLSX.read(buf,{type:"array"});
+        const nomeAba=wb.SheetNames.find(n=>n.toLowerCase().includes("aluno"))||wb.SheetNames[0];
+        const rows=XLSX.utils.sheet_to_json(wb.Sheets[nomeAba],{header:1});
+        if(aplicarAlunos(rows,t)) return true;
+      }catch(e){}
+    }
+  }
+  return false;
+}
+async function abrirTurma(t){
+  // Mostra na hora o que já tem (embutido), e em segundo plano tenta ler o Excel atualizado da pasta
+  selTurma=t;chamadaAtivaId=String(Date.now())+Math.random().toString(36).slice(2,8);renderSeries();
+  // Nova abertura inicia uma sessão limpa; não reaproveita aluno selecionado anteriormente.
+  const alunoSolicitacao=document.getElementById("solAluno");if(alunoSolicitacao)alunoSolicitacao.value="";
+  const textoSolicitacao=document.getElementById("solTexto");if(textoSolicitacao)textoSolicitacao.value="";
+  const avisoSolicitacao=document.getElementById("solAviso");if(avisoSolicitacao)avisoSolicitacao.textContent="";
+  const card=document.getElementById("chamadaCard");card.style.display="block";
+  document.getElementById("turmaTitulo").textContent=t+" — "+fmtBR(selData);
+  document.getElementById("editTurma").textContent=t;
+  document.getElementById("editLista").value=(listas[t]||[]).join("\n");
+  renderLista();
+  atualizarAlunosSolicitacao();renderSolicitacoes();
+  card.scrollIntoView({behavior:"smooth",block:"start"});
+  const log=document.getElementById("logPlanilha");
+  try{
+    const antes=(listas[t]||[]).length;
+    const ok=await buscarArquivoTurma(t);
+    if(ok){ renderSeries(); renderLista(); const depois=(listas[t]||[]).length; if(log) log.textContent=`✅ ${t}: ${depois} alunos ativos lidos do Excel da pasta Chamada.${depois!==antes?" (atualizado!)":""}`; }
+    else if(log && (listas[t]||[]).length===0) log.textContent=`ℹ️ ${t}: sem lista ainda. Conecte a pasta Chamada (1 vez), coloque o Excel da turma na pasta e clique de novo.`;
+    else if(log) log.textContent=`✅ ${t}: ${(listas[t]||[]).length} alunos (lista salva). Para ler o Excel atualizado da pasta, conecte a pasta Chamada 1 vez no card acima.`;
+  }catch(e){}
+}
+function renderLista(){
+  const alunos=listas[selTurma]||[];const ch=chamadas[key(selTurma)]||{};
+  document.getElementById("listaAlunos").innerHTML=alunos.map((n,i)=>{
+    const v=ch[n]||"P"; // padrão: presente
+    return `<div class="aluno"><div class="num">${i+1}</div><div class="nome">${n}</div><div class="bolinhas">
+      <label class="opcao presente ${v==="P"?"on":""}" onclick="marcar('${n.replace(/'/g,"\\'")}','P',this)"><span class="bola"></span><input type="radio">Presente</label>
+      <label class="opcao falta ${v==="F"?"on":""}" onclick="marcar('${n.replace(/'/g,"\\'")}','F',this)"><span class="bola"></span><input type="radio">Falta</label>
+    </div></div>`;
+  }).join("")||"<p style='color:var(--muted)'>Lista vazia. Clique em Editar lista e cole os nomes.</p>";
+  atualizarResumo();
+}
+function marcar(nome,valor,el){
+  // guarda na hora (salva de verdade no botão Salvar, mas já atualiza o resumo)
+  const k=key(selTurma);if(!chamadas[k])chamadas[k]={};chamadas[k][nome]=valor;
+  const box=el.closest(".bolinhas");box.querySelectorAll(".opcao").forEach(o=>o.classList.remove("on"));el.classList.add("on");
+  atualizarResumo();
+}
+function atualizarResumo(){
+  const ch=chamadas[key(selTurma)]||{};const alunos=listas[selTurma]||[];
+  let p=0,f=0;alunos.forEach(n=>{const v=ch[n]||"P";if(v==="P")p++;else f++;});
+  document.getElementById("rPres").textContent="✅ "+p+" presentes";
+  document.getElementById("rFalta").textContent="❌ "+f+" faltas";
+  document.getElementById("rTotal").textContent="Total: "+alunos.length;
+}
+function marcarTodos(v){
+  const k=key(selTurma);chamadas[k]={};(listas[selTurma]||[]).forEach(n=>chamadas[k][n]=v);renderLista();
+}
+function salvar(){
+  // garante que todo aluno tenha marcação (quem não foi tocado fica Presente)
+  const k=key(selTurma);if(!chamadas[k])chamadas[k]={};(listas[selTurma]||[]).forEach(n=>{if(!chamadas[k][n])chamadas[k][n]="P";});
+  salvarChamadas();renderCalendario();renderSeries();renderLista();renderRegistros();
+  enviarParaGoogleForms(selTurma, selData);
+  // sem alert que trava a tela — o registro já aparece no formulário abaixo, em tempo real
+  const aviso=document.getElementById("avisoSalvo"); if(aviso){aviso.style.display="block"; setTimeout(()=>aviso.style.display="none",3000);}
+}
+function salvarLista(){
+  const nomes=document.getElementById("editLista").value.split("\n").map(x=>x.trim().toUpperCase()).filter(Boolean);
+  listas[selTurma]=nomes;salvarListas();
+  document.getElementById("editTelefones").value.split("\n").forEach(l=>{ const m=l.split(/[-;|]/); if(m.length>=2){ const nm=m[0].trim().toUpperCase(); const tel=m.slice(1).join("").replace(/[^0-9+]/g,"").trim(); if(nm&&tel){ telefones[selTurma+"|"+nm]=tel; telefones[nm]=tel; } } }); salvarTelefones();
+  // limpa marcações antigas de nomes que saíram
+  const k=key(selTurma);if(chamadas[k]){for(const n of Object.keys(chamadas[k]))if(!nomes.includes(n))delete chamadas[k][n];salvarChamadas();}
+  document.getElementById("editBox").classList.add("hidden");renderSeries();renderLista();atualizarAlunosSolicitacao();renderSolicitacoes();
+  alert("Lista de "+selTurma+" atualizada com "+nomes.length+" alunos.");
+}
+function renderRegistros(){
+  // Monta filtros (dia e turma) a partir do que já foi salvo
+  const dias=[...new Set(Object.keys(chamadas).map(k=>k.split("|")[0]))].sort().reverse();
+  const diaSel=document.getElementById("filtroDia"); const diaAtual=diaSel.value;
+  diaSel.innerHTML='<option value="">Todos os dias</option>'+dias.map(d=>`<option value="${d}" ${d===diaAtual?"selected":""}>${fmtBR(d)}</option>`).join("");
+  const turmaSel=document.getElementById("filtroTurma"); const turmaAtual=turmaSel.value;
+  turmaSel.innerHTML='<option value="">Todas as turmas</option>'+TURMAS.map(t=>`<option value="${t}" ${t===turmaAtual?"selected":""}>${t}</option>`).join("");
+  const busca=(document.getElementById("buscaReg").value||"").toLowerCase();
+  let rows=[];
+  for(const k of Object.keys(chamadas).sort().reverse()){
+    const [data,turma]=k.split("|");
+    if(diaAtual&&data!==diaAtual)continue; if(turmaAtual&&turma!==turmaAtual)continue;
+    (listas[turma]||[]).forEach((n,i)=>{ if(busca&&!n.toLowerCase().includes(busca))return; rows.push({data,turma,num:i+1,nome:n,pres:chamadas[k][n]||"P"}); });
+  }
+  const p=rows.filter(r=>r.pres==="P").length, f=rows.filter(r=>r.pres==="F").length;
+  document.getElementById("regPres").textContent="✅ "+p+" presentes";
+  document.getElementById("regFalta").textContent="❌ "+f+" faltas";
+  document.getElementById("regTotal").textContent=rows.length+" registros";
+  document.getElementById("tbodyRegistros").innerHTML=rows.length?rows.map(r=>`<tr><td>${fmtBR(r.data)}</td><td><b>${r.turma}</b></td><td>${r.num}</td><td>${r.nome}</td><td>${r.pres==="F"?'<span style="color:#b42318;font-weight:800">❌ Falta</span>':'<span style="color:#067647;font-weight:800">✅ Presente</span>'}</td><td><button class="btn small" onclick="alternarPresenca('${r.data}','${r.turma}','${r.nome.replace(/'/g,"\\'")}')">Trocar</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">Nenhum registro salvo ainda. Faça uma chamada e clique em Salvar — ela aparece aqui na hora.</td></tr>';
+}
+function alternarPresenca(data,turma,nome){
+  const k=data+"|"+turma; if(!chamadas[k])chamadas[k]={};
+  chamadas[k][nome]=chamadas[k][nome]==="F"?"P":"F"; salvarChamadas();
+  // Se for a turma/dia abertos, reflete na hora nas bolinhas também
+  if(selTurma===turma&&selData===data)renderLista();
+  renderCalendario();renderSeries();renderRegistros();
+(async()=>{ pastaHandle=await carregarHandle(); atualizarStatusPasta(); })();
+}
+function limparFiltros(){document.getElementById("filtroDia").value="";document.getElementById("filtroTurma").value="";document.getElementById("buscaReg").value="";renderRegistros();}
+let telefones={}; try{ telefones=JSON.parse(localStorage.getItem("chamada_telefones")||"{}")||{}; }catch(e){ telefones={}; }
+function salvarTelefones(){ localStorage.setItem("chamada_telefones", JSON.stringify(telefones)); }
+function telefoneDoAluno(nome,turma){ return telefones[(turma||"")+"|"+nome] || telefones[nome] || ""; }
+function getCfgGoogle(){try{return JSON.parse(localStorage.getItem("chamada_google")||"null");}catch(e){return null;}}
+function atualizarStatusGoogle(){
+  const c=getCfgGoogle(); const st=document.getElementById("statusGoogle");
+  if(c&&!c.tel){ c.tel="entry.1044861738"; localStorage.setItem("chamada_google",JSON.stringify(c)); }
+  if(c&&c.url&&c.data&&c.turma&&c.aluno&&c.pres&&c.tel){st.textContent="✅ Conectado";st.className="pill g";st.style.background="#e6f6ec";st.style.color="#067647";
+    document.getElementById("gfUrl").value=c.url;document.getElementById("gfData").value=c.data;document.getElementById("gfTurma").value=c.turma;document.getElementById("gfAluno").value=c.aluno;document.getElementById("gfPres").value=c.pres;document.getElementById("gfTel").value=c.tel||"entry.1044861738";document.getElementById("gfAtivo").value=c.ativo?"1":"0";
+  } else {st.textContent="Não conectado";st.className="pill b";}
+}
+function salvarConexaoGoogle(){
+  const url=document.getElementById("gfUrl").value.trim();
+  const cfg={url,data:document.getElementById("gfData").value.trim(),turma:document.getElementById("gfTurma").value.trim(),aluno:document.getElementById("gfAluno").value.trim(),pres:document.getElementById("gfPres").value.trim(),tel:document.getElementById("gfTel").value.trim(),ativo:document.getElementById("gfAtivo").value==="1"};
+  if(!url.includes("docs.google.com/forms")||!cfg.data.startsWith("entry.")||!cfg.turma.startsWith("entry.")||!cfg.aluno.startsWith("entry.")||!cfg.pres.startsWith("entry.")||!cfg.tel.startsWith("entry.")){alert("Confira: o link deve ser do Google Forms e os 5 códigos devem começar com entry.");return;}
+  localStorage.setItem("chamada_google",JSON.stringify(cfg));atualizarStatusGoogle();
+  document.getElementById("logGoogle").textContent="✅ Conexão salva! A partir de agora, cada Salvar chamada envia os alunos para o Google Forms.";
+}
+function desconectarGoogle(){localStorage.removeItem("chamada_google");atualizarStatusGoogle();document.getElementById("logGoogle").textContent="Conexão removida. Os registros continuam salvos aqui no painel.";}
+function urlResposta(cfg){
+  // https://docs.google.com/forms/d/e/XXX/viewform  ->  https://docs.google.com/forms/d/e/XXX/formResponse
+  return cfg.url.split("/viewform")[0].split("?")[0]+"/formResponse";
+}
+function enviarUmAlunoGoogle(cfg,data,turma,nome,pres,tel){
+  const body=new URLSearchParams(); body.append(cfg.data,fmtBR(data)); body.append(cfg.turma,turma); body.append(cfg.aluno,nome); body.append(cfg.pres,pres==="F"?"Falta":"Presente"); if(cfg.tel) body.append(cfg.tel, tel||telefoneDoAluno(nome,turma));
+  return fetch(urlResposta(cfg),{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+}
+function enviarParaGoogleForms(turma,data){
+  const cfg=getCfgGoogle(); if(!cfg||!cfg.ativo)return;
+  const alunos=listas[turma]||[]; const ch=chamadas[data+"|"+turma]||{};
+  const log=document.getElementById("logGoogle");
+  log.textContent="⏳ Enviando "+alunos.length+" alunos para o Google Forms...";
+  // Envia um por vez (o Google Forms recebe 1 resposta por envio)
+  let i=0; const next=()=>{ if(i>=alunos.length){ log.textContent="✅ "+alunos.length+" alunos enviados para o Google Forms! Veja na aba Respostas do seu formulário."; return; }
+    const n=alunos[i++]; enviarUmAlunoGoogle(cfg,data,turma,n,ch[n]||"P",telefoneDoAluno(n,turma)).catch(()=>{}).finally(()=>setTimeout(next,250)); };
+  next();
+}
+function extrairCodigos(){
+  const link=document.getElementById("gfPrefill").value.trim();
+  if(!link.includes("entry.")){alert("Esse link não tem os códigos. Faça o passo a passo: 3 pontinhos → Obter link pré-preenchido → preencha as 4 perguntas → Obter link → Copiar.");return;}
+  // Pega todos os entry.XXXXXXXX na ordem em que aparecem no link
+  const matches=[...link.matchAll(/entry\.(\d+)/g)].map(m=>"entry."+m[1]);
+  // Remove duplicados mantendo a ordem
+  const unicos=[...new Set(matches)];
+  if(unicos.length<4){alert("Achei só "+unicos.length+" códigos. Preencha as 4 perguntas no link pré-preenchido antes de copiar.");return;}
+  document.getElementById("gfData").value=unicos[0];
+  document.getElementById("gfTurma").value=unicos[1];
+  document.getElementById("gfAluno").value=unicos[2];
+  document.getElementById("gfPres").value=unicos[3];
+  // Link base do formulário (antes do ?)
+  document.getElementById("gfUrl").value=link.split("?")[0];
+  document.getElementById("msgExtrair").textContent="✅ Achei os 4 códigos! Agora é só clicar em Salvar conexão abaixo.";
+  document.getElementById("msgExtrair").style.color="#067647";
+}
+function testarGoogle(){
+  const cfg=getCfgGoogle(); if(!cfg){alert("Salve a conexão primeiro.");return;}
+  const nome=(listas[selTurma]||["ALUNO TESTE"])[0];
+  enviarUmAlunoGoogle(cfg,selData,selTurma||"TESTE",nome,"P").then(()=>{document.getElementById("logGoogle").textContent="✅ Teste enviado! Abra seu Google Forms → Respostas e veja se apareceu 1 resposta de teste.";});
+}
+function zerarDia(){
+  const total=Object.keys(chamadas).length;
+  if(!total){ alert("Já está tudo zerado — não há registros para limpar."); return; }
+  if(!confirm("Zerar TUDO?\n\nIsso apaga TODOS os registros do formulário — de todos os dias e todas as turmas — e deixa tudo zerado para a próxima chamada.\n\nAs listas de alunos NÃO serão apagadas.")) return;
+  chamadas={}; salvarChamadas();
+  selTurma=null; document.getElementById("chamadaCard").style.display="none";
+  const fd=document.getElementById("filtroDia"); if(fd) fd.value="";
+  const ft=document.getElementById("filtroTurma"); if(ft) ft.value="";
+  const bq=document.getElementById("buscaReg"); if(bq) bq.value="";
+  renderCalendario(); renderSeries(); renderRegistros();
+  alert("✅ Tudo zerado! Formulário limpo para a próxima chamada.");
+}
+function normTxt(v){return String(v??"").trim();}
+function acharColuna(cols, palavras){ const n=cols.map(c=>c.toLowerCase().replace(/[^a-z0-9]/g,"")); for(const p of palavras){ const i=n.findIndex(c=>c.includes(p)); if(i>=0) return i; } return -1; }
+function aplicarAlunos(rows, turmaForcada){
+  if(!rows.length) return 0;
+  // Normaliza a turma forçada, preservando a identificação dos termos EJA.
+  if(turmaForcada){
+    const tf=String(turmaForcada).toUpperCase().replace(/º|°/g,"").replace(/\s+/g," ").trim();
+    const me=tf.match(/^([123])\s*TERMO\s*([A-D])$/);
+    const mr=tf.replace(/\s+/g,"").match(/^([123])([A-F])$/);
+    if(me) turmaForcada=me[1]+" Termo "+me[2];
+    else if(mr) turmaForcada=mr[1]+"º"+mr[2];
+  }
+  // Acha a linha do cabeçalho (a que tem "Nome do Aluno") — no CSV da SED ela não é a primeira linha
+  let hi=0; for(let i=0;i<rows.length;i++){ const txt=rows[i].join(" ").toLowerCase(); if(txt.includes("nome do aluno")||txt.includes("nome")&&txt.includes("situa")){ hi=i; break; } }
+  const header=rows[hi].map(c=>normTxt(c));
+  const iNome=acharColuna(header,["nome do aluno","nome","aluno"]);
+  const iTurma=acharColuna(header,["turma","classe"]);
+  const iSit=acharColuna(header,["situacao do aluno","situacao","situa","status"]);
+  const iRA=acharColuna(header,["ra"]);
+  const iTel=acharColuna(header,["telefone do respons","telefone respons","telefone","celular","fone","contato"]);
+  if(iNome<0){ alert("Não achei a coluna Nome do Aluno no arquivo. Confira se é o CSV da SED."); return 0; }
+  // Deduplica por RA (ou por nome): se o mesmo aluno aparece como Transferido e depois como Ativo, vale o Ativo
+  const porChave=new Map();
+  let ignorados=0;
+  for(let r=hi+1;r<rows.length;r++){
+    const nome=normTxt(rows[r][iNome]); if(!nome) continue;
+    const ra=iRA>=0?normTxt(rows[r][iRA]):"";
+    const chave=ra||nome.toUpperCase();
+    let turma="";
+    if(turmaForcada) turma=turmaForcada;
+    else if(iTurma>=0) turma=normTxt(rows[r][iTurma]).toUpperCase().replace(/\s+/g,"");
+    else { alert("Este CSV não tem coluna de Turma. Escolha a turma em 'Este CSV é de qual turma?' antes de subir."); return 0; }
+    turma=turma.replace(/º/g,"").replace(/°/g,"").replace(/\s+/g," ").trim();
+    const meja=turma.match(/^([123])\s*TERMO\s*([A-D])$/i);
+    const mregular=turma.replace(/\s+/g,"").match(/^([123])([A-F])/);
+    if(meja) turma=meja[1]+" Termo "+meja[2].toUpperCase();
+    else if(mregular) turma=mregular[1]+"º"+mregular[2].toUpperCase();
+    else { ignorados++; continue; }
+    const sit=iSit>=0?normTxt(rows[r][iSit]).toLowerCase():"ativo";
+    const inativo=/baixa|transfer|inativo|deslig|evad|cancel|falec|remanej/.test(sit);
+    const tel=iTel>=0?normTxt(rows[r][iTel]):"";
+    const rec={nome,turma,ativo:!inativo,tel};
+    const prev=porChave.get(chave);
+    // Prefere Ativo sobre não-ativo; se igual, mantém o primeiro
+    if(!prev||(rec.ativo&&!prev.ativo)||(rec.tel&&prev&&!prev.tel)) porChave.set(chave,rec);
+  }
+  const novas={}; TURMAS.forEach(t=>novas[t]=[]);
+  let ativos=0;
+  for(const rec of porChave.values()){ if(rec.tel){ telefones[rec.turma+"|"+rec.nome]=rec.tel; telefones[rec.nome]=rec.tel; } if(!rec.ativo){ ignorados++; continue; } if(!novas[rec.turma].includes(rec.nome)) novas[rec.turma].push(rec.nome); ativos++; }
+  TURMAS.forEach(t=>novas[t].sort((a,b)=>a.localeCompare(b,"pt-BR")));
+  // Se o CSV era de uma turma só, só substitui essa turma (não apaga as outras)
+  if(turmaForcada){ listas[turmaForcada]=novas[turmaForcada]; }
+  else { listas=novas; }
+  salvarTelefones();
+  localStorage.setItem("chamada_listas",JSON.stringify(listas));
+  return {ativos, ignorados};
+}
+function atualizarDaPlanilha(){
+  const url=(localStorage.getItem("chamada_sheet_url")||"").trim();
+  const log=document.getElementById("logPlanilha");
+  if(!url){ log.textContent="Cole o link da planilha publicada e clique em Salvar link da planilha primeiro."; return; }
+  log.textContent="⏳ Puxando alunos da planilha...";
+  fetch(url).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
+  .then(txt=>{
+    // CSV simples: divide por linha, respeitando aspas
+    const linhas=txt.split(/\r?\n/).filter(l=>l.trim()!=="");
+    const sepTeste=linhas.slice(0,10).join("\n"); const sep=(sepTeste.split(";").length>=sepTeste.split(",").length)?";":",";
+    const rows=linhas.map(l=>{ const out=[]; let cur="", emAspas=false; for(const ch of l){ if(ch==='"') emAspas=!emAspas; else if(ch===sep&&!emAspas){ out.push(cur); cur=""; } else cur+=ch; } out.push(cur); return out; });
+    const res=aplicarAlunos(rows);
+    if(!res){ log.textContent="Não consegui ler a planilha. Confira o link publicado em formato CSV."; return; }
+    document.getElementById("statusPlanilha").textContent="✅ "+res.ativos+" alunos ativos";
+    log.textContent="✅ Atualizado! "+res.ativos+" alunos ativos carregados, "+res.ignorados+" ignorados (não ativos ou sem turma válida).";
+    selTurma=null; document.getElementById("chamadaCard").style.display="none";
+    renderSeries(); renderRegistros();
+  })
+  .catch(e=>{ log.textContent="❌ Não consegui abrir a planilha. Confira se ela está publicada na Web em formato CSV e se o celular tem internet. ("+e.message+")"; });
+}
+function salvarLinkPlanilha(){
+  const url=document.getElementById("sheetUrl").value.trim();
+  if(!url.includes("docs.google.com/spreadsheets")){ alert("Cole o link da planilha publicada do Google Planilhas (começa com docs.google.com/spreadsheets)."); return; }
+  localStorage.setItem("chamada_sheet_url", url);
+  document.getElementById("logPlanilha").textContent="✅ Link salvo! Clique em Atualizar alunos da planilha agora.";
+  atualizarDaPlanilha();
+}
+function subirPlanilha(ev){
+  const file=ev.target.files[0]; if(!file) return;
+  const turmaForcada=document.getElementById("csvTurma")?document.getElementById("csvTurma").value:"";
+  const log=document.getElementById("logPlanilha"); log.textContent="⏳ Lendo arquivo...";
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      let rows;
+      if(/\.csv$/i.test(file.name)){
+        let txt=e.target.result; if(txt.charCodeAt(0)===0xFEFF) txt=txt.slice(1);
+        const linhas=txt.split(/\r?\n/).filter(l=>l.trim()!=="");
+        rows=linhas.map(l=>{ // separador ; (SED) ou , — usa o que aparecer mais na linha do cabeçalho
+          const sep=(l.split(";").length>=l.split(",").length)?";":",";
+          return l.split(sep).map(c=>c.replace(/^"|"$/g,"").trim());
+        });
+      } else {
+        const wb=XLSX.read(e.target.result,{type:"array"}); const ws=wb.Sheets[wb.SheetNames[0]]; rows=XLSX.utils.sheet_to_json(ws,{header:1});
+      }
+      const res=aplicarAlunos(rows, turmaForcada||null);
+      if(res){ document.getElementById("statusPlanilha").textContent="✅ "+res.ativos+" alunos ativos"; log.textContent="✅ Arquivo carregado! "+res.ativos+" alunos ativos. Ignorados (não ativos): "+res.ignorados+"."; selTurma=null; document.getElementById("chamadaCard").style.display="none"; renderSeries(); renderRegistros(); }
+    }catch(err){ log.textContent="❌ Erro ao ler o arquivo: "+err.message; }
+  };
+  if(/\.csv$/i.test(file.name)) reader.readAsText(file); else reader.readAsArrayBuffer(file);
+}
+function initPlanilha(){
+  const sel=document.getElementById("csvTurma"); if(sel&&!sel.options.length){ /* fallback */ }
+  if(sel&&sel.options.length<=1){ TURMAS.forEach(t=>{ const o=document.createElement("option"); o.value=t; o.textContent=t; sel.appendChild(o); }); }
+  const url=localStorage.getItem("chamada_sheet_url")||"";
+  const inp=document.getElementById("sheetUrl"); if(inp) inp.value=url;
+  const st=document.getElementById("statusPlanilha");
+  if(url){ if(st) st.textContent="🔄 Puxando da planilha..."; atualizarDaPlanilha(); }
+  else if(st) st.textContent="Usando lista salva no aparelho";
+}
+function exportar(){
+  if(typeof XLSX==="undefined"){alert("Biblioteca Excel não carregada.");return;}
+  const rows=[["Data","Turma","Nº","Aluno","Presença","Telefone do Responsável"]];
+  const datas=Object.keys(chamadas).sort();
+  for(const k of datas){const [data,turma]=k.split("|");const alunos=listas[turma]||Object.keys(chamadas[k]);
+    alunos.forEach((n,i)=>rows.push([fmtBR(data),turma,i+1,n,chamadas[k][n]==="F"?"Falta":"Presente",telefoneDoAluno(n,turma)]));}
+  const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Chamadas");XLSX.writeFile(wb,"Chamada_Presenca.xlsx");
+}
+// Conexão com o seu formulário 'Lista de chamada' — já vem pronta
+// Força a conexão certa: se não houver nada salvo, ou se o que estava salvo estiver incompleto, grava a conexão do seu formulário
+try{ const _c=JSON.parse(localStorage.getItem("chamada_google")||"null"); if(!_c||!_c.url||!_c.data||!_c.turma||!_c.aluno||!_c.pres||!_c.tel){ throw new Error("incompleto"); } }
+catch(e){ localStorage.setItem("chamada_google", JSON.stringify({url:"https://docs.google.com/forms/d/e/1FAIpQLSfopPxbKsb-bPDF1loqUb_DvegeTGfd2VS-M3JPJd5ORI4QDw/viewform",data:"entry.2075778294",turma:"entry.1082849277",aluno:"entry.2134964353",pres:"entry.2081078285",tel:"entry.1044861738",ativo:true})); }
+renderCalendario();renderSeries();renderRegistros();
+(async()=>{ pastaHandle=await carregarHandle(); atualizarStatusPasta(); })();atualizarStatusGoogle();initPlanilha();
+</script></body></html>
