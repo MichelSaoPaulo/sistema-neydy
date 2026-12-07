@@ -105,7 +105,7 @@ button{cursor:pointer;border:0;font-family:inherit}
     </div>
   </div>
 
-  <div class="toolbar">
+  <div class="toolbar"><button class="btn btn-blue" id="btnAtualizarOnline" onclick="atualizarAgora()">Atualizar - ver o que os outros cadastraram</button>
     <div class="menu-circulos">
       <button class="circ-btn" onclick="abrirGerenciarDocs()"><span class="circ-ico" style="background:#0f172a">📄</span><span class="circ-txt">Gerenciar documentos</span><span class="circ-sub">Documentos e prazos</span></button>
       <button class="circ-btn" onclick="adicionarProfessor()"><span class="circ-ico" style="background:#2563eb">➕</span><span class="circ-txt">Adicionar professor</span><span class="circ-sub">Novo professor</span></button>
@@ -182,27 +182,70 @@ button{cursor:pointer;border:0;font-family:inherit}
 <div id="popup22" class="popup22"><div class="popup22-box"><div class="big">💾⏰</div><h2>Já são 22h!</h2><p><b>Vamos salvar seus dados de hoje?</b><br>Exporte o backup agora e guarde na pasta <b>2027 / Painel</b>, no <b>Google Drive</b> ou no <b>pen drive</b>.</p><div class="popup22-btns"><button class="btn-export22" onclick="exportarBackupDoPopup()">⬇️ Exportar backup agora</button><button class="btn-later22" onclick="lembrarMaisTarde22()">Lembrar em 30 minutos</button><button class="btn-close22" onclick="fecharPopup22Hoje()">Já exportei hoje / não lembrar mais hoje</button></div></div></div>
 
 <script>
-const KEY="neyde_painel_professores_v3_ensino_medio";
-let state;
-try{ state=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ state=null; }
-if(!state){
-  const docs=[
-    {id:"d1",nome:"Plano de Ensino Anual",prazo:"2027-02-07"},
-    {id:"d2",nome:"Plano de Ensino do 1º Bimestre",prazo:"2027-02-14"},
-    {id:"d3",nome:"Antecipação dos Planos com Ciência Assinada",prazo:"2027-02-21"},
-    {id:"d4",nome:"Calendário de Provas / Conteúdos para Elizabete",prazo:"2027-02-28"},
-    {id:"d5",nome:"Diagnóstico Inicial da Turma",prazo:"2027-03-07"},
-    {id:"d6",nome:"Projeto de TCC - Proposta (3º ano)",prazo:"2027-03-14"},
-    {id:"d7",nome:"Lista de Recuperação / Reforço",prazo:"2027-03-21"},
-    {id:"d8",nome:"Frequência e Notas - Fechamento do Bimestre",prazo:"2027-03-28"},
-    {id:"d9",nome:"Relatório de Alunos com Dificuldade / Termo",prazo:"2027-04-04"},
-    {id:"d10",nome:"Relatório de Estágio / Contato com Empresa",prazo:"2027-04-11"},
-  ];
-  const profs=[]; // começa vazio - você cadastra um a um
-  state={docs,profs};
-  salvar();
+const API_URL = "https://script.google.com/macros/s/AKfycbyq6uyqlCRWy3UTSf20bBf-Ao2UAhr3SkCOyoLc1RKP2zWhfnQ0olF7uyFdIFGrbksm/exec";
+const KEY_LOCAL = "neyde_painel_professores_v3_ensino_medio_backup_local";
+let state = null;
+let ultimoSalvoEm = 0;
+let salvando = false;
+const DOCS_PADRAO = [
+  {id:"d1",nome:"Plano de Ensino Anual",prazo:"2027-02-07"},
+  {id:"d2",nome:"Plano de Ensino do 1o Bimestre",prazo:"2027-02-14"},
+  {id:"d3",nome:"Antecipacao de Conteudo",prazo:"2027-02-21"},
+  {id:"d4",nome:"Plano de Estagio / Contato com Empresa",prazo:"2027-04-11"}
+];
+function estadoPadrao(){ return {docs: JSON.parse(JSON.stringify(DOCS_PADRAO)), profs: [], atualizadoEm: Date.now()}; }
+function apiConfigurada(){ return API_URL && !API_URL.includes("COLE_AQUI"); }
+function mostrarStatus(msg, cor){
+  let el = document.getElementById("statusOnline");
+  if(!el){
+    const hero = document.querySelector(".hero");
+    if(hero){ el = document.createElement("div"); el.id="statusOnline"; el.style.cssText="margin-top:12px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;display:inline-block"; hero.appendChild(el); }
+  }
+  if(el){ el.textContent = msg; el.style.background = cor || "rgba(255,255,255,.2)"; }
 }
-function salvar(){ localStorage.setItem(KEY,JSON.stringify(state)); }
+async function carregarOnline(){
+  if(!apiConfigurada()){ mostrarStatus("MODO LOCAL - cole o link do Apps Script no arquivo para todo mundo ver junto", "#f59e0b"); return; }
+  try{
+    const r = await fetch(API_URL + "?action=get&t=" + Date.now());
+    const dados = await r.json();
+    if(dados && dados.state && Array.isArray(dados.state.profs)){
+      if(!state || (dados.state.atualizadoEm||0) >= (state.atualizadoEm||0)){
+        state = dados.state;
+        ultimoSalvoEm = dados.state.atualizadoEm || Date.now();
+        try{ localStorage.setItem(KEY_LOCAL, JSON.stringify(state)); }catch(e){}
+        mostrarStatus("ONLINE - todo mundo vendo os mesmos cards", "#16a34a");
+        if(typeof render === "function") render();
+      }
+    } else { await salvarOnline(true); }
+  }catch(e){ mostrarStatus("SEM CONEXAO - mostrando copia local. Clique em Atualizar.", "#dc2626"); }
+}
+async function salvarOnline(forcar){
+  if(!apiConfigurada()) return false;
+  if(salvando && !forcar) return false;
+  salvando = true;
+  try{
+    const url = API_URL + "?action=save&data=" + encodeURIComponent(JSON.stringify(state));
+    const r = await fetch(url);
+    const dados = await r.json();
+    if(dados && dados.ok){ ultimoSalvoEm = state.atualizadoEm; mostrarStatus("ONLINE - salvo, todo mundo ja ve", "#16a34a"); return true; }
+  }catch(e){}
+  finally{ salvando = false; }
+  return false;
+}
+async function salvar(){
+  state.atualizadoEm = Date.now();
+  try{ localStorage.setItem(KEY_LOCAL, JSON.stringify(state)); }catch(e){}
+  salvarOnline(false);
+}
+async function iniciarOnline(){
+  try{ const local = JSON.parse(localStorage.getItem(KEY_LOCAL)||"null"); if(local && Array.isArray(local.profs)) state = local; }catch(e){}
+  if(!state) state = estadoPadrao();
+  await carregarOnline();
+  setInterval(carregarOnline, 15000);
+  if(typeof render === "function") render();
+}
+function atualizarAgora(){ mostrarStatus("Atualizando...", "#2563eb"); carregarOnline(); }
+
 function fmtData(iso){ if(!iso) return "Sem prazo"; const [a,m,d]=iso.split("-"); return d+"/"+m+"/"+a; }
 function diasPara(iso){ if(!iso) return 999; const hoje=new Date(); hoje.setHours(0,0,0,0); const p=new Date(iso+"T00:00:00"); return Math.round((p-hoje)/(1000*60*60*24)); }
 function statusProf(p){
@@ -548,7 +591,7 @@ function lembrarMaisTarde22(){ fecharPopup22(); setTimeout(function(){ if(new Da
 function verificarLembrete22(){ const agora=new Date(); if(agora.getHours()!==22) return; let ultimo=""; try{ ultimo=localStorage.getItem("neyde_popup22_ultimo_dia")||""; }catch(e){} if(ultimo===hojeStr22()) return; abrirPopup22(); }
 setInterval(verificarLembrete22, 60*1000); verificarLembrete22();
 
-render();
+iniciarOnline();
 </script>
 </body>
 </html>
