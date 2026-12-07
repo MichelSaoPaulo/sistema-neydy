@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATPC — Apresentação Livre + Ata</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#eef2ff;color:#0f172a}
+.top{max-width:1060px;margin:0 auto;padding:20px 16px 0}
+.hero{background:linear-gradient(135deg,#1e3a8a,#4f46e5 55%,#7c3aed);color:#fff;border-radius:26px;padding:24px}
+.hero h1{font-size:28px}
+.hero p{opacity:.92;font-size:14px;margin-top:8px;line-height:1.6;max-width:760px}
+.wrap{max-width:1060px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 26px rgba(15,23,42,.08);margin-bottom:14px}
+.card h2{font-size:18px;margin-bottom:4px}
+.sub{font-size:13px;color:#64748b;line-height:1.5;margin-bottom:12px}
+label{font-size:12px;font-weight:800;text-transform:uppercase;color:#475569;display:block;margin:11px 0 5px}
+input,textarea{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:12px;font-size:14px;outline:none;font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;font-size:14px}
+.btn-p{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+.btn-g{background:#dcfce7;color:#166534}
+.btn-y{background:#fef3c7;color:#92400e}
+.btn-r{background:#fee2e2;color:#991b1b}
+.btn-d{background:#f1f5f9;color:#334155}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.bloco{border:2px solid #e2e8f0;border-radius:18px;padding:16px;margin-bottom:12px;background:#fff}
+.bloco img{border-radius:14px;display:block;background:#f8fafc}
+.bloco h3{font-size:22px;line-height:1.3}
+.bloco p{font-size:15px;line-height:1.7;color:#334155;white-space:pre-wrap;margin-top:8px}
+.bloco .legenda{font-size:13px;color:#64748b;text-align:center;margin-top:8px}
+.mini{font-size:12px;color:#64748b;line-height:1.6}
+.empty{text-align:center;padding:28px;color:#64748b;line-height:1.6}
+.ata{background:#fff;border:2px solid #0f172a;border-radius:4px;padding:28px;font-size:14px;line-height:1.8;white-space:pre-wrap}
+.ata h3{text-align:center;font-size:18px}
+.ata table{width:100%;border-collapse:collapse;margin-top:10px}
+.ata table th{ text-align:left;background:#f1f5f9;padding:10px;border:1px solid #0f172a;font-size:13px}
+.ata table td{padding:14px 10px;border:1px solid #0f172a;vertical-align:bottom}
+.ata table td.ass{width:55%}
+.ata table td.nome{width:45%;font-weight:600}
+.ata .linha{border-bottom:1px solid #94a3b8;height:28px;margin:8px 0 14px}
+.footer{max-width:1060px;margin:0 auto;padding:0 16px 30px;color:#64748b;font-size:12px}
+body.apresentar .edit-only{display:none!important}
+body.apresentar .top,body.apresentar .footer{display:none}
+body.apresentar .wrap{max-width:900px}
+body.apresentar .bloco{border:0;box-shadow:none;padding:28px 10px;border-bottom:1px solid #e2e8f0;border-radius:0}
+body.apresentar .bloco h3{font-size:32px}
+body.apresentar .bloco p{font-size:19px}
+.hero-apres{display:none}
+body.apresentar .hero-apres{display:block!important;background:linear-gradient(135deg,#1e3a8a,#4f46e5,#7c3aed);color:#fff;border-radius:26px;padding:36px;text-align:center;margin-bottom:10px}
+#barraApres{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:999px;padding:8px;gap:8px;z-index:99}
+body.apresentar #barraApres{display:flex}
+#barraApres button{border:0;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;background:#fff;color:#0f172a}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #areaImprimir,#areaImprimir *{visibility:visible}
+  #areaImprimir{position:absolute;left:0;top:0;width:100%;padding:0}
+  .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="top no-print">
+  <div class="hero">
+    <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9">E.E. Prof. Neydy de Campos Melges • Ensino Médio • ATPC</div>
+    <h1>🎤 ATPC — Apresentação Livre + Ata</h1>
+    <p><b>O que é o ATPC?</b> ATPC é a <b>Aula de Trabalho Pedagógico Coletivo</b> — o momento em que a coordenação e os professores se reúnem para planejar juntos as aulas, discutir como os alunos estão aprendendo, analisar resultados, trocar ideias e combinar o que vai ser feito nas próximas semanas.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- 1 CABEÇALHO -->
+  <div class="card no-print">
+    <h2>1️⃣ Cabeçalho do ATPC</h2>
+    <p class="sub">Preenche aqui os dados do ATPC.</p>
+    <label>Tema do ATPC</label>
+    <input type="text" id="tema" placeholder="">
+    <div class="row">
+      <div><label>Data</label><input type="date" id="data"></div>
+      <div><label>Horário / Local</label><input type="text" id="horaLocal" placeholder=""></div>
+    </div>
+    <label>Quem apresenta / Coordenação</label>
+    <input type="text" id="quem" placeholder="">
+  </div>
+
+  <div class="hero-apres"><h2 id="tituloApres" style="font-size:34px;line-height:1.2"></h2><p id="subApres" style="opacity:.9;margin-top:10px"></p></div>
+  <div id="lista"></div>
+  <div id="vazio" class="card empty no-print">Nenhum bloco ainda.<br>Clica em <b>＋ Título</b>, <b>＋ Texto</b> ou <b>＋ Foto</b> pra começar.</div>
+
+  <!-- 2 APRESENTAÇÃO -->
+  <div class="card no-print">
+    <h2>2️⃣ Montar a apresentação — fica sempre embaixo do último bloco</h2>
+    <p class="sub">Ele vai descendo conforme você inclui blocos. Não precisa subir a página pra inserir um novo item — o botão fica sempre logo abaixo do último bloco que você criou.</p>
+    <div class="btns">
+      <button class="btn btn-p" onclick="addBloco('titulo')">＋ Título</button>
+      <button class="btn btn-p" onclick="addBloco('texto')">＋ Texto</button>
+      <button class="btn btn-p" onclick="addBloco('foto')">＋ Foto</button>
+      <button class="btn btn-g" onclick="apresentar(true)">🎤 Apresentar</button>
+    </div>
+  </div>
+
+  <!-- 3 ATA -->
+  <div class="card no-print">
+    <h2>3️⃣ Ata — preencher no final</h2>
+    <p class="sub">Preenche depois do ATPC. A ata lá embaixo atualiza sozinha, com todos os textos e todas as fotos.</p>
+    <label>Participantes presentes</label>
+    <textarea id="presentes" placeholder=""></textarea>
+    <label>O que foi apresentado (resumo)</label>
+    <textarea id="resumo" placeholder=""></textarea>
+    <label>Decisões / Combinados</label>
+    <textarea id="decisoes" placeholder=""></textarea>
+    <label>Próximos passos</label>
+    <textarea id="proximos" placeholder=""></textarea>
+    <label>Lista de presença para assinar — um professor por linha</label>
+    <textarea id="assinaturas" placeholder="Exemplo: Maria Silva - Matemática"></textarea>
+    <p class="sub">Na ata vai sair um grid: <b>nome do professor à esquerda</b> e <b>campo de assinatura à direita</b>. Um professor por linha.</p>
+    <div class="btns"><button class="btn btn-d" onclick="addLinhaAssinatura()">＋ Adicionar linha de professor</button></div>
+    <div id="listaAssinaturas"></div>
+    <div class="btns">
+      <button class="btn btn-g" onclick="imprimirAta()">🖨️ Imprimir Ata + Salvar em Word com data</button>
+      <button class="btn btn-y" onclick="copiarAta()">📋 Copiar Ata</button>
+      <button class="btn btn-d" onclick="salvar()">💾 Salvar em Word</button>
+      <button class="btn btn-r" onclick="novoATPC()">🗑️ Começar um ATPC novo (limpar tudo)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📄 Ata para imprimir e assinar</h2>
+    <p class="sub no-print">É essa parte que vai sair na impressão — com tudo: textos, fotos, decisões e assinaturas.</p>
+    <div id="areaImprimir"><div class="ata" id="ata"></div></div>
+    <div class="btns no-print"><button class="btn btn-g" onclick="imprimirAta()">🖨️ Imprimir Ata + Salvar em Word com data</button></div>
+  </div>
+
+  <div class="card no-print">
+    <h2>💾 Backup</h2>
+    <p class="sub">Só salva quando você clicar em Salvar. Ao abrir, o HTML sempre começa vazio.</p>
+    <div class="btns">
+      <button class="btn btn-g" onclick="exportar()">⬇️ Exportar backup</button>
+      <label class="btn btn-y" style="cursor:pointer">⬆️ Importar backup<input type="file" id="imp" accept=".json" style="display:none" onchange="importar(event)"></label>
+    </div>
+  </div>
+</div>
+
+<div id="barraApres">
+  <button onclick="apresentar(false)">✖ Sair da apresentação</button>
+  <button onclick="imprimirAta()">🖨️ Imprimir Ata</button>
+</div>
+<div class="footer no-print">ATPC — Apresentação Livre + Ata • E.E. Prof. Neydy de Campos Melges</div>
+
+<script>
+let blocos=[];
+function uid(){return "b"+Date.now()+Math.floor(Math.random()*999)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dataBR(d){if(!d)return "___/___/______";const p=d.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d}
+function v(id){return document.getElementById(id).value}
+function addBloco(tipo){
+  const b={id:uid(),tipo,titulo:"",texto:"",foto:"",legenda:"",tamanho:100,ajuste:"contain"};
+  blocos.push(b); render(); renderAta();
+  setTimeout(()=>{const els=document.querySelectorAll(".bloco");const el=els[els.length-1];if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},100);
+}
+function up(id){const i=blocos.findIndex(b=>b.id===id);if(i>0){[blocos[i-1],blocos[i]]=[blocos[i],blocos[i-1]];render();renderAta();}}
+function down(id){const i=blocos.findIndex(b=>b.id===id);if(i<blocos.length-1){[blocos[i+1],blocos[i]]=[blocos[i],blocos[i+1]];render();renderAta();}}
+function del(id){if(!confirm("Apagar esse bloco?"))return;blocos=blocos.filter(b=>b.id!==id);render();renderAta();}
+function fotoInput(id,ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{const b=blocos.find(x=>x.id===id);b.foto=r.result;if(!b.tamanho)b.tamanho=100;if(!b.ajuste)b.ajuste="contain";render();renderAta();};r.readAsDataURL(f);
+}
+function render(){
+  const lista=document.getElementById("lista");
+  document.getElementById("vazio").style.display=blocos.length?"none":"block";
+  document.getElementById("tituloApres").textContent=v("tema")||"";
+  document.getElementById("subApres").textContent=(v("data")?dataBR(v("data"))+" • ":"")+(v("horaLocal")||"")+(v("quem")?" • "+v("quem"):"");
+  lista.innerHTML=blocos.map(b=>{
+    let inner="";
+    if(b.tipo==="titulo") inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Digite o título desse bloco" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value;renderAta()">`;
+    if(b.tipo==="texto") inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Título (opcional)" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value;renderAta()"><textarea style="margin-top:10px;min-height:110px" placeholder="" oninput="blocos.find(x=>x.id==='${b.id}').texto=this.value;renderAta()">${esc(b.texto)}</textarea>`;
+    if(b.tipo==="foto"){
+      const tam=b.tamanho||100, aj=b.ajuste||"contain";
+      inner=`<input type="text" value="${esc(b.titulo)}" placeholder="Título da foto" oninput="blocos.find(x=>x.id==='${b.id}').titulo=this.value;renderAta()">
+      ${b.foto?`<div style="text-align:center;margin-top:10px"><img src="${b.foto}" style="width:${tam}%;max-width:100%;height:${aj==="contain"?"auto":"320px"};object-fit:${aj}"></div>`:`<div class="empty">Nenhuma foto ainda. Clica em Escolher foto.</div>`}
+      <label class="btn btn-p" style="display:inline-block;margin-top:10px;cursor:pointer">📷 Escolher foto<input type="file" accept="image/*" style="display:none" onchange="fotoInput('${b.id}',event)"></label>
+      <input type="text" value="${esc(b.legenda)}" placeholder="Legenda da foto (opcional)" style="margin-top:10px" oninput="blocos.find(x=>x.id==='${b.id}').legenda=this.value;renderAta()">
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:12px">
+        <label style="margin:0 0 8px">📐 Tamanho da foto — clica em um:</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ${tam===30?"btn-p":"btn-d"}" onclick="blocos.find(x=>x.id==='${b.id}').tamanho=30;render();renderAta()">Pequena</button>
+          <button class="btn ${tam===60?"btn-p":"btn-d"}" onclick="blocos.find(x=>x.id==='${b.id}').tamanho=60;render();renderAta()">Média</button>
+          <button class="btn ${tam===100?"btn-p":"btn-d"}" onclick="blocos.find(x=>x.id==='${b.id}').tamanho=100;render();renderAta()">Grande</button>
+        </div>
+        <p class="mini" style="margin-top:8px">A foto sempre fica inteira, sem cortar. Só escolhe o tamanho e pronto.</p>
+      </div>`;
+    }
+    return `<div class="bloco" data-id="${b.id}">
+      <div class="edit-only">${inner}</div>
+      <div class="view-only" style="display:none">
+        ${b.titulo?`<h3>${esc(b.titulo)}</h3>`:""}
+        ${b.tipo==="texto"&&b.texto?`<p>${esc(b.texto)}</p>`:""}
+        ${b.foto?`<div style="text-align:center"><img src="${b.foto}" style="width:${b.tamanho||100}%;max-width:100%;height:${(b.ajuste||"contain")==="contain"?"auto":"380px"};object-fit:${b.ajuste||"contain"}"></div><div class="legenda">${esc(b.legenda)}</div>`:""}
+      </div>
+      <div class="tools edit-only" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-d" onclick="up('${b.id}')">⬆️ Subir</button>
+        <button class="btn btn-d" onclick="down('${b.id}')">⬇️ Descer</button>
+        <button class="btn btn-r" onclick="del('${b.id}')">🗑️ Apagar bloco</button>
+      </div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".bloco").forEach(el=>{
+    const isA=document.body.classList.contains("apresentar");
+    el.querySelector(".edit-only").style.display=isA?"none":"block";
+    el.querySelector(".view-only").style.display=isA?"block":"none";
+  });
+}
+function apresentar(on){document.body.classList.toggle("apresentar",on);render();if(on)window.scrollTo({top:0,behavior:"smooth"});}
+function renderAta(){
+  const ass=(v("assinaturas")||"").split("\n").filter(s=>s.trim());
+  // Grid: nome à esquerda, assinatura à direita
+  let tabelaAss = "";
+  if(ass.length){
+    tabelaAss = `<table><tr><th>Nome do(a) professor(a)</th><th>Assinatura</th></tr>` + ass.map(a=>`<tr><td class="nome">${esc(a)}</td><td class="ass">&nbsp;</td></tr>`).join("") + `</table>`;
+  } else {
+    tabelaAss = `<table><tr><th>Nome do(a) professor(a)</th><th>Assinatura</th></tr><tr><td class="nome">Coordenação</td><td class="ass">&nbsp;</td></tr><tr><td class="nome">Professor(a)</td><td class="ass">&nbsp;</td></tr><tr><td class="nome">Professor(a)</td><td class="ass">&nbsp;</td></tr></table>`;
+  }
+  const conteudo=blocos.map((b,i)=>{
+    let h=`<div style="margin-top:18px;padding-top:14px;border-top:1px solid #cbd5e1"><b>${i+1}. ${b.tipo==="foto"?"FOTO":b.tipo==="titulo"?"TÍTULO":"TEXTO"}</b><br>`;
+    if(b.titulo)h+=`<div style="font-size:17px;font-weight:800;margin:6px 0">${esc(b.titulo)}</div>`;
+    if(b.tipo==="texto"&&b.texto)h+=`<div style="white-space:pre-wrap">${esc(b.texto)}</div>`;
+    if(b.foto)h+=`<div style="text-align:center;margin:10px 0"><img src="${b.foto}" style="width:${b.tamanho||100}%;max-width:100%;height:${(b.ajuste||"contain")==="contain"?"auto":"320px"};object-fit:${b.ajuste||"contain"};border:1px solid #cbd5e1;border-radius:8px"></div>`;
+    if(b.legenda)h+=`<div style="font-size:12px;color:#475569;text-align:center">${esc(b.legenda)}</div>`;
+    h+=`</div>`;return h;
+  }).join("");
+  const norma = `<div style="margin-top:22px;padding:14px;border:1px solid #0f172a;border-radius:8px;background:#f8fafc;font-size:12.5px;line-height:1.7"><b>FUNDAMENTAÇÃO LEGAL — ATPC / SEDUC-SP</b><br>
+<b>Resolução SEDUC nº 105, de 29 de novembro de 2024</b> — Dispõe sobre a jornada de trabalho ou carga horária dos docentes da rede estadual de ensino.<br>
+<b>Art. 2º, II e § 1º:</b> A jornada docente é constituída de aulas com estudantes, <b>Aula de Trabalho Pedagógico Coletivo — ATPC, de 50 minutos cada aula</b>, e ATPL/APD. Entende-se por ATPC aquela aula que se destina a <b>reuniões semanais, de caráter coletivo, para a realização de atividades pedagógicas, preferencialmente de formação continuada, planejamento, análise de resultados das avaliações internas e externas e demais estudos com vistas à melhoria dos processos de ensino e de aprendizagem, além do atendimento aos pais e responsáveis dos estudantes</b>.<br>
+<b>Art. 5º:</b> As ATPC devem ser organizadas <b>presencialmente</b>, no mesmo turno das aulas que o docente ministra quando houver viabilidade, ou em turno diverso, durante o horário de funcionamento da unidade escolar. A unidade escolar deverá organizar as ATPC em horário que garanta a <b>participação simultânea do maior número possível de professores</b>.<br>
+<b>Documento Orientador ATPC e ATPL/APD 2026 (EFAPE / SEDUC-SP):</b> A ATPC é o momento destinado à <b>formação continuada e ao alinhamento pedagógico coletivo</b>, com foco em estudo e planejamento pedagógico, análise de resultados e acompanhamento da aprendizagem, organização do trabalho docente e fortalecimento do trabalho colaborativo. Compete à gestão organizar e garantir o caráter coletivo da ATPC, e ao docente participar conforme a organização da unidade escolar e registrar suas ações.<br>
+<i>Conferir sempre o texto vigente da Resolução e do Documento Orientador no site da SEDUC-SP / EFAPE, pois pode haver atualização.</i></div>`;
+  document.getElementById("ata").innerHTML=`<h3>ATA DE ATPC</h3><p style="text-align:center">E.E. Prof. Neydy de Campos Melges — Ensino Médio</p><br>${norma}<br><b>Tema:</b> ${esc(v("tema"))||"___"}<br><b>Data:</b> ${dataBR(v("data"))}<br><b>Horário / Local:</b> ${esc(v("horaLocal"))||"___"}<br><b>Coordenação / Apresentação:</b> ${esc(v("quem"))||"___"}<br><br><b>PARTICIPANTES PRESENTES:</b><br>${esc(v("presentes"))||"___"}<br><br><b>O QUE FOI APRESENTADO — CONTEÚDO COMPLETO (textos e fotos):</b><br>${esc(v("resumo"))||""}${conteudo||"___"}<br><br><b>DECISÕES / COMBINADOS:</b><br>${esc(v("decisoes"))||"___"}<br><br><b>PRÓXIMOS PASSOS:</b><br>${esc(v("proximos"))||"___"}<br><br><b>LISTA DE PRESENÇA / ASSINATURAS:</b><br>${tabelaAss}<br><p style="text-align:center;font-size:12px;color:#475569">E.E. Prof. Neydy de Campos Melges — ATPC — ${dataBR(v("data"))}</p>`;
+}
+function addLinhaAssinatura(){
+  const el=document.getElementById("assinaturas");
+  el.value=(el.value?el.value.replace(/\s+$/,"")+"\n":"")+"Professor(a) - ";
+  el.focus(); renderAta();
+}
+async function nomeArquivoAta(){
+  const d=v("data")||new Date().toISOString().slice(0,10);
+  const tema=(v("tema")||"ATPC").replace(/[^a-zA-Z0-9À-ÿ ]/g,"").trim().replace(/\s+/g,"_").slice(0,40)||"ATPC";
+  return "ATA_ATPC_"+d+"_"+tema+".doc";
+}
+function htmlCompletoAta(){
+  const conteudo=document.getElementById("ata").innerHTML;
+  const titulo="ATA DE ATPC - "+(v("tema")||"ATPC")+" - "+dataBR(v("data"));
+  // .doc em formato que o Word abre direto (HTML compatível com Word)
+  return "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>"+titulo+"</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt;color:#000}table{width:100%;border-collapse:collapse;margin-top:10px}th{text-align:left;background:#f1f5f9;padding:10px;border:1px solid #000}td{padding:14px 10px;border:1px solid #000}img{max-width:100%}</style></head><body>"+conteudo+"<hr><p style='font-size:10pt;color:#64748b'>Arquivo gerado pelo HTML do ATPC — E.E. Prof. Neydy de Campos Melges.</p></body></html>";
+}
+async function salvarAtaNaPasta(){
+  renderAta();
+  const nome=await nomeArquivoAta();
+  const conteudo=htmlCompletoAta();
+  // Tenta salvar direto na pasta que você escolher (Chrome/Edge)
+  try{
+    if(window.showSaveFilePicker){
+      const handle=await window.showSaveFilePicker({suggestedName:nome, types:[{description:"Documento Word", accept:{"application/msword":[".doc"]}}]});
+      const w=await handle.createWritable(); await w.write(conteudo); await w.close();
+      alert("Ata salva em Word como:\n"+nome+"\n\nSalva na mesma pasta onde está o HTML do ATPC (ex: 2027 > ATPC). Abre direto no Word. ✅");
+      return true;
+    }
+  }catch(e){ if(e && e.name==="AbortError") return false; }
+  // Se o navegador não deixa escolher a pasta, baixa com o nome com data
+  const blob=new Blob([conteudo],{type:"application/msword"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=nome; a.click();
+  alert("Ata em Word baixada como:\n"+nome+"\n\nO navegador não deixa salvar direto na pasta sozinho, então ele baixou. É só mover esse arquivo para a mesma pasta onde está o HTML do ATPC (2027 > ATPC). Abre direto no Word. ✅");
+  return true;
+}
+async function imprimirAta(){
+  renderAta();
+  await salvarAtaNaPasta();
+  setTimeout(()=>window.print(), 400);
+}
+
+function copiarAta(){renderAta();navigator.clipboard.writeText(document.getElementById("ata").innerText).then(()=>alert("Ata copiada! ✅"));}
+function salvar(){
+  const dados={blocos,tema:v("tema"),data:v("data"),horaLocal:v("horaLocal"),quem:v("quem"),presentes:v("presentes"),resumo:v("resumo"),decisoes:v("decisoes"),proximos:v("proximos"),assinaturas:v("assinaturas")};
+  localStorage.setItem("neyde_atpc_apres",JSON.stringify(dados));
+  // Também salva a ata em Word
+  salvarAtaNaPasta();
+}
+function novoATPC(){
+  if(!confirm("Começar um ATPC novo? Isso limpa tudo que está na tela."))return;
+  blocos=[];["tema","data","horaLocal","quem","presentes","resumo","decisoes","proximos","assinaturas"].forEach(id=>document.getElementById(id).value="");
+  localStorage.removeItem("neyde_atpc_apres");render();renderAta();
+}
+function exportar(){salvar();const blob=new Blob([localStorage.getItem("neyde_atpc_apres")||"{}"],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup-ATPC-apresentacao.json";a.click();}
+function importar(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);blocos=d.blocos||[];["tema","data","horaLocal","quem","presentes","resumo","decisoes","proximos","assinaturas"].forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]});render();renderAta();alert("Backup importado! ✅")}catch(err){alert("Arquivo inválido.")}};r.readAsText(f);}
+// Ao abrir, sempre começa vazio - não carrega nada sozinho
+["tema","data","horaLocal","quem","presentes","resumo","decisoes","proximos","assinaturas"].forEach(id=>{document.getElementById(id).addEventListener("input",renderAta)});
+render();renderAta();
+</script>
+</body>
+</html>
