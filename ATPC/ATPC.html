@@ -29,7 +29,8 @@ textarea{min-height:70px;resize:vertical}input:focus,textarea:focus{border-color
 .aviso.ok{display:block;background:#dcfce7;color:#166534}.aviso.erro{display:block;background:#fee2e2;color:#991b1b}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
 @media(max-width:640px){.cards{grid-template-columns:1fr}}
-.card-atpc{background:#f8fafc;border:2px solid #e2e8f0;border-radius:22px;padding:20px}
+.card-atpc{background:#f8fafc;border:2px solid #e2e8f0;border-radius:22px;padding:20px;position:relative}
+.num-atpc{position:absolute;top:14px;right:16px;background:#1e3a8a;color:#fff;font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px}
 .card-atpc.editando{border-color:#4f46e5;background:#eef2ff}
 .card-atpc h3{font-size:18px;line-height:1.3}.card-atpc .meta{font-size:13px;color:#64748b;margin:6px 0;line-height:1.6}
 .badge{display:inline-block;background:#dbeafe;color:#1e3a8a;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;margin-bottom:8px}
@@ -105,6 +106,10 @@ let onlineOK = false;
 let lista = [];
 let blocos = [];
 let editandoId = null;
+let ultimoGravar = 0;
+function proximoNumero(){ let m=0; lista.forEach(a=>{ const n=parseInt(a.numero,10); if(!isNaN(n)&&n>m) m=n; }); return m+1; }
+function garantirNumeros(){ let mudou=false; const sem=lista.filter(a=>!a.numero).sort((x,y)=>String(x.salvoEm||'').localeCompare(String(y.salvoEm||''))); sem.forEach(a=>{ a.numero=proximoNumero(); mudou=true; }); return mudou; }
+function fmtNumero(n){ const v=parseInt(n,10); return isNaN(v)?'':String(v).padStart(2,'0'); }
 function uid(){ return "b"+Date.now()+Math.floor(Math.random()*999); }
 function esc(s){ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function dataBR(d){ if(!d) return "___/___/______"; const p=d.split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d; }
@@ -122,16 +127,20 @@ function carregarLista(){
   atualizarStatusOnline("🔄 Sincronizando...", false);
   return fetch(API_URL).then(r=>r.json()).then(d=>{
     lista = Array.isArray(d.lista) ? d.lista : [];
+    try{ const loc=JSON.parse(localStorage.getItem(KEY)||"[]"); if(Array.isArray(loc)){ const porId={}; lista.forEach(a=>{ porId[a.id]=a; }); loc.forEach(a=>{ const atual=porId[a.id]; if(!atual) porId[a.id]=a; else if(String(a.salvoEm||"")>String(atual.salvoEm||"")) porId[a.id]=a; }); lista=Object.values(porId); } }catch(e){}
+    if(garantirNumeros()){ try{ localStorage.setItem(KEY, JSON.stringify(lista)); }catch(e){} }
     onlineOK = true;
     try{ localStorage.setItem(KEY, JSON.stringify(lista)); }catch(e){}
     atualizarStatusOnline("🟢 Online — todo mundo vendo a mesma lista ("+lista.length+" ATPCs)", true);
   }).catch(e=>{
     // Se a internet falhar, mostra o que ficou salvo no aparelho
     try{ const l=JSON.parse(localStorage.getItem(KEY)||"[]"); lista=Array.isArray(l)?l:[]; }catch(err){ lista=[]; }
+    garantirNumeros();
     atualizarStatusOnline("🟡 Sem internet agora — mostrando o que ficou salvo aqui", false);
   });
 }
 function gravarLista(){
+  ultimoGravar = Date.now();
   // Salva online para todo mundo + guarda cópia no aparelho
   try{ localStorage.setItem(KEY, JSON.stringify(lista)); }catch(e){}
   if(!API_URL || API_URL.indexOf("COLE_AQUI")>=0) return true;
@@ -155,7 +164,7 @@ function recarregarOnline(){ carregarLista().then(()=>{ renderLista(); renderBlo
 
 function dadosDoCadastro(){
   const existente = editandoId ? lista.find(x=>x.id===editandoId) : null;
-  return { id: editandoId || uid(), tema:v("tema"), data:v("data"), horaLocal:v("horaLocal"), quem:v("quem"), presentes: existente?existente.presentes:"", resumo: existente?existente.resumo:"", decisoes: existente?existente.decisoes:"", proximos: existente?existente.proximos:"", assinaturas: existente?existente.assinaturas:"", blocos: JSON.parse(JSON.stringify(blocos)), salvoEm: new Date().toISOString() };
+  return { id: editandoId || uid(), numero: existente?existente.numero:proximoNumero(), tema:v("tema"), data:v("data"), horaLocal:v("horaLocal"), quem:v("quem"), presentes: existente?existente.presentes:"", resumo: existente?existente.resumo:"", decisoes: existente?existente.decisoes:"", proximos: existente?existente.proximos:"", assinaturas: existente?existente.assinaturas:"", blocos: JSON.parse(JSON.stringify(blocos)), salvoEm: new Date().toISOString() };
 }
 
 function salvarComoCard(){
@@ -167,14 +176,17 @@ function salvarComoCard(){
   const idx = lista.findIndex(x=>x.id===dados.id);
   if(idx>=0) lista[idx]=dados; else lista.unshift(dados);
   if(!gravarLista()) return;
-  editandoId = dados.id;
-  document.getElementById("tituloCadastro").textContent = "✏️ Editando: " + dados.tema;
-  document.getElementById("btnSalvar").textContent = "💾 SALVAR ALTERAÇÕES DESTE ATPC";
-  document.getElementById("btnCancelarEdicao").style.display = "inline-block";
   renderLista();
-  aviso("avisoSalvar","✅ ATPC salvo! O card dele está aqui embaixo.",true);
+  aviso("avisoSalvar","✅ ATPC salvo! O card dele está aqui embaixo. Pode cadastrar o próximo.",true);
   aviso("avisoCards","✅ Card salvo: "+dados.tema+" — "+dataBR(dados.data),true);
   document.getElementById("secaoCards").scrollIntoView({behavior:"smooth"});
+  // Volta para 'ATPC novo': o próximo Salvar cria um card NOVO (antes ficava editando o mesmo card)
+  editandoId=null; blocos=[];
+  ["tema","data","horaLocal","quem"].forEach(i=>setV(i,""));
+  document.getElementById("tituloCadastro").textContent="1️⃣ Cadastrar ATPC";
+  document.getElementById("btnSalvar").textContent="💾 SALVAR O ATPC CADASTRADO";
+  document.getElementById("btnCancelarEdicao").style.display="none";
+  renderBlocos();
 }
 
 function renderLista(){
@@ -188,6 +200,7 @@ function renderLista(){
     const sel = a.id===editandoId ? " editando" : "";
     const ataId = "ata-"+a.id;
     return `<div class="card-atpc${sel}">
+      <span class="num-atpc">${fmtNumero(a.numero)}</span>
       <span class="badge">📅 ${dataBR(a.data)}${a.horaLocal?" • "+esc(a.horaLocal):""}</span>
       <h3>${esc(a.tema)||"(Sem tema)"}</h3>
       <div class="meta">👤 ${esc(a.quem)||"—"}<br>🧩 ${(a.blocos||[]).length} bloco(s) • 📷 ${nFotos} foto(s) • ✍️ ${nAss} assinatura(s)</div>
@@ -264,7 +277,7 @@ function cancelarEdicao(){
 }
 function duplicarCard(id){
   const a=lista.find(x=>x.id===id); if(!a) return;
-  const c=JSON.parse(JSON.stringify(a)); c.id=uid(); c.tema=(c.tema||"ATPC")+" (cópia)"; c.salvoEm=new Date().toISOString();
+  const c=JSON.parse(JSON.stringify(a)); c.id=uid(); c.numero=proximoNumero(); c.tema=(c.tema||"ATPC")+" (cópia)"; c.salvoEm=new Date().toISOString();
   lista.unshift(c); gravarLista(); renderLista(); aviso("avisoCards","✅ Cópia criada: "+c.tema,true);
 }
 function excluirCard(id){
@@ -340,7 +353,7 @@ function baixarAtaPDF(id){
 function imprimirAtaDoCard(id){ return baixarAtaPDF(id); }
 
 carregarLista().then(()=>{ renderBlocos(); renderLista(); });
-setInterval(()=>{ carregarLista().then(()=>{ renderLista(); }); }, 15000); // atualiza sozinho a cada 15s para ver o ATPC que o outro cadastrou
+setInterval(()=>{ if(Date.now()-ultimoGravar < 10000) return; carregarLista().then(()=>{ renderLista(); }); }, 15000); // atualiza sozinho a cada 15s para ver o ATPC que o outro cadastrou
 </script>
 </body>
 </html>
