@@ -22,7 +22,47 @@ input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;bord
 table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;background:#f1f5f9;padding:9px}td{padding:9px;border-bottom:1px solid #f1f5f9;vertical-align:top}
 .tcc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}@media(max-width:900px){.tcc-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.tcc-grid{grid-template-columns:1fr}}.mini{padding:11px;font-size:12.5px}.mini b{font-size:13px}.mini p{font-size:12px}.mini.concluido{background:#dcfce7;border:2px solid #16a34a}.footer{max-width:1100px;margin:0 auto;padding:0 14px 26px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;color:#64748b;font-size:12px}
 @media print{body{background:#fff}.no-print{display:none!important}.wrap{max-width:100%}}
-.cal-wrap{margin-top:10px}.cal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.cal-head b{font-size:16px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal-dia-nome{font-size:11px;font-weight:800;color:#666;padding:4px}.cal-dia{border:1px solid #e5e7eb;border-radius:10px;padding:8px 2px;min-height:52px;background:#fff;font-size:13px}.cal-dia.vazio{background:transparent;border:none}.cal-dia.hoje{border:2px solid #2563eb}.cal-dia.tem-palestra{background:#16a34a;color:#fff;border-color:#16a34a;font-weight:800;cursor:pointer}.cal-dia.tem-palestra small{display:block;font-size:10px;line-height:1.2;font-weight:600;margin-top:3px}.cal-legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:10px}.cal-legenda span{display:flex;align-items:center;gap:5px}.cal-quadrado{width:14px;height:14px;border-radius:4px;display:inline-block;background:#16a34a}</style></head>
+.cal-wrap{margin-top:10px}.cal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.cal-head b{font-size:16px}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.cal-dia-nome{font-size:11px;font-weight:800;color:#666;padding:4px}.cal-dia{border:1px solid #e5e7eb;border-radius:10px;padding:8px 2px;min-height:52px;background:#fff;font-size:13px}.cal-dia.vazio{background:transparent;border:none}.cal-dia.hoje{border:2px solid #2563eb}.cal-dia.tem-palestra{background:#16a34a;color:#fff;border-color:#16a34a;font-weight:800;cursor:pointer}.cal-dia.tem-palestra small{display:block;font-size:10px;line-height:1.2;font-weight:600;margin-top:3px}.cal-legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:10px}.cal-legenda span{display:flex;align-items:center;gap:5px}.cal-quadrado{width:14px;height:14px;border-radius:4px;display:inline-block;background:#16a34a}
+/* ===== TCC: botões redondinhos + cards simétricos ===== */
+.btn{border-radius:999px !important;padding:11px 16px !important;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08);white-space:nowrap}
+.btn:active{transform:scale(.97)}
+#s-tcc .row{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#s-tcc .row .btn{width:100%;padding:12px 8px !important;font-size:13px}
+.tcc-grid{display:grid !important;grid-template-columns:repeat(2,1fr);gap:14px;align-items:stretch}
+.tcc-grid .item{display:flex;flex-direction:column;height:100%}
+.tcc-resumo-grid{grid-template-columns:repeat(6,1fr) !important;gap:12px !important}
+.tcc-card-turma{min-height:118px;justify-content:space-between;text-align:center;align-items:center;padding:14px 10px !important;border-radius:16px !important}
+.tcc-card-turma b{font-size:17px}
+@media(max-width:1100px){.tcc-resumo-grid{grid-template-columns:repeat(3,1fr) !important}}
+@media(max-width:700px){.tcc-resumo-grid{grid-template-columns:repeat(2,1fr) !important}.tcc-grid{grid-template-columns:1fr !important}#s-tcc .row{grid-template-columns:1fr 1fr}}
+
+
+/* ===== Botões dos cards do TCC — arrumados ===== */
+.botoes-tcc{display:grid !important;grid-template-columns:1fr 1fr;gap:8px !important;margin-top:12px !important}
+.botoes-tcc .btn{width:100% !important;min-height:42px !important;padding:10px 8px !important;font-size:12.5px !important;font-weight:700 !important;border-radius:999px !important;box-shadow:0 2px 6px rgba(0,0,0,.08) !important;white-space:normal !important;line-height:1.25 !important;text-align:center}
+.botoes-tcc .btn:active{transform:scale(.96)}
+.botoes-tcc .btn-excluir{grid-column:1 / -1 !important;min-height:38px !important;font-size:12px !important;opacity:.9}
+.tcc-grid .item{padding:16px !important}
+
+
+/* ===== TCC: Etapa anterior / seguinte em círculo, lado a lado ===== */
+.etapa-botoes{display:flex !important;justify-content:center !important;gap:16px !important;margin:14px 0 4px !important}
+.btn-circulo{width:74px !important;height:74px !important;min-height:74px !important;border-radius:50% !important;padding:0 !important;flex-direction:column !important;gap:2px !important;font-size:20px !important;line-height:1 !important;box-shadow:0 3px 10px rgba(0,0,0,.15) !important}
+.btn-circulo span{font-size:11px !important;font-weight:700 !important;line-height:1.1 !important}
+.btn-circulo:active{transform:scale(.92) !important}
+
+
+/* ===== TCC: layout final dos botões do card ===== */
+.botoes-linha{display:grid !important;grid-template-columns:1fr 1fr 1fr !important;gap:8px !important;margin-top:12px !important}
+.botoes-linha .btn{width:100% !important;min-height:40px !important;padding:10px 6px !important;font-size:12px !important;font-weight:700 !important;border-radius:999px !important;box-shadow:0 2px 6px rgba(0,0,0,.08) !important;white-space:normal !important;line-height:1.25 !important;text-align:center}
+.etapa-cantos{display:flex !important;justify-content:space-between !important;align-items:center !important;margin:14px 0 0 !important;padding:0 2px}
+.btn-circulo{width:56px !important;height:56px !important;min-height:56px !important;border-radius:50% !important;padding:0 !important;flex-direction:column !important;gap:1px !important;font-size:16px !important;line-height:1 !important;box-shadow:0 3px 8px rgba(0,0,0,.15) !important}
+.btn-circulo span{font-size:10px !important;font-weight:700 !important;line-height:1.1 !important}
+.btn-circulo:active{transform:scale(.92) !important}
+.zap-baixo{margin-top:12px !important}
+.zap-baixo .btn{width:100% !important;min-height:42px !important;border-radius:999px !important;font-size:13px !important;font-weight:700 !important}
+
+</style></head>
 <body>
 <div class="top"><div class="hero"><span class="badge">E.E. PROF. NEYDY DE CAMPOS MELGES • ENSINO MÉDIO</span>
 <h1>📋 Ações Pedagógicas<br><span style="font-weight:400;font-size:18px">Painel das Missões da Diretora</span></h1>
@@ -53,7 +93,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;back
 <label>Comportamento / O que aconteceu ano passado</label><textarea id="b_comp" placeholder="Ex: Desrespeita regra de sala, conversa o tempo todo..."></textarea>
 <label>O que combinamos com a família</label><textarea id="b_comb" placeholder="Ex: 1ª vez conversa, 2ª advertência..."></textarea>
 <label>Status</label><select id="b_status"><option>Indicado</option><option>Pai chamado</option><option>Compareceu</option><option>Não compareceu</option><option>Termo assinado</option></select>
-<div class="row"><button class="btn btn-blue" onclick="salvarBag()">💾 Salvar aluno</button><button class="btn btn-gray" onclick="limparBag()">Limpar</button></div>
+<p class="muted" id="bagEditando" style="display:none">✏️ Editando uma convocação — clica em <b>Salvar alterações</b> para atualizar, ou em <b>Cancelar edição</b> para voltar para um aluno novo.</p>
+<div class="row"><button class="btn btn-blue" id="btnSalvarBag" onclick="salvarBag()">💾 Salvar aluno</button><button class="btn btn-gray" id="btnCancelarBag" style="display:none" onclick="cancelarEdicaoBag()">✖ Cancelar edição</button><button class="btn btn-gray" onclick="limparBag()">Limpar</button></div>
 <label style="margin-top:14px">🔎 Buscar / Filtrar</label><input id="b_busca" placeholder="Buscar por nome..." oninput="render()">
 <div id="listaBag"></div></div>
 <div class="card" id="termoBox" style="display:none"><h2>📄 Termo de Compromisso de Conduta</h2><div class="termo" id="termoTexto"></div><div class="row no-print"><button class="btn btn-blue" onclick="gerarPDFTermo()">📄 Gerar PDF do termo</button><button class="btn btn-gray" onclick="window.print()">🖨️ Imprimir</button></div><p class="muted">O PDF já sai com o nome do aluno e o nome do pai/responsável que compareceu.</p></div>
@@ -86,13 +127,18 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;back
 <!-- TCC -->
 <section id="s-tcc" class="hidden">
 <div class="card"><h2>🎓 TCC 3º Ano — Card por turma</h2><p class="muted">Apresentar no início do ano, com calendário mensal. Tema livre, mas com referência ao ensino / matérias do currículo comum. Todo mês tem entrega.</p>
-<div class="grid2"><div><label>Turma do 3º ano</label><select id="tcc_turma"><option>3ºA</option><option>3ºB</option><option>3ºC</option><option>3ºD</option></select></div><div><label>Professor tutor da turma</label><input id="tcc_tutor" placeholder="Nome do tutor"></div></div>
+<div id="resumoTCC"></div>
+<h3>📝 Cadastrar / Editar grupo</h3>
+<p class="muted" id="tccEditando" style="display:none">✏️ Editando um grupo — clica em <b>Salvar alterações</b> para atualizar, ou em <b>Cancelar edição</b> para voltar para um grupo novo.</p>
+<div class="grid2"><div><label>Turma do 3º ano</label><select id="tcc_turma"><option>1ºA</option><option>1ºB</option><option>1ºC</option><option>1ºD</option><option>1ºE</option><option>1ºF</option><option>2ºA</option><option>2ºB</option><option>2ºC</option><option>2ºD</option><option>2ºE</option><option>2ºF</option><option>3ºA</option><option>3ºB</option><option>3ºC</option><option>3ºD</option><option>3ºE</option><option>3ºF</option></select></div><div><label>Professor tutor da turma</label><input id="tcc_tutor" placeholder="Nome do tutor"></div></div>
 <label>Nome do grupo</label><input id="tcc_grupo" placeholder="Ex: Grupo 1">
 <label>Nomes dos alunos do grupo (um por linha)</label><textarea id="tcc_alunos" placeholder="Maria&#10;João&#10;Ana"></textarea>
 <label>Tema do TCC</label><input id="tcc_tema" placeholder="Tema ligado ao ensino / currículo">
 <label>Etapa atual</label><select id="tcc_etapa"><option>Fev — Apresentação + grupos + tema</option><option>Mar — Introdução</option><option>Abr — Desenvolvimento parte 1</option><option>Mai — Desenvolvimento parte 2</option><option>Jun — 1ª versão completa</option><option>Ago — Correção</option><option>Set — Entrega final</option><option>Out/Nov — Apresentação com banca</option></select>
-<div class="row"><button class="btn btn-blue" onclick="salvarTCC()">💾 Salvar grupo</button><button class="btn btn-wpp" onclick="wppTCC()">💬 WhatsApp para a sala</button></div>
+<div class="row"><button class="btn btn-blue" id="btnSalvarTCC" onclick="salvarTCC()">💾 Salvar grupo</button><button class="btn btn-gray" id="btnCancelarTCC" style="display:none" onclick="cancelarEdicaoTCC()">✖ Cancelar edição</button><button class="btn btn-wpp" onclick="wppTCC()">💬 WhatsApp para a sala</button></div>
 <p class="muted">O botão WhatsApp abre mensagem pronta: “Pessoal do [turma], lembrando: entrega da [etapa] do TCC é dia [data]. — Coordenação”. Você escolhe o grupo da sala e envia.</p>
+<h3>🔍 Filtrar grupos</h3>
+<div class="grid3"><div><label>Buscar</label><input id="tcc_busca" placeholder="Grupo, tema, aluno, tutor..." oninput="render()"></div><div><label>Turma</label><select id="tcc_filtro_turma" onchange="render()"><option>Todas</option><option>1ºA</option><option>1ºB</option><option>1ºC</option><option>1ºD</option><option>1ºE</option><option>1ºF</option><option>2ºA</option><option>2ºB</option><option>2ºC</option><option>2ºD</option><option>2ºE</option><option>2ºF</option><option>3ºA</option><option>3ºB</option><option>3ºC</option><option>3ºD</option><option>3ºE</option><option>3ºF</option></select></div><div><label>Status</label><select id="tcc_filtro_status" onchange="render()"><option>Todos</option><option>Em andamento</option><option>Concluídos</option><option>Atrasados</option></select></div></div>
 <div id="listaTCC" class="tcc-grid"></div>
 <h3>📅 Calendário fixo — edite as datas aqui</h3>
 <table><tr><th>Etapa</th><th>Data</th></tr><tr><td>Fev — Apresentação + grupos + tema</td><td><input id="cal0" type="date"></td></tr><tr><td>Mar — Introdução</td><td><input id="cal1" type="date"></td></tr><tr><td>Abr — Desenvolvimento 1</td><td><input id="cal2" type="date"></td></tr><tr><td>Mai — Desenvolvimento 2</td><td><input id="cal3" type="date"></td></tr><tr><td>Jun — 1ª versão completa</td><td><input id="cal4" type="date"></td></tr><tr><td>Ago — Correção</td><td><input id="cal5" type="date"></td></tr><tr><td>Set — Entrega final</td><td><input id="cal6" type="date"></td></tr><tr><td>Out/Nov — Apresentação</td><td><input id="cal7" type="date"></td></tr></table>
@@ -123,8 +169,11 @@ function aba(id,el){document.querySelectorAll('section').forEach(s=>s.classList.
 function preencherTurmas(){["b_turma","e_turma","a_turma"].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=TURMAS.map(t=>`<option>${t}</option>`).join('')})}
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 // BAG
-function salvarBag(){let n=document.getElementById('b_nome').value.trim();if(!n)return alert('Digite o nome do aluno');D.bag.push({nome:n,pai:document.getElementById('b_pai').value,turma:document.getElementById('b_turma').value,quem:document.getElementById('b_quem').value,comp:document.getElementById('b_comp').value,comb:document.getElementById('b_comb').value,status:document.getElementById('b_status').value});save();limparBag();alert('Aluno salvo!');}
-function limparBag(){['b_nome','b_pai','b_quem','b_comp','b_comb'].forEach(id=>document.getElementById(id).value='');}
+let bagEditando=-1;
+function salvarBag(){let n=document.getElementById('b_nome').value.trim();if(!n)return alert('Digite o nome do aluno');let dados={nome:n,pai:document.getElementById('b_pai').value,turma:document.getElementById('b_turma').value,quem:document.getElementById('b_quem').value,comp:document.getElementById('b_comp').value,comb:document.getElementById('b_comb').value,status:document.getElementById('b_status').value};if(bagEditando>=0){D.bag[bagEditando]=dados;}else{D.bag.push(dados);}save();cancelarEdicaoBag();alert(bagEditando>=0?'Convocação atualizada!':'Aluno salvo!');}
+function editarBag(i){let a=D.bag[i];if(!a)return;bagEditando=i;document.getElementById('b_nome').value=a.nome||'';document.getElementById('b_pai').value=a.pai||'';document.getElementById('b_turma').value=a.turma||'';document.getElementById('b_quem').value=a.quem||'';document.getElementById('b_comp').value=a.comp||'';document.getElementById('b_comb').value=a.comb||'';document.getElementById('b_status').value=a.status||'Indicado';document.getElementById('bagEditando').style.display='block';document.getElementById('btnSalvarBag').textContent='💾 Salvar alterações';document.getElementById('btnCancelarBag').style.display='inline-flex';document.getElementById('s-bag').scrollIntoView({behavior:'smooth'});}
+function cancelarEdicaoBag(){bagEditando=-1;['b_nome','b_pai','b_quem','b_comp','b_comb'].forEach(id=>document.getElementById(id).value='');document.getElementById('b_status').value='Indicado';document.getElementById('bagEditando').style.display='none';document.getElementById('btnSalvarBag').textContent='💾 Salvar aluno';document.getElementById('btnCancelarBag').style.display='none';}
+function limparBag(){cancelarEdicaoBag();}
 function excluirBag(i){if(confirm('Excluir este aluno?')){D.bag.splice(i,1);save();}}
 function termoBag(i){let a=D.bag[i];document.getElementById('termoBox').style.display='block';document.getElementById('termoTexto').innerHTML=`<h2>TERMO DE ALINHAMENTO E COMPROMISSO — CONVOCAÇÃO DE PAI / RESPONSÁVEL</h2><p style="text-align:center;font-size:12px">E.E. Prof. Neydy de Campos Melges • Ensino Médio • Coordenação Pedagógica</p><p>Com fundamento no <b>Regimento Escolar da Rede Estadual de São Paulo (SEDUC-SP)</b>, nas <b>Normas de Gestão Democrática e Convivência Escolar</b> e no <b>Estatuto da Criança e do Adolescente (Lei nº 8.069/1990, arts. 53 e 55 — dever da família de zelar pela frequência e pelo acompanhamento escolar)</b>, a Coordenação Pedagógica, no exercício de suas atribuições de acompanhamento, mediação e garantia do direito à aprendizagem, registra o presente alinhamento.</p><p><b>Aluno:</b> ${esc(a.nome)} &nbsp;|&nbsp; <b>Turma:</b> ${esc(a.turma)}</p><p><b>Pai / Responsável que compareceu:</b> ${esc(a.pai||'____________________')}</p><p><b>Indicado por:</b> ${esc(a.quem||'')}</p><p><b>Motivo da convocação / comportamento observado:</b> ${esc(a.comp||'')}</p><p><b>Alinhamento combinado entre escola e família:</b> ${esc(a.comb||'')}</p><p>1. A família se compromete a acompanhar frequência, tarefas e comportamento do aluno.<br>2. A escola se compromete a comunicar a família sempre que houver ocorrência ou queda de frequência / rendimento.<br>3. Em caso de reincidência, serão aplicadas as medidas previstas no Regimento Escolar, de forma gradativa e pedagógica: 1ª conversa e registro, 2ª advertência com registro e ciência da família, 3ª medida pedagógica / suspensão conforme Regimento, sempre com direito à ampla defesa e ao contraditório.<br>4. Este termo tem caráter pedagógico e de alinhamento, não punitivo, e visa garantir o direito do aluno à aprendizagem e a convivência respeitosa com professores e colegas.</p><p>Estando de acordo, assinam o presente termo em 2 vias (1 para a família, 1 para a pasta do aluno na coordenação).</p><p>Data: ____/____/________</p><div class="linha"></div><p>Assinatura do Pai / Responsável — ${esc(a.pai||'')}</p><div class="linha"></div><p>Assinatura do Aluno — ${esc(a.nome)}</p><div class="linha"></div><p>Assinatura da Coordenação Pedagógica</p>`;document.getElementById('termoBox').scrollIntoView();}
 function gerarPDFTermo(){let el=document.getElementById('termoTexto');if(!el||!el.innerHTML.trim())return alert('Primeiro clique em Gerar Termo em um aluno.');let w=window.open('','_blank');w.document.write(`<html><head><title>Termo - Alinhamento</title><style>body{font-family:Arial,sans-serif;padding:30px;line-height:1.6;font-size:14px}.linha{border-bottom:1px solid #000;height:28px;margin:18px 0 4px}</style></head><body>${el.innerHTML}<script>window.onload=function(){window.print()}<\/script></body></html>`);w.document.close();}
@@ -138,7 +187,55 @@ function salvarAcomp(i){let oq=document.getElementById('acomp-oq-'+i).value;let 
 
 function salvarPalestra(){let p=document.getElementById('pal_prof').value.trim();if(!p)return alert('Digite a profissão');let dt=document.getElementById('pal_data').value;if(!dt)return alert('Escolhe a data da palestra — sem data ela não aparece na agenda');D.pal.push({prof:p,nome:document.getElementById('pal_nome').value,cont:document.getElementById('pal_cont').value,data:dt,hora:document.getElementById('pal_hora').value,turmas:document.getElementById('pal_turmas').value,local:document.getElementById('pal_local').value,status:document.getElementById('pal_status').value,qtd:document.getElementById('pal_qtd').value,obs:document.getElementById('pal_obs').value});save();['pal_prof','pal_nome','pal_cont','pal_data','pal_hora','pal_turmas','pal_local','pal_qtd','pal_obs'].forEach(id=>{document.getElementById(id).value='';});alert('Palestra salva! Já está na agenda e no calendário.');}
 // TCC
-function salvarTCC(){let g=document.getElementById('tcc_grupo').value.trim();if(!g)return alert('Digite o nome do grupo');D.tcc.push({turma:document.getElementById('tcc_turma').value,tutor:document.getElementById('tcc_tutor').value,grupo:g,alunos:document.getElementById('tcc_alunos').value,tema:document.getElementById('tcc_tema').value,etapa:document.getElementById('tcc_etapa').value,concluido:false});save();}
+let tccEditando = -1;
+const ETAPAS_TCC = ["Fev — Apresentação + grupos + tema","Mar — Introdução","Abr — Desenvolvimento parte 1","Mai — Desenvolvimento parte 2","Jun — 1ª versão completa","Ago — Correção","Set — Entrega final","Out/Nov — Apresentação com banca"];
+function idxEtapa(nome){ let i=ETAPAS_TCC.indexOf(nome); return i<0?0:i; }
+function dataEtapa(nome){ let i=idxEtapa(nome); return (D.cal||[])[i]||""; }
+function dataBR_TCC(d){ if(!d) return ""; let p=d.split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d; }
+function estaAtrasado(g){ if(g.concluido) return false; let d=dataEtapa(g.etapa); if(!d) return false; let hoje=new Date(); hoje.setHours(0,0,0,0); return new Date(d+"T00:00:00") < hoje; }
+function salvarTCC(){
+  let g=document.getElementById('tcc_grupo').value.trim();
+  if(!g) return alert('Digite o nome do grupo');
+  let dados={turma:document.getElementById('tcc_turma').value,tutor:document.getElementById('tcc_tutor').value,grupo:g,alunos:document.getElementById('tcc_alunos').value,tema:document.getElementById('tcc_tema').value,etapa:document.getElementById('tcc_etapa').value,concluido: tccEditando>=0 ? !!D.tcc[tccEditando].concluido : false};
+  if(tccEditando>=0){ D.tcc[tccEditando]=dados; } else { D.tcc.push(dados); }
+  save(); cancelarEdicaoTCC(); alert(tccEditando>=0?'Grupo atualizado!':'Grupo salvo!');
+}
+function editarTCC(i){
+  let g=D.tcc[i]; if(!g) return;
+  tccEditando=i;
+  document.getElementById('tcc_turma').value=g.turma||"3ºA";
+  document.getElementById('tcc_tutor').value=g.tutor||"";
+  document.getElementById('tcc_grupo').value=g.grupo||"";
+  document.getElementById('tcc_alunos').value=g.alunos||"";
+  document.getElementById('tcc_tema').value=g.tema||"";
+  document.getElementById('tcc_etapa').value=g.etapa||ETAPAS_TCC[0];
+  document.getElementById('tccEditando').style.display='block';
+  document.getElementById('btnSalvarTCC').textContent='💾 Salvar alterações';
+  document.getElementById('btnCancelarTCC').style.display='inline-block';
+  document.getElementById('s-tcc').scrollIntoView({behavior:'smooth'});
+}
+function cancelarEdicaoTCC(){
+  tccEditando=-1;
+  ['tcc_tutor','tcc_grupo','tcc_alunos','tcc_tema'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('tcc_etapa').value=ETAPAS_TCC[0];
+  document.getElementById('tccEditando').style.display='none';
+  document.getElementById('btnSalvarTCC').textContent='💾 Salvar grupo';
+  document.getElementById('btnCancelarTCC').style.display='none';
+}
+function moverEtapaTCC(i,dir){
+  let g=D.tcc[i]; if(!g) return;
+  let idx=idxEtapa(g.etapa)+dir;
+  if(idx<0) idx=0; if(idx>ETAPAS_TCC.length-1) idx=ETAPAS_TCC.length-1;
+  g.etapa=ETAPAS_TCC[idx];
+  if(idx===ETAPAS_TCC.length-1 && dir>0){ /* chegou na banca, não conclui sozinho */ }
+  save();
+}
+function wppTCCGrupo(i){
+  let g=D.tcc[i]; if(!g) return;
+  let d=dataEtapa(g.etapa);
+  let msg=`Pessoal do ${g.turma} — ${g.grupo}, lembrando: entrega da etapa "${g.etapa}" do TCC${d?" é dia "+dataBR_TCC(d):""}. Tema: ${g.tema||"—"}. Qualquer dúvida fala com a coordenação. — Coordenação`;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
 function wppTCC(){let turma=document.getElementById('tcc_turma').value;let etapa=document.getElementById('tcc_etapa').value;let msg=`Pessoal do ${turma}, lembrando: entrega da ${etapa} do TCC. Qualquer dúvida fala com a coordenação. — Coordenação`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');}
 function salvarCalendario(){D.cal=[0,1,2,3,4,5,6,7].map(i=>document.getElementById('cal'+i).value);save();alert('Calendário salvo!');}
 // ACOES
@@ -169,10 +266,39 @@ function renderCalendario(){
 function render(){
  let busca=(document.getElementById('b_busca')?.value||'').toLowerCase();
  document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${D.bag.length}</b><span>Convocações</span></div><div class="kpi"><b>${D.bag.filter(x=>x.status==='Termo assinado').length}</b><span>Termos assinados</span></div><div class="kpi"><b>${D.est.filter(x=>x.pode).length}</b><span>Estágios — Pode assinar</span></div><div class="kpi"><b>${D.est.filter(x=>!x.pode).length}</b><span>Estágios — Não assinar</span></div><div class="kpi"><b>${D.est.reduce((s,x)=>s+(x.acomp||[]).length,0)}</b><span>Avisos à empresa</span></div><div class="kpi"><b>${D.pesq.length}</b><span>Pesquisas profissões</span></div><div class="kpi"><b>${D.pal.length}</b><span>Palestras</span></div><div class="kpi"><b>${D.tcc.length}</b><span>Grupos TCC</span></div>`;
- document.getElementById('listaBag').innerHTML=D.bag.filter(x=>!busca||x.nome.toLowerCase().includes(busca)).map((x,i)=>`<div class="item"><b>${esc(x.nome)} — ${esc(x.turma)}</b> <span class="pill pill-y">${esc(x.status)}</span><p><b>Pai que compareceu:</b> ${esc(x.pai||'—')}<br><b>Indicou:</b> ${esc(x.quem)}<br><b>Comportamento:</b> ${esc(x.comp)}<br><b>Combinado:</b> ${esc(x.comb)}</p><div class="row"><button class="btn btn-blue" onclick="termoBag(${i})">📄 Gerar Termo</button><button class="btn btn-red" onclick="excluirBag(${i})">Excluir</button></div></div>`).join('')||'<p class="muted">Nenhum aluno ainda. Cadastre na 1ª semana.</p>';
+ document.getElementById('listaBag').innerHTML=D.bag.map((x,i)=>({x,i})).filter(({x})=>!busca||x.nome.toLowerCase().includes(busca)).map(({x,i})=>`<div class="item"><b>${esc(x.nome)} — ${esc(x.turma)}</b> <span class="pill pill-y">${esc(x.status)}</span><p><b>Pai que compareceu:</b> ${esc(x.pai||'—')}<br><b>Indicou:</b> ${esc(x.quem)}<br><b>Comportamento:</b> ${esc(x.comp)}<br><b>Combinado:</b> ${esc(x.comb)}</p><div class="botoes-tcc"><button class="btn btn-blue" onclick="editarBag(${i})">✏️ Editar</button><button class="btn btn-blue" onclick="termoBag(${i})">📄 Gerar Termo</button><button class="btn btn-red btn-excluir" onclick="excluirBag(${i})">🗑️ Excluir</button></div></div>`).join('')||'<p class="muted">Nenhum aluno ainda. Cadastre na 1ª semana.</p>';
  document.getElementById('listaEstagio').innerHTML=D.est.map((x,idx)=>`<div class="item"><b>${esc(x.nome)} — ${esc(x.turma)} — ${esc(x.emp)}</b> ${x.pode?'<span class="pill pill-g">✅ PODE ASSINAR</span>':'<span class="pill pill-r">❌ NÃO ASSINAR</span>'}<p>Frequência: ${x.freq}% • Azuis: ${x.azul} ${x.verm?`• Vermelha: ${esc(x.verm)}`:''} • ${x.motivo} • ${x.data}</p><div class="row"><button class="btn btn-blue" onclick="toggleAcomp(${idx})">👀 Acompanhamento</button><button class="btn btn-red" onclick="D.est.splice(${idx},1);save()">Excluir</button></div><div id="acomp-${idx}" style="display:none;margin-top:10px;border-top:1px dashed #ccc;padding-top:10px"><p class="muted"><b>Acompanhamento — só se o aluno começar a faltar ou ficar com nota vermelha.</b> A escola avisa a empresa.</p><div class="grid2"><div><label>O que aconteceu</label><select id="acomp-oq-${idx}"><option>Faltas</option><option>Nota vermelha</option><option>Faltas + Nota vermelha</option></select></div><div><label>Data do aviso à empresa</label><input id="acomp-data-${idx}" type="date"></div></div><label>O que foi combinado com a empresa</label><input id="acomp-comb-${idx}" placeholder="Ex: Advertir, dar prazo até 20/05"><div class="row"><button class="btn btn-green" onclick="salvarAcomp(${idx})">💾 Salvar acompanhamento</button></div>${(x.acomp||[]).map(a=>`<div class="item" style="margin-top:8px"><b>${esc(a.oq)}</b> • Aviso em ${esc(a.data||'—')}<p>Combinado: ${esc(a.comb||'—')}</p></div>`).join('')||'<p class="muted">Nenhum acompanhamento ainda.</p>'}</div></div>`).reverse().join('')||'<p class="muted">Nenhum estágio conferido ainda.</p>';
  document.getElementById('listaPalestra').innerHTML=D.pal.map((x,i)=>`<div class="item"><b>${esc(x.prof)} — ${esc(x.nome)}</b> <span class="pill pill-b">${esc(x.status)}</span><p>${esc(x.data)} ${esc(x.hora||'')} • Turmas: ${esc(x.turmas)} • Local: ${esc(x.local||'')} • Participaram: ${esc(x.qtd||'—')}<br>Contato: ${esc(x.cont)}<br>${esc(x.obs)}</p><div class="row"><button class="btn btn-red" onclick="D.pal.splice(${i},1);save()">Excluir</button></div></div>`).join('')||'<p class="muted">Nenhuma palestra agendada ainda.</p>';
- document.getElementById('listaTCC').innerHTML=D.tcc.map((x,i)=>`<div class="item mini ${x.concluido?'concluido':''}"><b>${esc(x.grupo)} — ${esc(x.turma)}</b> ${x.concluido?'<span class="pill pill-g">✅ Concluído</span>':'<span class="pill pill-y">Em andamento</span>'}<p><b>Tutor:</b> ${esc(x.tutor)}<br><b>Tema:</b> ${esc(x.tema)}<br><b>Alunos:</b> ${esc(x.alunos).split('\n').join(', ')}<br><b>Etapa:</b> ${esc(x.etapa)}</p><div class="row"><button class="btn btn-green" onclick="D.tcc[${i}].concluido=!D.tcc[${i}].concluido;save()">${x.concluido?'↩️ Desfazer':'✅ Etapa concluída'}</button><button class="btn btn-red" onclick="D.tcc.splice(${i},1);save()">Excluir</button></div></div>`).join('')||'<p class="muted">Nenhum grupo ainda.</p>';
+ document.getElementById('listaTCC').innerHTML=(()=>{ 
+  let busca=(document.getElementById('tcc_busca')?.value||'').toLowerCase();
+  let fTurma=document.getElementById('tcc_filtro_turma')?.value||'Todas';
+  let fStatus=document.getElementById('tcc_filtro_status')?.value||'Todos';
+  // Resumo por turma
+  let resumo = ["1ºA","1ºB","1ºC","1ºD","1ºE","1ºF","2ºA","2ºB","2ºC","2ºD","2ºE","2ºF","3ºA","3ºB","3ºC","3ºD","3ºE","3ºF"].map(t=>{
+    let gs=D.tcc.filter(x=>x.turma===t);
+    let conc=gs.filter(x=>x.concluido).length;
+    let atr=gs.filter(x=>estaAtrasado(x)).length;
+    let tutor=(gs[0]&&gs[0].tutor)||"—";
+    let pct=gs.length?Math.round(conc/gs.length*100):0;
+    return `<div class="item mini tcc-card-turma"><b style="font-size:17px">${t}</b><span style="font-size:12px;color:#666">Tutor: ${esc(tutor)}</span><span>${gs.length} grupo(s) • ${conc} concluído(s)${atr?` • <b style="color:#dc2626">${atr} atrasado(s)</b>`:""}</span><div style="background:#e5e7eb;border-radius:999px;height:10px;margin-top:6px;overflow:hidden"><div style="width:${pct}%;background:#16a34a;height:10px"></div></div><small>${pct}% concluído</small></div>`;
+  }).join('');
+  let resumoEl=document.getElementById('resumoTCC'); if(resumoEl) resumoEl.innerHTML=`<div class="tcc-grid tcc-resumo-grid">${resumo}</div>`;
+  let lista=D.tcc.map((x,i)=>({x,i})).filter(({x})=>{
+    if(fTurma!=="Todas" && x.turma!==fTurma) return false;
+    if(fStatus==="Em andamento" && x.concluido) return false;
+    if(fStatus==="Concluídos" && !x.concluido) return false;
+    if(fStatus==="Atrasados" && !estaAtrasado(x)) return false;
+    if(busca && !((x.grupo+" "+x.tema+" "+x.alunos+" "+x.tutor+" "+x.turma).toLowerCase().includes(busca))) return false;
+    return true;
+  });
+  if(!lista.length) return '<p class="muted">Nenhum grupo com esse filtro. Ajusta o filtro ou cadastra um grupo novo.</p>';
+  return lista.map(({x,i})=>{
+    let pct=Math.round((idxEtapa(x.etapa)+1)/ETAPAS_TCC.length*100);
+    let d=dataEtapa(x.etapa);
+    let atr=estaAtrasado(x);
+    return `<div class="item mini ${x.concluido?'concluido':''}"><b>${esc(x.grupo)} — ${esc(x.turma)}</b> ${x.concluido?'<span class="pill pill-g">✅ Concluído</span>':atr?'<span class="pill pill-r">⏰ Atrasado</span>':'<span class="pill pill-y">Em andamento</span>'}<p><b>Tutor:</b> ${esc(x.tutor)}<br><b>Tema:</b> ${esc(x.tema)}<br><b>Alunos:</b> ${esc(x.alunos).split('\n').join(', ')}<br><b>Etapa:</b> ${esc(x.etapa)}${d?` • 📅 Entrega: ${dataBR_TCC(d)}`:""}</p><div style="background:#e5e7eb;border-radius:999px;height:10px;margin:8px 0;overflow:hidden"><div style="width:${pct}%;background:${x.concluido?'#16a34a':'#2563eb'};height:10px"></div></div><small>${idxEtapa(x.etapa)+1} de ${ETAPAS_TCC.length} etapas • ${pct}%</small><div class="botoes-linha"><button class="btn btn-blue" onclick="editarTCC(${i})">✏️ Editar</button><button class="btn btn-green" onclick="D.tcc[${i}].concluido=!D.tcc[${i}].concluido;save()">${x.concluido?'↩️ Desfazer':'✅ Concluir'}</button><button class="btn btn-red" onclick="if(confirm('Excluir este grupo?')){D.tcc.splice(${i},1);save()}">🗑️ Excluir</button></div><div class="zap-baixo"><button class="btn btn-wpp" onclick="wppTCCGrupo(${i})">💬 WhatsApp deste grupo</button></div><div class="etapa-cantos"><button class="btn btn-gray btn-circulo" title="Voltar para a etapa anterior" onclick="moverEtapaTCC(${i},-1)">◀<span>Anterior</span></button><button class="btn btn-green btn-circulo" title="Ir para a próxima etapa" onclick="moverEtapaTCC(${i},1)">▶<span>Seguinte</span></button></div></div>`;
+  }).join('');
+})();
  document.getElementById('listaAcoes').innerHTML=`<div class="item"><b>5 — Círculo de Conversa</b><p>Sentar em círculo, perguntar o que está bom / pesando / mudar junto, anotar 3 combinados, voltar em 15 dias.</p></div><div class="item"><b>7 — Acompanhamento de Caderno</b><p>Ver data, matéria, tarefa. Ajudar a organizar rotina.</p></div><div class="item"><b>8 — Projeto de Vida</b><p>Ligar sonho com o que faz hoje na escola.</p></div><div class="item"><b>13 — Mentoria da Coordenação</b><p>5 alunos por mês, 5 min por semana.</p></div><div class="item"><b>14 — Carta pra Si Mesmo</b><p>Escrever em fevereiro o que quer conseguir até dezembro, guardar e devolver em dezembro.</p></div>`;
  document.getElementById('listaAcoesFeitas').innerHTML=D.acoes.map(x=>`<div class="item"><b>${esc(x.qual)} — ${esc(x.turma)} — ${esc(x.data)}</b><p>${esc(x.obs)}</p></div>`).join('')||'';
  if(D.cal) D.cal.forEach((v,i)=>{let el=document.getElementById('cal'+i);if(el&&v)el.value=v;});
