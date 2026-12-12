@@ -165,7 +165,7 @@ function render(){
   document.getElementById("resumo").textContent=alunos.length+" alunos • "+totP+" presenças • "+totF+" faltas • "+totAlerta+" aluno(s) com 4+ faltas em alguma semana";
 }
 function mudarMes(n){const inp=document.getElementById("mesRef");if(!inp.value)return;const [a,m]=inp.value.split("-").map(Number);const d=new Date(a,m-1+n,1);inp.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");render();}
-function voltar(){window.location.href="Chamada_diaria.html";}
+function voltar(){window.location.href="Chamada diaria.html";}
 function exportar(){
   if(typeof XLSX==="undefined"){alert("Biblioteca Excel não carregada.");return;}
   const mes=document.getElementById("mesRef").value, turma=document.getElementById("turmaSel").value;
