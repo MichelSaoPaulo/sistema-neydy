@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acompanhamento Mensal — E.E. Neydy de Campos Melges</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<style>
+:root{--bg:#eef2f9;--card:#fff;--ink:#101c33;--muted:#5b6b85;--blue:#1a4fa0;--blue2:#2f6fd0;--green:#067647;--red:#b42318;--gold:#e8a91c;--line:#dde4ef;--radius:18px;--shadow:0 10px 30px rgba(16,28,51,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:linear-gradient(180deg,#dbe7fa 0%,#eef2f9 320px,#eef2f9 100%);color:var(--ink);min-height:100vh}
+.topbar{background:linear-gradient(120deg,#0f2f5e,#1a4fa0 55%,#2f6fd0);color:#fff;box-shadow:0 8px 28px rgba(15,47,94,.35)}
+.topbar-inner{max-width:1280px;margin:auto;padding:22px 24px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.crest{width:64px;height:64px;flex:0 0 64px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:32px}
+.topbar h1{margin:0;font-size:26px}.topbar .school{margin:0 0 3px;font-size:13px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:#ffd97a}
+.topbar .sub{margin:6px 0 0;font-size:14px;color:#dbe7ff}
+.wrap{max-width:1280px;margin:auto;padding:22px 24px 40px}
+.card{background:var(--card);border:1px solid #e2e9f4;border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;min-height:42px;box-shadow:0 6px 16px rgba(26,79,160,.25)}
+.btn:hover{filter:brightness(1.07)}.btn.green{background:linear-gradient(135deg,#046c43,#0a8a5c)}.btn.gray{background:linear-gradient(135deg,#3d4a63,#5b6b85)}.btn.small{padding:8px 14px;min-height:36px;font-size:13px}
+input,select{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcfe;width:100%;font:inherit;color:var(--ink)}
+label{display:block;font-size:12px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:#33415e;margin-bottom:6px}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:760px){.g3{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.pill{border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px}.pill.g{background:#e6f6ec;color:#067647}.pill.r{background:#fdecea;color:#b42318}.pill.b{background:#eaf1fd;color:#1a4fa0}.pill.y{background:#fff3cd;color:#7a5a00}
+.legenda{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.table-wrap{overflow:auto;border:1px solid #dce5f2;border-radius:14px;margin-top:14px;max-height:70vh}
+table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:13px}
+th,td{border-bottom:1px solid #edf1f8;border-right:1px solid #edf1f8;padding:8px 6px;text-align:center;white-space:nowrap}
+th{position:sticky;top:0;background:#173d75;color:#fff;z-index:2;font-size:12px}
+th.sticky-col,td.sticky-col{position:sticky;left:0;z-index:3;text-align:left;min-width:230px;max-width:280px;white-space:normal}
+th.sticky-col{background:#173d75}td.sticky-col{background:#fff;font-weight:700}
+td.sticky-col.alerta{background:#fff3cd}
+td.P{background:#d1f4dc;color:#067647;font-weight:800}
+td.F{background:#fde0dd;color:#b42318;font-weight:800}
+td.ALERTA{background:#ffe082;color:#7a5a00;font-weight:800}
+td.vazio{background:#f6f8fc;color:#aab4c7}
+td.total{font-weight:800}
+td.total.alerta{background:#fff3cd;color:#7a5a00}
+.semana-sep{border-right:3px solid #1a4fa0 !important}
+.muted{color:var(--muted);font-size:13px}
+.mes-titulo{margin:0;font-size:20px}
+@media print{body{background:#fff}.topbar,.no-print{display:none!important}.wrap{max-width:none;padding:0}.card{box-shadow:none;border:0;padding:0}.table-wrap{max-height:none;overflow:visible}}
+</style></head>
+<body>
+<header class="topbar"><div class="topbar-inner"><div class="crest">📊</div><div><p class="school">E.E. Prof. Neydy de Campos Melges</p><h1>Acompanhamento Mensal</h1><p class="sub">Alunos nas linhas • Dias nas colunas • Uma lista por mês e por turma</p></div></div></header>
+<main class="wrap">
+<div class="card">
+<div class="grid g3">
+<div><label>Mês de referência</label><input type="month" id="mesRef"></div>
+<div><label>Turma</label><select id="turmaSel"></select></div>
+<div><label>Buscar aluno</label><input id="busca" placeholder="Digite o nome do aluno..." oninput="render()"></div>
+</div>
+<div class="toolbar no-print">
+<button class="btn" onclick="mudarMes(-1)">◀ Mês anterior</button>
+<button class="btn" onclick="mudarMes(1)">Próximo mês ▶</button>
+<button class="btn green" onclick="exportar()">📥 Exportar Excel</button>
+<button class="btn gray" onclick="window.print()">🖨️ Imprimir</button>
+<button class="btn green" onclick="atualizarDoForms()">🔄 Atualizar do Forms</button><button class="btn gray" onclick="voltar()">⬅ Voltar para a Chamada</button>
+</div>
+<div class="legenda">
+<span class="pill g">🟢 Verde = Presente (P)</span><span class="pill r">🔴 Vermelho = Falta (F)</span><span class="pill y">🟡 Amarelo = 4 ou mais faltas na mesma semana (seg a dom)</span><span class="pill b" id="resumo">—</span>
+</div>
+<p class="muted" id="aviso">Lendo direto da planilha de respostas do Forms. <span id="logForms"></span></p>
+<p class="muted"><b>Regra do amarelo:</b> a semana é de segunda a domingo. Se o aluno tiver 4 ou mais faltas dentro de uma mesma semana, todas as faltas daquela semana ficam amarelas e o nome dele fica amarelo. É “mais de 3 faltas na semana”.</p>
+</div>
+<input type="hidden" id="sheetFormsUrl" value="https://docs.google.com/spreadsheets/d/e/2PACX-1vQAR79mvMxywTCgRUIVPJeh9Wrn350dOAXP1_B4TXTnPqU0jKoKEOfjwzDT7CLijMsSBQtCvX9DK8nF/pub?output=csv">
+<div class="card">
+<h2 class="mes-titulo" id="titulo">—</h2>
+<p class="muted" id="subtitulo" style="margin:6px 0 0"></p>
+<div class="table-wrap" id="tabelaWrap"></div>
+<p class="muted" id="vazio" style="display:none">Nenhuma chamada registrada para esta turma neste mês.</p>
+</div>
+</main>
+<script>
+const TURMAS=["1ºA","1ºB","1ºC","1ºD","1ºE","1ºF","2ºA","2ºB","2ºC","2ºD","2ºE","2ºF","3ºA","3ºB","3ºC","3ºD","1 Termo A","1 Termo B","1 Termo C","1 Termo D","2 Termo A","2 Termo B","2 Termo C","2 Termo D","3 Termo A","3 Termo B","3 Termo C","3 Termo D"];
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DIAS=["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function getListas(){if(DADOS_FORMS&&DADOS_FORMS.listas)return DADOS_FORMS.listas;try{return JSON.parse(localStorage.getItem("chamada_listas")||"{}")||{}}catch(e){return{}}}
+function getChamadas(){if(DADOS_FORMS&&DADOS_FORMS.registros)return DADOS_FORMS.registros;try{return JSON.parse(localStorage.getItem("chamada_registros")||"{}")||{}}catch(e){return{}}}
+const SHEET_FORMS_PADRAO="https://docs.google.com/spreadsheets/d/e/2PACX-1vQAR79mvMxywTCgRUIVPJeh9Wrn350dOAXP1_B4TXTnPqU0jKoKEOfjwzDT7CLijMsSBQtCvX9DK8nF/pub?output=csv";
+const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbylDY7uoZPcG65ivbDAZVu9VDvU-f-n_UBwR0RaY19JIs_3SxKeuailvxJ9F_jpG1QHYQ/exec"; // cole aqui o link do Apps Script /exec quando criar (ver passo a passo)
+let DADOS_FORMS=null;
+function normalizarLinkForms(url){ url=(url||"").trim(); if(!url) return SHEET_FORMS_PADRAO; if(url.includes("/d/e/")&&url.includes("/pub")) return url; if(url.includes("/pubhtml")) return url.replace("/pubhtml","/pub?output=csv"); return url; }
+function normalizarTurma(x){ let s=String(x||"").trim().toUpperCase().replace(/\s+/g," ").replace("°","º").replace("º ","º"); let m=s.match(/^([123])\s*[- ]?\s*ANO\s*([A-F])$/); if(m) return m[1]+"º"+m[2]; m=s.match(/^([123])\s*[- ]?\s*([A-F])$/); if(m) return m[1]+"º"+m[2]; m=s.match(/^([123])\s*TERMO\s*([A-D])$/); if(m) return m[1]+" Termo "+m[2]; if(TURMAS.includes(s)) return s; return String(x||"").trim(); }
+function parseCSV(txt){ const linhas=txt.split(/\r?\n/).filter(l=>l.trim()!==""); const sepTeste=linhas.slice(0,10).join("\n"); const sep=(sepTeste.split(";").length>=sepTeste.split(",").length)?";":","; return linhas.map(l=>{const out=[];let cur="",q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){out.push(cur);cur="";}else cur+=ch;}out.push(cur);return out.map(c=>c.replace(/^"|"$/g,"").trim());}); }
+function aplicarDadosForms(head, rows){
+  const h=head.map(x=>String(x||"").toLowerCase().trim());
+  let iData=h.findIndex(x=>x==="data"); if(iData<0) iData=h.findIndex(x=>x.includes("data")&&!x.includes("carimbo"));
+  const iTurma=h.findIndex(x=>x.includes("turma")), iAluno=h.findIndex(x=>x.includes("aluno")), iPres=h.findIndex(x=>x.includes("presen"));
+  if(!head.length||!rows.length) throw new Error("Apps Script devolveu planilha vazia (0 linhas). Confira se o Apps Script está na planilha de RESPOSTAS do Forms."); if(iData<0||iTurma<0||iAluno<0||iPres<0) throw new Error("Não achei as colunas Data / Turma / Aluno / Presença. Cabeçalho recebido: "+head.join(" | "));
+  const listas={}, registros={};
+  rows.forEach(r=>{ const dataRaw=String(r[iData]??"").trim(), turma=normalizarTurma(r[iTurma]), aluno=String(r[iAluno]??"").trim().toUpperCase(), pres=String(r[iPres]??"").trim().toLowerCase(); if(!dataRaw||!turma||!aluno) return; let iso=""; const m1=dataRaw.match(/^(\d{2})\/(\d{2})\/(\d{4})/); const m2=dataRaw.match(/^(\d{4})-(\d{2})-(\d{2})/); const m3=dataRaw.match(/Date\((\d+),(\d+),(\d+)/); if(m1) iso=m1[3]+"-"+m1[2]+"-"+m1[1]; else if(m2) iso=m2[0]; else if(m3) iso=m3[1]+"-"+String(Number(m3[2])+1).padStart(2,"0")+"-"+String(m3[3]).padStart(2,"0"); else return; if(!listas[turma]) listas[turma]=[]; if(!listas[turma].includes(aluno)) listas[turma].push(aluno); const k=iso+"|"+turma; if(!registros[k]) registros[k]={}; registros[k][aluno]=pres.includes("falta")?"F":"P"; });
+  DADOS_FORMS={listas,registros};
+  const todasDatas=Object.keys(registros).map(k=>k.split("|")[0]).sort();
+  document.getElementById("logForms").textContent="✅ Atualizado do Forms! "+rows.length+" respostas lidas • "+Object.keys(registros).length+" chamada(s) • Turmas: "+Object.keys(listas).sort().join(", ")+" • Período: "+(todasDatas[0]||"-")+" até "+(todasDatas[todasDatas.length-1]||"-");
+  render();
+}
+function carregarViaAppsScript(){
+  const log=document.getElementById("logForms"); log.textContent="⏳ Lendo pelo Apps Script...";
+  let respondeu=false;
+  window.__appsCB=function(d){ respondeu=true; try{ aplicarDadosForms(d.head||[], d.rows||[]); }catch(e){ log.textContent="❌ Apps Script respondeu, mas não entendi os dados: "+e.message; } };
+  const s=document.createElement("script"); s.src=APPS_SCRIPT_URL+(APPS_SCRIPT_URL.includes("?")?"&":"?")+"callback=__appsCB&_="+Date.now(); s.onerror=function(){ log.textContent="❌ Não consegui abrir o Apps Script. Confira: Implantar → Nova implantação → Quem tem acesso: Qualquer pessoa."; }; document.head.appendChild(s);
+  setTimeout(()=>{ if(!respondeu) log.textContent="❌ Apps Script não respondeu em 10s. Quase sempre é implantação velha: no Apps Script clique em Implantar → Gerenciar implantações → ✏️ → Nova versão → Implantar, e abra de novo."; },10000);
+}
+function mudarMes(n){const inp=document.getElementById("mesRef");if(!inp.value)return;const [a,m]=inp.value.split("-").map(Number);const d=new Date(a,m-1+n,1);inp.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");render();}
+function voltar(){window.location.href="Chamada_diaria.html";}
+function exportar(){
+  if(typeof XLSX==="undefined"){alert("Biblioteca Excel não carregada.");return;}
+  const mes=document.getElementById("mesRef").value, turma=document.getElementById("turmaSel").value;
+  const listas=getListas(), chamadas=getChamadas();
+  let alunos=(listas[turma]||[]).slice().sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  const dias=Object.keys(chamadas).filter(k=>{const [data,t]=k.split("|");return t===turma&&data.startsWith(mes);}).map(k=>k.split("|")[0]).sort();
+  const header=["Aluno",...dias.map(d=>d.split("-").reverse().join("/")), "Total faltas","Total presenças","Alerta (4+ faltas na semana?)"];
+  const rows=[header];
+  alunos.forEach(al=>{
+    let f=0,p=0;const porSemana={};dias.forEach(d=>{if((chamadas[d+"|"+turma]||{})[al]==="F"){const s=semanaKey(d);porSemana[s]=(porSemana[s]||0)+1;}});
+    const alerta=Object.values(porSemana).some(v=>v>3)?"SIM — 4+ faltas em alguma semana":"";
+    const linha=[al];
+    dias.forEach(d=>{const v=(chamadas[d+"|"+turma]||{})[al];if(v==="P"){p++;linha.push("P");}else if(v==="F"){f++;linha.push(semanaKey(d)&&porSemana[semanaKey(d)]>3?"F — ALERTA":"F");}else linha.push("—");});
+    linha.push(f,p,alerta);rows.push(linha);
+  });
+  const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Acompanhamento");XLSX.writeFile(wb,"Acompanhamento_"+turma.replace(/[^A-Za-z0-9]/g,"_")+"_"+mes+".xlsx");
+}
+// Init
+(function(){
+  const sel=document.getElementById("turmaSel");sel.innerHTML=TURMAS.map(t=>"<option value='"+esc(t)+"'>"+esc(t)+"</option>").join("");
+  const hoje=new Date();const mesAtual=hoje.getFullYear()+"-"+String(hoje.getMonth()+1).padStart(2,"0");
+  const inp=document.getElementById("mesRef");inp.value=mesAtual;
+  const params=new URLSearchParams(location.search);if(params.get("turma")&&TURMAS.includes(params.get("turma")))sel.value=params.get("turma");if(params.get("mes"))inp.value=params.get("mes");
+  sel.addEventListener("change",render);inp.addEventListener("change",render);
+  atualizarDoForms();
+  render();
+})();
+</script></body></html>
