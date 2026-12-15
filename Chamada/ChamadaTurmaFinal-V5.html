@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📚 Chamada Escolar — 1A a 3F Noite • V5</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial;background:#fff7e6;color:#17212b}
+header{background:linear-gradient(135deg,#1a73e8 0%,#7b2ff7 55%,#ff6b35 100%);color:#fff;padding:22px 20px 18px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+header h1{margin:0;font-size:26px;line-height:1.15}header h1 span{display:block;font-size:15px;font-weight:400;opacity:.95;margin-top:4px}
+main{max-width:940px;margin:0 auto;padding:16px}
+.banner{background:#fff;border:2px dashed #ffb300;border-radius:14px;padding:14px 16px;margin-top:14px;color:#17212b}
+.banner b{color:#1a73e8}.banner p{margin:6px 0 0;font-size:14px;line-height:1.6;color:#344054}
+.card{background:#fff;border:1px solid #ffe0a3;border-left:6px solid #ffb300;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card h2{margin:0 0 6px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{font-size:13px;color:#667085;font-weight:700}
+select,input[type=date],input[type=text],textarea{padding:11px 12px;border:2px solid #d0d5dd;border-radius:10px;font-size:15px;background:#fffdf7;width:100%}
+select{flex:1;min-width:180px}input[type=date]{flex:1;min-width:150px}textarea{min-height:70px;resize:vertical}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;font-size:14px}
+.btn-dark{background:#17212b;color:#fff}.btn-light{background:#eef2f5;color:#17212b}.btn-green{background:#12a150;color:#fff}.btn-orange{background:#ff6b35;color:#fff}.btn-purple{background:#7b2ff7;color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:#667085;line-height:1.55}.ok{color:#12a150;font-weight:700}.warn{color:#b54708;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{border:2px solid #d0d5dd;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.chip small{display:block;font-weight:400;color:#667085;font-size:11px}.chip.on{background:#1a73e8;color:#fff;border-color:#1a73e8}.chip.on small{color:#d0d5dd}.chip.vazio{opacity:.45}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}.kpi{flex:1;min-width:100px;background:#fff7e6;border:2px solid #ffe0a3;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:22px;display:block}.kpi span{font-size:12px;color:#667085}
+.student{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #eef2f5}.num{width:34px;height:30px;border-radius:50%;background:#eef2f5;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.name{flex:1;font-size:15px;line-height:1.25;word-break:break-word}.marks{display:flex;gap:8px}
+.circle{width:44px;height:44px;border-radius:50%;border:2px solid #d0d5dd;background:#fff;font-weight:800;cursor:pointer;font-size:14px}
+.circle.on-p{background:#12a150;border-color:#12a150;color:#fff}.circle.on-f{background:#e5484d;border-color:#e5484d;color:#fff}.circle.on-j{background:#f5a623;border-color:#f5a623;color:#fff}
+details{font-size:13px;color:#344054}summary{cursor:pointer;font-weight:700}pre{white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:10px;font-size:12px;overflow:auto}
+.file{font-size:13px}.tag{display:inline-block;background:#eef2f5;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.oc-item{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:12px;border:1px solid #ffe0a3;border-radius:12px;margin-bottom:8px;background:#fffdf7}
+.field{flex:1;min-width:180px}
+.turma-card{background:#fffdf7;border:1px solid #ffe0a3;border-left:6px solid #7b2ff7;border-radius:14px;padding:14px;margin-bottom:12px}
+.turma-card h3{margin:0 0 4px;font-size:16px}
+.turma-card .sub{font-size:12px;color:#667085;margin-bottom:10px}
+.status-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.st-chip{border:2px solid #d0d5dd;background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.st-chip.on-novo{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.st-chip.on-andamento{background:#f5a623;border-color:#f5a623;color:#fff}
+.st-chip.on-finalizado{background:#12a150;border-color:#12a150;color:#fff}
+
+.turma-head{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.turma-head h3{margin:0}
+.seta{font-size:18px;flex-shrink:0}
+.hist-card{background:#fffdf7;border:1px solid #ffe0a3;border-left:6px solid #1a73e8;border-radius:14px;padding:14px;margin-bottom:12px}
+.hist-head{cursor:pointer}
+.hist-body{border-top:1px solid #ffe0a3;margin-top:10px;padding-top:10px}
+
+.sol-box{margin-top:10px;background:#f0f7ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px}
+.sol-box label{font-size:12px}
+.sol-box textarea{min-height:56px;margin-top:6px}
+.sol-salva{background:#e6f4ea;border:1px solid #a8dab5;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
+.st-badge{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;color:#fff}
+.st-badge.novo{background:#1a73e8}.st-badge.andamento{background:#f5a623}.st-badge.finalizado{background:#12a150}
+
+</style></head><body>
+<header><h1>📚 Chamada Escolar <span>🌙 Turmas 1A a 3F — Noite • Ensino Médio • V5</span></h1>
+<div class="banner">🎓 <b>A chamada é um documento oficial da escola.</b><p>Registrar corretamente — com <b>Data, Turma, Aluno, Presença e Contato</b> — protege o estudante, o professor e a escola. É a partir dela que a coordenação acompanha faltas, faz a <b>busca ativa</b>, justifica ausências, comprova frequência para conselho, histórico e benefícios, e cuida de quem mais precisa. <b>Um clique errado vira uma falta indevida — confira a lista antes de salvar. ✅</b></p></div>
+</header>
+<main>
+<div id="telaListas">
+<div class="card"><h2>📂 1. Subir as planilhas das turmas</h2>
+<p class="hint">Selecione de uma vez <b>1A_Noite.xlsx … 3F_Noite.xlsx</b>. Turma vem do <b>nome do arquivo</b>. Regra: só <b>Ativo</b>, duplicado vale o Ativo e conta 1 vez. <b>Contato</b> guardado junto e enviado ao Forms. Sem limite.</p>
+<input class="file" type="file" id="files" accept=".xlsx,.xls,.csv" multiple>
+<div id="relato" class="hint" style="margin-top:10px"></div>
+<details style="margin-top:10px"><summary>Ver o que foi lido em cada arquivo</summary><pre id="log">1A_Noite já vem carregado: 37 Ativos.</pre></details></div>
+<div class="card"><h2>🔍 2. Filtro — escolha a turma</h2><p class="hint">Ao trocar o filtro, a lista muda na hora.</p>
+<div class="row" style="margin-top:8px"><div style="flex:1"><label>Turma</label><br><select id="filtro"></select></div>
+<div style="flex:1"><label>Buscar</label><br><input type="text" id="busca" placeholder="Buscar nome..." oninput="renderLista()"></div></div>
+<div class="chips" id="chips"></div>
+<div class="row" style="margin-top:14px"><button class="btn btn-dark" id="btnChamada" onclick="abrirChamada()">▶ Fazer chamada desta turma</button><span class="tag" id="tagQtd"></span></div></div>
+<div class="card"><b id="tituloLista">📋 Lista — 1A_Noite</b><p class="hint">Somente Ativos. Nomes exatamente como estão na planilha, na mesma ordem.</p><div id="lista"></div>
+<p id="vazio" class="hint" style="display:none">Nenhuma lista carregada para esta turma ainda. Suba o arquivo dela acima.</p></div></div>
+<div id="telaChamada" style="display:none"><div class="card">
+<div class="row"><button class="btn btn-light" onclick="voltarListas()">← Voltar para as listas</button><span class="tag" id="tagChamada"></span></div>
+<h2 id="tituloChamada" style="margin:14px 0 4px">Chamada</h2><p class="hint" style="margin:0">Nomes iguais aos da lista. Marque P / F / J.</p>
+<div class="row" style="margin-top:12px"><div><label>📅 Data</label><br><input type="date" id="data"></div></div>
+<div class="row" style="margin-top:12px"><button class="btn btn-green" onclick="marcarTodos('P')">✅ Todos presentes</button><button class="btn btn-light" onclick="limpar()">🧹 Limpar marcações</button><button class="btn btn-purple" onclick="exportar()">📥 Exportar CSV</button></div>
+<div class="kpis" style="margin-top:14px"><div class="kpi"><b id="kTotal">0</b><span>👨‍🎓 Ativos</span></div><div class="kpi"><b id="kP">0</b><span>✅ Presentes</span></div><div class="kpi"><b id="kF">0</b><span>❌ Faltas</span></div><div class="kpi"><b id="kJ">0</b><span>📝 Justificadas</span></div><div class="kpi"><b id="kS">0</b><span>⚪ Sem marcação</span></div></div>
+</div>
+<div class="card"><div id="listaChamada"></div></div>
+<div class="card"><h2>🏁 Finalizar chamada</h2><p class="hint">Confira a lista acima e clique em Salvar. A chamada vai para o Google Forms <b>e</b> fica guardada aqui embaixo, na mesma tela.</p>
+<div class="row" style="margin-top:12px"><button class="btn btn-dark" id="btnSalvar" style="background:#1a73e8" onclick="salvarNoForms()">💾 Salvar chamada no Google Forms</button><span class="tag" id="tagForms">Forms conectado ✓</span></div>
+<div id="salvarStatus" class="hint" style="margin-top:10px"></div></div>
+<div class="card"><h2>🗂️ Chamadas salvas nesta tela</h2>
+<p class="hint">Cada chamada salva é um <b>card próprio</b>, da mais recente para a mais antiga. Clique no card para <b>abrir e ver as faltas</b>. Marque o status da chamada sem abrir o card: <b>Novo, Em andamento ou Finalizado</b>.</p>
+<div class="row" style="margin-top:8px"><button class="btn btn-light" onclick="limparHistorico()">🗑️ Limpar histórico</button><span class="tag" id="tagHistorico"></span></div>
+<div id="historico" style="margin-top:12px"></div><div id="detalheHistorico" style="margin-top:12px"></div></div>
+<div class="card"><h2>🙋 Solicitações dos alunos desta chamada</h2>
+<p class="hint">Na hora da chamada, pergunte se algum aluno tem alguma <b>solicitação para a gestão ou coordenação</b>. Registre aqui o pedido do aluno. Pode registrar <b>várias solicitações</b> para a mesma turma — uma por vez. Clique no <b>card da turma</b> → aparecem as opções <b>Novo, Em andamento e Finalizado</b> → clique em um status para <b>ver só as solicitações daquele status</b> na turma.</p>
+<div class="row" style="margin-top:10px;align-items:flex-end">
+<div class="field"><label>Aluno (da lista de chamada acima)</label><br><select id="ocAluno"></select></div>
+<div class="field"><label>Solicitação para</label><br><select id="ocTipo"><option value="">— Escolha —</option><option>Coordenação</option><option>Gestão</option></select></div>
+</div>
+<div style="margin-top:10px"><label>Observação — escreva o pedido do aluno</label><br><textarea id="ocObs" placeholder="Ex: Quer conversar sobre dificuldade em matemática..."></textarea></div>
+<div class="row" style="margin-top:12px"><button class="btn btn-orange" onclick="adicionarOcorrencia()">➕ Registrar solicitação</button><span class="tag" id="tagOcorrencias"></span></div>
+<div class="row" style="margin-top:10px"><button class="btn btn-dark" onclick="imprimirOcorrenciasPDF(false)">🖨️ Imprimir PDF — solicitações desta turma</button><button class="btn btn-dark" style="background:#7b2ff7" onclick="imprimirOcorrenciasPDF(true)">🖨️ Imprimir PDF — todas as turmas</button><span class="hint">Abre a folha pronta para imprimir / salvar como PDF.</span></div>
+<div id="ocStatus" class="hint" style="margin-top:8px"></div>
+<div id="listaOcorrencias" style="margin-top:12px"></div>
+<details style="margin-top:16px;background:#f0f7ff;border:1px solid #bcd8ff;border-radius:12px;padding:12px 14px">
+<summary>📜 Fundamentação — SEDUC / ações pedagógicas (por que registrar)</summary>
+<p style="line-height:1.6">Este registro não é só um controle interno. Ele serve como <b>documento comprobatório das ações pedagógicas</b> da escola e deve ser guardado no prontuário do aluno.</p>
+<ul style="line-height:1.6">
+<li><b>Resolução SEDUC nº 39, de 5-9-2023 — Busca Ativa:</b> estabelece prevenção à evasão e Busca Ativa na rede estadual. Acompanhamento diário da frequência, atualização cadastral bimestral, e a partir de <b>3 faltas não justificadas em dias letivos consecutivos</b> o aluno passa a ser considerado em risco de evasão, iniciando Busca Ativa: acompanhamento individualizado, contato com pais/responsáveis, convocação para reunião, notificação formal (no mínimo 2, com intervalo de 5 dias úteis), relatório pedagógico situacional e, se persistir, acionamento dos colegiados, CONVIVA e rede de proteção. Aos <b>10% de faltas não justificadas no bimestre</b>, após esgotadas as ações da escola, o caso vai ao Conselho Tutelar / Vara da Infância e Juventude, com ficha, relatório pedagógico, relatório de frequência, atas e notificações. Os documentos comprobatórios devem ficar no prontuário do aluno (art. 13).</li>
+<li><b>Resolução SEDUC nº 32, de 7-2-2025 — Diário de Classe:</b> institui o Diário de Classe como instrumento oficial de registro das atividades diárias, conteúdos, avaliações e <b>frequência</b>. O professor deve lançar diariamente a frequência, e a direção deve garantir que notas e frequência estejam digitadas corretamente e adotar providências quando o estudante apresentar baixa frequência, nos termos da LDB, da Lei 13.068/2008 e da Resolução SEDUC 39/2023.</li>
+<li><b>Resolução SEDUC nº 68, de 22-6-2026 — Indisciplina / convivência:</b> dispõe sobre diretrizes e procedimentos para o <b>tratamento pedagógico das situações de indisciplina escolar</b> e para adoção excepcional de afastamento preventivo temporário e transferência cautelar. Ou seja: indisciplina se trata pedagogicamente, com registro, escuta, encaminhamento e acompanhamento — não só com punição.</li>
+<li><b>Lei nº 13.068/2008:</b> obriga a escola pública a comunicar excesso de faltas. <b>LDB (Lei 9.394/1996) e ECA (Lei 8.069/1990):</b> garantem direito à educação, permanência e proteção — base de toda a Busca Ativa.</li>
+</ul>
+<p style="line-height:1.6"><b>Na prática:</b> registre a solicitação com data, série, nome, tipo e observação fiel ao pedido do aluno, sem juízo de valor. Isso permite comprovar o que a escola fez, atender o pedido, montar o relatório pedagógico e, se preciso, encaminhar à rede de proteção com documentos.</p>
+<p style="font-size:12px;color:#667085">Fontes: Resolução SEDUC 39/2023, Resolução SEDUC 32/2025, Resolução SEDUC 68/2026, Lei 13.068/2008. Confira sempre o texto vigente na Diretoria de Ensino.</p>
+</details>
+</div>
+</div>
+</main>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script>
+const TURMAS=[]; for(let a=1;a<=3;a++) for(const l of ['A','B','C','D','E','F']) TURMAS.push(a+l+'_Noite');
+const LISTAS={'1A_Noite':[{"nome": "ADRYAN HIAGO SILVA DE OLIVEIRA", "ativo": true, "contato": "11954661799"}, {"nome": "BRUNO NASCIMENTO DE SOUSA", "ativo": true, "contato": "11954661799"}, {"nome": "CAMILA NASCIMENTO DA CRUZ", "ativo": true, "contato": "17/03/2011"}, {"nome": "CAROLINE RIBEIRO DA SILVA", "ativo": true, "contato": "30/04/2010"}, {"nome": "DAVI DE CARVALHO DIAS", "ativo": true, "contato": "04/04/2010"}, {"nome": "EDUARDO ALVES DA SILVA", "ativo": true, "contato": "03/02/2011"}, {"nome": "EVERTON CRISBERG COSTA", "ativo": true, "contato": "30/01/2011"}, {"nome": "FENLEY PIERRE", "ativo": true, "contato": "30/11/2009"}, {"nome": "GEOVANA CARDOSO DA SILVA", "ativo": true, "contato": "01/09/2010"}, {"nome": "HENZO SANTOS DE SOUZA", "ativo": true, "contato": "21/10/2010"}, {"nome": "ISABELLY SOUZA DE MELO", "ativo": true, "contato": "09/08/2010"}, {"nome": "JAQUELINE DA SILVA CAMPOS", "ativo": true, "contato": "03/08/2010"}, {"nome": "KAMILY VICTORIA RODRIGUES CORREIA", "ativo": true, "contato": "04/04/2010"}, {"nome": "KENNYD BARRETO DA SILVA", "ativo": true, "contato": "25/07/2010"}, {"nome": "LETICIA LOPES PINHATI", "ativo": true, "contato": "03/04/2010"}, {"nome": "MARJORIE STEPHANNY AMARO DOS SANTOS", "ativo": true, "contato": "03/09/2010"}, {"nome": "MIRELLA LIMA DE BRITO", "ativo": true, "contato": "18/10/2010"}, {"nome": "PEDRO HENRIQUE RODRIGUES DA SILVA", "ativo": true, "contato": "25/05/2010"}, {"nome": "RENAN SILVA DOS SANTOS", "ativo": true, "contato": "08/03/2011"}, {"nome": "RICARDO HENRYQUE MARTINS OLIVEIRA", "ativo": true, "contato": "12/03/2011"}, {"nome": "RUAN VIEIRA ARAUJO", "ativo": true, "contato": "29/10/2009"}, {"nome": "SABRINA DE AZEVEDO EUGENIO", "ativo": true, "contato": "30/06/2010"}, {"nome": "WESLEY DE SOUZA SANTOS", "ativo": true, "contato": "02/10/2010"}, {"nome": "YAGO BARRETO SANTOS", "ativo": true, "contato": "04/02/2009"}, {"nome": "YASMIN TEIXEIRA DE SOUZA", "ativo": true, "contato": "15/09/2009"}, {"nome": "SAMUEL ANDERSON DE SOUZA COELHO LIMA", "ativo": true, "contato": "31/10/2010"}, {"nome": "PETERSON ROBERTO OLIVEIRA RODRIGUES", "ativo": true, "contato": "09/07/2009"}, {"nome": "MIGUEL OLIVEIRA DA COSTA", "ativo": true, "contato": "05/08/2010"}, {"nome": "DANIEL PEREIRA GOMES", "ativo": true, "contato": "23/07/2010"}, {"nome": "DANIEL HENRIQUE DE JESUS FARIAS", "ativo": true, "contato": "06/12/2009"}, {"nome": "MIGUEL JOSE ROCHA NUNES SILVA", "ativo": true, "contato": "28/06/2010"}, {"nome": "LEONARDO BITENCOURT DOS SANTOS", "ativo": true, "contato": "31/05/2010"}, {"nome": "EDILSON JUNIO DA SILVA SIMOES", "ativo": true, "contato": "23/12/2008"}, {"nome": "GUSTAVO DOS SANTOS CRAVEIRO", "ativo": true, "contato": "08/02/2011"}, {"nome": "ISABELA PEREIRA DE OLIVEIRA", "ativo": true, "contato": "27/10/2010"}, {"nome": "MURILO HÉBER COSTA BONFIM", "ativo": true, "contato": "14/02/2009"}, {"nome": "LUAN PABLO TAVARES BAEZA", "ativo": true, "contato": "06/02/2011"}]};
+const RELATOS={'1A_Noite':'1A_Noite: 37 Ativos, com Contato.'};
+let turmaAtual='1A_Noite', marcas={}, listaChamadaAtual=[];
+const $=id=>document.getElementById(id);
+const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+$('data').value=hojeISO();
+function norm(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function fmtContato(v){if(v==null||String(v).trim()==='')return ''; if(v instanceof Date) return String(v.getDate()).padStart(2,'0')+'/'+String(v.getMonth()+1).padStart(2,'0')+'/'+v.getFullYear(); return String(v).trim();}
+function fmtDataBR(iso){if(!iso)return ''; const p=iso.split('-'); if(p.length!==3) return iso; return p[2]+'/'+p[1]+'/'+p[0];}
+function presencaTexto(letra,formato){if(!letra)return ''; if(formato==='letra')return letra; return letra==='P'?'Presente':letra==='F'?'Falta':'Justificada';}
+function turmaParaForms(t){return String(t||'').replace('_Noite','');}
+function serieDeTurma(t){const m=String(t||'').match(/^([123])/); return m?m[1]+'ª série':'';}
+function aplicarRegras(matriz){let hi=-1,colNome=-1,colSit=-1,colContato=-1;
+for(let i=0;i<matriz.length;i++){const row=matriz[i].map(c=>String(c??'')); const idx=row.findIndex(c=>norm(c).includes('nome do aluno')); if(idx>=0){hi=i;colNome=idx;colSit=row.findIndex(c=>norm(c).includes('situacao'));colContato=row.findIndex(c=>norm(c).includes('contato'));break;}}
+if(hi<0) throw new Error('Não achei a coluna Nome do Aluno.'); if(colSit<0) throw new Error('Não achei a coluna Situação.');
+const por={},ordem=[]; let total=0;
+for(let i=hi+1;i<matriz.length;i++){const nome=String(matriz[i][colNome]??'').trim(); if(!nome)continue; total++; const sit=String(matriz[i][colSit]??'').trim(); const ativo=norm(sit)==='ativo'; const contato=colContato>=0?fmtContato(matriz[i][colContato]):''; const k=norm(nome); if(!(k in por)){por[k]={nome:nome,contato:contato,ativo:ativo};ordem.push(k);} else if(ativo&&!por[k].ativo){por[k]={nome:nome,contato:contato,ativo:true};}}
+return {ativos:ordem.filter(k=>por[k].ativo).map(k=>({nome:por[k].nome,contato:por[k].contato})),total:total};}
+function turmaDoArquivo(n){const m=n.match(/([123][A-F])\s*_?\s*Noite/i); return m?m[1].toUpperCase()+'_Noite':null;}
+$('files').addEventListener('change',async e=>{const files=[...e.target.files]; if(!files.length)return; const linhas=[];
+for(const f of files){try{let matriz; if(/\.csv$/i.test(f.name)){const txt=await f.text(); const sep=txt.includes(';')?';':','; matriz=txt.split(/\r?\n/).map(l=>l.split(sep));} else {const buf=await f.arrayBuffer(); const wb=XLSX.read(buf,{type:'array',cellDates:true}); let ws=null; for(const n of wb.SheetNames){const m=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}); if(m.length>1){ws=m;break;}} matriz=ws||[];}
+const r=aplicarRegras(matriz); const turma=turmaDoArquivo(f.name)||f.name.replace(/\.(xlsx|xls|csv)$/i,''); LISTAS[turma]=r.ativos; RELATOS[turma]='Arquivo '+f.name+': '+r.total+' nomes, '+r.ativos.length+' Ativos.'; linhas.push('<span class="ok">✔ '+turma+': '+r.ativos.length+' Ativos</span>'); if(!TURMAS.includes(turma))TURMAS.push(turma); turmaAtual=turma;
+}catch(err){linhas.push('<span class="warn">✖ '+f.name+': '+err.message+'</span>');}}
+$('relato').innerHTML=linhas.join('<br>'); $('log').textContent=Object.values(RELATOS).join('\n'); montarFiltro(); renderLista();});
+function montarFiltro(){const s=$('filtro'); s.innerHTML=''; TURMAS.forEach(t=>{const o=document.createElement('option'); o.value=t; const q=(LISTAS[t]||[]).length; o.textContent=t+(q?' — '+q+' Ativos':' — sem lista'); s.appendChild(o);}); s.value=turmaAtual; const chips=$('chips'); chips.innerHTML=''; TURMAS.forEach(t=>{const q=(LISTAS[t]||[]).length; const b=document.createElement('button'); b.className='chip'+(t===turmaAtual?' on':'')+(q?'':' vazio'); b.innerHTML=t+'<small>'+(q?q+' Ativos':'sem lista')+'</small>'; b.onclick=()=>{turmaAtual=t; montarFiltro(); renderLista();}; chips.appendChild(b);}); $('btnChamada').disabled=!LISTAS[turmaAtual];}
+$('filtro').addEventListener('change',e=>{turmaAtual=e.target.value; montarFiltro(); renderLista();});
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderLista(){const lista=LISTAS[turmaAtual]||[]; const busca=($('busca').value||'').toLowerCase(); $('tituloLista').textContent='Lista — '+turmaAtual+' ('+lista.length+' Ativos)'; $('tagQtd').textContent=lista.length?lista.length+' Ativos':'Sem lista carregada'; const vis=lista.map((a,i)=>({...a,i:i})).filter(a=>a.nome.toLowerCase().includes(busca)); $('lista').innerHTML=vis.map(a=>'<div class="student"><div class="num">'+(a.i+1)+'</div><div class="name">'+esc(a.nome)+'</div></div>').join(''); $('vazio').style.display=(LISTAS[turmaAtual]||[]).length?'none':'block';}
+function abrirChamada(){listaChamadaAtual=LISTAS[turmaAtual]||[]; if(!listaChamadaAtual.length){alert('Suba primeiro a planilha da turma '+turmaAtual+'.'); return;} marcas={}; $('telaListas').style.display='none'; $('telaChamada').style.display='block'; $('tituloChamada').textContent='Chamada — '+turmaAtual; $('tagChamada').textContent=listaChamadaAtual.length+' Ativos — iguais aos da lista'; renderChamada(); renderHistorico(); preencherSelectOcorrencia(); renderOcorrencias(); window.scrollTo(0,0);}
+function voltarListas(){$('telaChamada').style.display='none'; $('telaListas').style.display='block'; renderLista();}
+function marcar(i,t){marcas[i]=(marcas[i]===t?null:t); renderChamada();}
+function marcarTodos(t){listaChamadaAtual.forEach((_,i)=>marcas[i]=t); renderChamada();}
+function limpar(){marcas={}; renderChamada();}
+function renderChamada(){$('listaChamada').innerHTML=listaChamadaAtual.map((a,i)=>{const m=marcas[i]||''; return '<div class="student"><div class="num">'+(i+1)+'</div><div class="name">'+esc(a.nome)+'</div><div class="marks"><button class="circle '+(m==='P'?'on-p':'')+'" onclick="marcar('+i+',\'P\')">P</button><button class="circle '+(m==='F'?'on-f':'')+'" onclick="marcar('+i+',\'F\')">F</button><button class="circle '+(m==='J'?'on-j':'')+'" onclick="marcar('+i+',\'J\')">J</button></div></div>';}).join(''); const vals=Object.values(marcas); $('kTotal').textContent=listaChamadaAtual.length; $('kP').textContent=vals.filter(v=>v==='P').length; $('kF').textContent=vals.filter(v=>v==='F').length; $('kJ').textContent=vals.filter(v=>v==='J').length; $('kS').textContent=listaChamadaAtual.length-vals.filter(Boolean).length;}
+function exportar(){const data=$('data').value||hojeISO(); const linhas=[['Data','Turma','Aluno','Presença','Contato']]; listaChamadaAtual.forEach((a,i)=>linhas.push([fmtDataBR(data),turmaParaForms(turmaAtual),a.nome,presencaTexto(marcas[i]||'','palavra'),a.contato||''])); const csv=linhas.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n'); const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='chamada_'+turmaAtual+'_'+data+'.csv'; a.click();}
+const CFG_PADRAO={url:'https://docs.google.com/forms/d/e/1FAIpQLSfopPxbKsb-bPDF1loqUb_DvegeTGfd2VS-M3JPJd5ORI4QDw/viewform',entryData:'entry.2075778294',entryTurma:'entry.1082849277',entryNome:'entry.2134964353',entryContato:'entry.1044861738',entryMarca:'entry.2081078285',formatoPresenca:'palavra'};
+function getCfg(){return {...CFG_PADRAO};}
+function atualizarTagForms(){const c=getCfg(); const ok=!!(c.url&&c.entryData&&c.entryTurma&&c.entryNome&&c.entryMarca&&c.entryContato); $('tagForms').textContent=ok?'Forms conectado ✓':'Forms não conectado';}
+function formActionUrl(u){return u.replace(/\/viewform.*$/,'/formResponse');}
+function enviarUmAlunoForms(cfg,dataISO,turma,aluno,presenca,contato){return new Promise((resolve)=>{const iframe=document.createElement('iframe'); iframe.name='forms_iframe_'+Date.now()+'_'+Math.floor(Math.random()*1000000); iframe.style.display='none'; document.body.appendChild(iframe); const form=document.createElement('form'); form.method='POST'; form.action=formActionUrl(cfg.url); form.target=iframe.name; const campos=[[cfg.entryData,fmtDataBR(dataISO)],[cfg.entryTurma,turma],[cfg.entryNome,aluno],[cfg.entryMarca,presenca],[cfg.entryContato,contato||'']]; campos.forEach(pair=>{const inp=document.createElement('input'); inp.type='hidden'; inp.name=pair[0]; inp.value=pair[1]; form.appendChild(inp);}); document.body.appendChild(form); form.submit(); setTimeout(()=>{form.remove(); iframe.remove(); resolve(true);},900);});}
+async function salvarNoForms(){const cfg=getCfg(); const lista=listaChamadaAtual||[]; if(!lista.length){$('salvarStatus').textContent='Nenhuma lista carregada.'; return;} const semMarca=lista.filter((_,i)=>!marcas[i]).length; if(semMarca>0&&!confirm('Tem '+semMarca+' aluno(s) sem marcação. Salvar assim mesmo?')) return; const data=$('data').value||hojeISO(); const btn=$('btnSalvar'); btn.disabled=true; btn.textContent='⏳ Salvando...'; let ok=0; for(let i=0;i<lista.length;i++){const a=lista[i]; const pres=presencaTexto(marcas[i]||'',cfg.formatoPresenca||'palavra'); const turmaF=turmaParaForms(turmaAtual); try{await enviarUmAlunoForms(cfg,data,turmaF,a.nome,pres,a.contato); ok++;}catch(e){} $('salvarStatus').innerHTML='Salvando... <b>'+ok+'/'+lista.length+'</b> — '+esc(a.nome)+' ('+(pres||'sem marca')+')'; await new Promise(r=>setTimeout(r,150));} salvarHistoricoLocal(data,turmaAtual,lista,marcas); renderHistorico(); preencherSelectOcorrencia(); renderOcorrencias(); btn.disabled=false; btn.textContent='💾 Salvar chamada no Google Forms'; $('salvarStatus').innerHTML='<span class="ok">✔ Chamada salva: '+ok+'/'+lista.length+' alunos enviados.</span> Confira na planilha <b>Lista de chamada → aba Form_Responses</b> e aqui embaixo, em <b>Chamadas salvas nesta tela</b>.'; const hEl=document.getElementById('historico'); if(hEl) hEl.scrollIntoView({behavior:'smooth'});}
+
+var ocFiltro={};
+function selecionarStatusOc(k,s){ocFiltro[k]=s; ocAbertas.add(k); renderOcorrencias();}
+var ocAbertas=new Set(); var histAbertos=new Set();
+function toggleOcCard(k){if(ocAbertas.has(k))ocAbertas.delete(k);else ocAbertas.add(k); renderOcorrencias();}
+function toggleHistCard(idx){if(histAbertos.has(idx))histAbertos.delete(idx);else histAbertos.add(idx); renderHistorico();}
+const STATUS_OPCOES=['Novo','Em andamento','Finalizado'];
+function statusDe(item){return item&&item.status?item.status:'Novo';}
+function classeStatus(s){return s==='Finalizado'?'finalizado':(s==='Em andamento'?'andamento':'novo');}
+function statusChips(kind,idx,atual){return '<div class="status-row">'+STATUS_OPCOES.map(s=>'<button class="st-chip'+(s===atual?' on-'+classeStatus(s):'')+'" onclick="event.stopPropagation();mudarStatus'+kind+'('+idx+',\''+s+'\')">'+(s===atual?'● ':'○ ')+s+'</button>').join('')+'</div>';}
+function salvarSolucao(idx){const el=document.getElementById('sol-'+idx); if(!el) return; const l=getOcorrencias(); if(!l[idx])return; l[idx].solucao=el.value.trim(); setOcorrencias(l); renderOcorrencias();}
+function mudarStatusOcorrencia(idx,s){const l=getOcorrencias(); if(!l[idx])return; l[idx].status=s; setOcorrencias(l); renderOcorrencias();}
+function mudarStatusHistorico(idx,s){const h=getHistorico(); if(!h[idx])return; h[idx].status=s; setHistorico(h); renderHistorico();}
+const HIST_KEY='chamada_turmas_historico_v1';
+function getHistorico(){try{return JSON.parse(localStorage.getItem(HIST_KEY)||'[]');}catch(e){return [];}}
+function setHistorico(list){localStorage.setItem(HIST_KEY,JSON.stringify(list));}
+function salvarHistoricoLocal(dataISO,turma,lista,marcasMap){const alunos=lista.map((a,i)=>({nome:a.nome,contato:a.contato||'',marca:marcasMap[i]||''}));
+const p=alunos.filter(a=>a.marca==='P').length; const f=alunos.filter(a=>a.marca==='F').length; const j=alunos.filter(a=>a.marca==='J').length;
+const reg={}; reg.id=Date.now(); reg.data=dataISO; reg.dataBR=fmtDataBR(dataISO); reg.turma=turma; reg.turmaCurta=turmaParaForms(turma); reg.total=alunos.length; reg.p=p; reg.f=f; reg.j=j; reg.sem=alunos.length-p-f-j; reg.faltas=alunos.filter(a=>a.marca==='F').map(a=>a.nome); reg.justificadas=alunos.filter(a=>a.marca==='J').map(a=>a.nome); reg.alunos=alunos; reg.status='Novo';
+const hist=getHistorico(); hist.push(reg); setHistorico(hist); histAbertos.add(hist.length-1); return reg;}
+function renderHistorico(){const el=$('historico'); if(!el) return; const hist=getHistorico(); $('tagHistorico').textContent=hist.length?hist.length+' chamada(s) salva(s)':'Nenhuma chamada salva ainda'; if($('detalheHistorico')) $('detalheHistorico').innerHTML=''; if(!hist.length){el.innerHTML='<p class="hint">Nenhuma chamada salva ainda. Faça uma chamada e clique em Salvar no final — ela vai aparecer aqui embaixo como um card próprio.</p>'; return;}
+ // mais recente primeiro, mas o índice original é preservado para excluir / abrir / status
+ const ordem=hist.map((r,idx)=>idx).reverse();
+ el.innerHTML=ordem.map(idx=>{const r=hist[idx]; const aberto=histAbertos.has(idx);
+  const faltas=r.faltas&&r.faltas.length?r.faltas.map(n=>'<div>• '+esc(n)+'</div>').join(''):'<span style="color:#667085">Nenhuma falta</span>';
+  const just=r.justificadas&&r.justificadas.length?r.justificadas.map(n=>'<div>• '+esc(n)+'</div>').join(''):'<span style="color:#667085">Nenhuma justificada</span>';
+  return '<div class="hist-card"><div class="hist-head" onclick="toggleHistCard('+idx+')"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><b>'+esc(r.dataBR)+' — Turma '+esc(r.turmaCurta)+'</b><br><span style="font-size:12px;color:#667085">'+r.total+' alunos • '+r.p+' presentes • '+r.f+' faltas • '+r.j+' justificadas</span><br><span class="st-badge '+classeStatus(statusDe(r))+'">'+statusDe(r)+'</span></div><span class="seta">'+(aberto?'▼':'▶')+'</span></div>'
+  +'<div onclick="event.stopPropagation()">'+statusChips('Historico',idx,statusDe(r))+'</div></div>'
+  +(aberto?'<div class="hist-body"><b>Faltas ('+(r.faltas?r.faltas.length:0)+'):</b>'+faltas+'<div style="margin-top:10px"><b>Justificadas ('+(r.justificadas?r.justificadas.length:0)+'):</b>'+just+'</div><div class="row" style="margin-top:12px"><button class="btn btn-dark" onclick="reabrirChamadaHistorico('+idx+')">↩ Abrir esta chamada de novo</button><button class="btn btn-light" onclick="exportarHistorico('+idx+')">Exportar CSV desta chamada</button><button class="btn btn-light" onclick="excluirHistorico('+idx+')">Excluir</button></div></div>':'')
+  +'</div>';}).join('');}
+function verHistorico(idx){toggleHistCard(idx);}
+function excluirHistorico(idx){if(!confirm('Excluir esta chamada do histórico?'))return; const hist=getHistorico(); hist.splice(idx,1); setHistorico(hist); histAbertos.delete(idx); if($('detalheHistorico')) $('detalheHistorico').innerHTML=''; renderHistorico();}
+function limparHistorico(){if(!confirm('Apagar todo o histórico?'))return; histAbertos.clear(); setHistorico([]); $('detalheHistorico').innerHTML=''; renderHistorico();}
+function reabrirChamadaHistorico(idx){const r=getHistorico()[idx]; if(!r)return; turmaAtual=r.turma; listaChamadaAtual=r.alunos.map(a=>({nome:a.nome,contato:a.contato||''})); marcas={}; r.alunos.forEach((a,i)=>{if(a.marca)marcas[i]=a.marca;}); $('data').value=r.data; $('telaListas').style.display='none'; $('telaChamada').style.display='block'; $('tituloChamada').textContent='Chamada — '+turmaAtual; $('tagChamada').textContent=listaChamadaAtual.length+' Ativos — chamada salva em '+r.dataBR; renderChamada(); renderHistorico(); preencherSelectOcorrencia(); renderOcorrencias(); window.scrollTo(0,0);}
+function exportarHistorico(idx){const r=getHistorico()[idx]; if(!r)return; const linhas=[['Data','Turma','Aluno','Presença','Contato']]; r.alunos.forEach(a=>linhas.push([r.dataBR,r.turmaCurta,a.nome,presencaTexto(a.marca||'','palavra'),a.contato||''])); const csv=linhas.map(row=>row.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n'); const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='chamada_'+r.turmaCurta+'_'+r.data+'.csv'; a.click();}
+const OC_KEY='chamada_turmas_ocorrencias_v1';
+function getOcorrencias(){try{return JSON.parse(localStorage.getItem(OC_KEY)||'[]');}catch(e){return [];}}
+function setOcorrencias(l){localStorage.setItem(OC_KEY,JSON.stringify(l));}
+function preencherSelectOcorrencia(){const sel=$('ocAluno'); if(!sel) return; const lista=listaChamadaAtual||[]; sel.innerHTML='<option value="">— Escolha o aluno —</option>'+lista.map(a=>'<option value="'+esc(a.nome)+'">'+esc(a.nome)+'</option>').join('');}
+function adicionarOcorrencia(){const nome=$('ocAluno').value, tipo=$('ocTipo').value, obs=$('ocObs').value.trim(), data=$('data').value||hojeISO(); if(!nome){alert('Escolha o aluno da lista acima.'); return;} if(!tipo){alert('Escolha para quem é a solicitação: Coordenação ou Gestão.'); return;} const reg={}; reg.id=Date.now(); reg.data=data; reg.dataBR=fmtDataBR(data); reg.turma=turmaAtual; reg.turmaCurta=turmaParaForms(turmaAtual); reg.serie=serieDeTurma(turmaAtual); reg.nome=nome; reg.tipo=tipo; reg.obs=obs; reg.status="Novo"; const list=getOcorrencias(); list.push(reg); setOcorrencias(list); $('ocObs').value=''; $('ocTipo').value=''; $('ocAluno').value=''; ocAbertas.add(turmaParaForms(turmaAtual)); ocFiltro[turmaParaForms(turmaAtual)]='Novo'; renderOcorrencias(); $('ocStatus').innerHTML='<span class="ok">✔ Solicitação registrada para '+esc(nome)+'.</span>';}
+function renderOcorrencias(){const el=$('listaOcorrencias'); if(!el) return; const todas=getOcorrencias(); $('tagOcorrencias').textContent=todas.length?todas.length+' solicitação(ões) em '+new Set(todas.map(o=>o.turmaCurta)).size+' turma(s)':'Nenhuma solicitação'; if(!todas.length){el.innerHTML='<p class="hint">Nenhuma solicitação registrada ainda. Pergunte na chamada se algum aluno tem solicitação para a gestão ou coordenação, preencha acima e clique em <b>Registrar solicitação</b>.</p>'; return;}
+ const grupos={}; const ordem=[];
+ todas.forEach((o,idx)=>{const k=o.turmaCurta||o.turma; if(!grupos[k]){grupos[k]=[];ordem.push(k);} grupos[k].push({o,idx});});
+ ordem.sort((a,b)=>{const ca=todas.find(o=>(o.turmaCurta||o.turma)===a); if(ca&&ca.turma===turmaAtual) return -1; const cb=todas.find(o=>(o.turmaCurta||o.turma)===b); if(cb&&cb.turma===turmaAtual) return 1; return a.localeCompare(b);});
+ el.innerHTML=ordem.map(k=>{const itens=grupos[k]; const aberto=ocAbertas.has(k); const filtro=ocFiltro[k]||'';
+  const cont={}; itens.forEach(x=>{const st=statusDe(x.o); cont[st]=(cont[st]||0)+1;});
+  const resumo=STATUS_OPCOES.map(st=>(cont[st]||0)+' '+st).join(' • ');
+  // 1) Clicou no card -> aparecem as 3 opções de status. 2) Clicou num status -> aparecem só as solicitações daquele status.
+  const botoesStatus=STATUS_OPCOES.map(st=>'<button class="st-chip'+(filtro===st?' on-'+classeStatus(st):'')+'" onclick="selecionarStatusOc(\''+k+'\',\''+st+'\')">● '+st+' ('+(cont[st]||0)+')</button>').join('');
+  let corpo='';
+  if(aberto){
+    corpo='<div style="margin-top:10px"><div class="hint" style="margin-bottom:6px">👆 Clique em um status para ver as solicitações:</div><div class="status-row" style="margin-top:0">'+botoesStatus+'</div>';
+    if(filtro){
+      const filtradas=itens.filter(x=>statusDe(x.o)===filtro);
+      if(!filtradas.length){ corpo+='<p class="hint" style="margin-top:10px">Nenhuma solicitação <b>'+filtro+'</b> na turma '+esc(k)+'.</p>'; }
+      else{ corpo+='<div style="margin-top:10px">'+filtradas.map(x=>{const o=x.o; return '<div class="oc-item"><div style="flex:1"><b>'+esc(o.nome)+'</b> — '+esc(o.tipo)+' <span class="st-badge '+classeStatus(statusDe(o))+'">'+statusDe(o)+'</span><br><span style="font-size:12px;color:#667085">'+esc(o.dataBR)+' • '+esc(o.turmaCurta)+' • '+esc(o.serie)+'</span>'+(o.obs?'<br><span style="font-size:13px">📝 '+esc(o.obs)+'</span>':'')+'<div class="hint" style="margin-top:8px">Mudar status desta solicitação:</div>'+statusChips('Ocorrencia',x.idx,statusDe(o))
+      +'<div class="sol-box"><label>✅ Qual a solução que foi tomada?</label><br><textarea id="sol-'+x.idx+'" placeholder="Ex: Conversei com o aluno, encaminhei para a gestão...">'+esc(o.solucao||'')+'</textarea><div class="row" style="margin-top:8px"><button class="btn btn-green" style="padding:9px 16px;font-size:12px" onclick="salvarSolucao('+x.idx+')">💾 Salvar solução</button>'+(o.solucao?'<span class="hint">Solução salva ✔</span>':'')+'</div></div>'
+      +(o.solucao?'<div class="sol-salva"><b>✅ Solução:</b> '+esc(o.solucao)+'</div>':'')+'</div><button class="btn btn-light" style="padding:8px 12px;font-size:12px" onclick="excluirOcorrencia('+x.idx+')">Excluir</button></div>';}).join('')+'</div>'; }
+    } else { corpo+='<p class="hint" style="margin-top:10px">Escolha um status acima para ver as solicitações.</p>'; }
+    corpo+='</div>';
+  }
+  return '<div class="turma-card"><div class="turma-head" onclick="toggleOcCard(\''+k+'\')"><div><h3>🙋 Turma '+esc(k)+'</h3><div class="sub">'+itens.length+' solicitação(ões) • '+resumo+' • clique para '+(aberto?'recolher':'ver os status')+'</div></div><span class="seta">'+(aberto?'▼':'▶')+'</span></div>'+corpo+'</div>';}).join('');}
+function excluirOcorrencia(idx){if(!confirm('Excluir esta solicitação?')) return; const l=getOcorrencias(); l.splice(idx,1); setOcorrencias(l); renderOcorrencias();}
+function imprimirOcorrenciasPDF(todas){const lista=todas?getOcorrencias():getOcorrencias().filter(o=>o.turma===turmaAtual); if(!lista.length){alert(todas?'Nenhuma solicitação registrada.':'Nenhuma solicitação para imprimir nesta turma.'); return;} const titulo=todas?'Solicitações — Todas as turmas':'Solicitações — Turma '+turmaParaForms(turmaAtual); const hoje=new Date().toLocaleDateString('pt-BR'); const linhas=lista.map((o,i)=>'<tr><td>'+esc(o.dataBR)+'</td><td>'+esc(o.turmaCurta)+'</td><td><b>'+esc(o.nome)+'</b></td><td>'+esc(o.tipo)+'</td><td>'+esc(o.obs||'—')+'</td><td>'+esc(statusDe(o))+'</td><td>'+esc(o.solucao||'—')+'</td><td style="min-width:160px">&nbsp;</td></tr>').join(''); const w=window.open('','_blank'); w.document.write("<!DOCTYPE html><html lang='pt-BR'><head><meta charset='UTF-8'><title>"+titulo+'</title><style>body{font-family:Arial,sans-serif;color:#17212b;margin:28px} h1{font-size:20px;margin:0} .sub{color:#667085;font-size:13px;margin:4px 0 14px} .box{border:1px solid #bcd8ff;background:#f0f7ff;border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.6;margin-bottom:14px} table{width:100%;border-collapse:collapse;font-size:12.5px} th{background:#17212b;color:#fff;padding:8px;text-align:left} td{padding:8px;border-bottom:1px solid #ddd;vertical-align:top} .sig{margin-top:36px;display:flex;gap:32px} .sig div{flex:1;border-top:1px solid #17212b;padding-top:6px;font-size:12px;text-align:center} @media print{ .noprint{display:none} body{margin:12mm} }</style></head><body>'+'<h1>📋 '+titulo+'</h1><div class="sub">Emitido em '+hoje+' • Total: '+lista.length+' solicitação(ões) • Chamada Escolar — Ensino Médio — Noite</div>'+'<div class="box"><b>📜 Fundamentação — SEDUC / ações pedagógicas</b><br>Este documento comprova as ações pedagógicas realizadas pela escola e deve ser arquivado no prontuário do aluno. <b>Resolução SEDUC nº 39/2023 (Busca Ativa):</b> a partir de 3 faltas não justificadas em dias letivos consecutivos, o aluno é considerado em risco de evasão e inicia-se a Busca Ativa — acompanhamento individualizado, contato e convocação dos responsáveis, notificação formal (mínimo 2, com intervalo de 5 dias úteis), relatório pedagógico situacional e, se persistir, acionamento dos colegiados, CONVIVA e rede de proteção. Aos 10% de faltas não justificadas no bimestre, após esgotadas as ações da escola, encaminha-se ao Conselho Tutelar / Vara da Infância e Juventude. Os documentos comprobatórios ficam no prontuário (art. 13). <b>Resolução SEDUC nº 32/2025 (Diário de Classe):</b> o Diário de Classe é o instrumento oficial de registro de atividades, avaliações e frequência; o professor lança diariamente a frequência e a direção garante os registros corretos e as providências em caso de baixa frequência (LDB, Lei 13.068/2008 e Res. SEDUC 39/2023). <b>Resolução SEDUC nº 68/2026 (indisciplina):</b> o tratamento das situações de indisciplina é pedagógico, com registro, escuta, encaminhamento e acompanhamento. <b>Lei 13.068/2008, LDB (9.394/1996) e ECA (8.069/1990):</b> base legal da comunicação de excesso de faltas e da garantia de permanência e proteção.</div>'+'<table><thead><tr><th>Data</th><th>Turma</th><th>Nome</th><th>Solicitação</th><th>Observação</th><th>Status</th><th>Solução</th><th>Tratativa</th></tr></thead><tbody>'+linhas+'</tbody></table>'+"<p style='font-size:12px;color:#667085;margin-top:12px'>Solicitação registrada fielmente ao pedido do aluno, sem juízo de valor. A coluna Tratativa fica em branco para ser preenchida à mão no impresso. Uso interno e pedagógico.</p>"+"<div class='noprint' style='margin-top:24px'><button onclick='window.print()' style='padding:12px 22px;font-size:15px;font-weight:700;border-radius:999px;border:0;background:#1a73e8;color:#fff;cursor:pointer'>🖨️ Imprimir / Salvar como PDF</button> <span style='font-size:13px;color:#667085'>Na janela de impressão, escolha “Salvar como PDF”.</span></div></body></html>"); w.document.close(); w.focus();}
+atualizarTagForms(); montarFiltro(); renderLista();
+</script></body></html>
