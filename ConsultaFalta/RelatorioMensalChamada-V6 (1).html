@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consulta de Faltas — V6</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Arial;background:#f1f5f9;color:#0f172a}
+header{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;padding:28px 18px 24px}
+header h1{margin:0;font-size:24px}
+header p{margin:8px 0 0;opacity:.8;font-size:13px;max-width:760px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.topbar{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input,select,button{border:1px solid #e2e8f0;border-radius:999px;padding:11px 16px;font-size:14px;background:#fff}
+input{flex:1;min-width:180px}
+button{cursor:pointer;background:#0f172a;color:#fff;border-color:#0f172a;font-weight:700}
+button.ghost{background:#fff;color:#0f172a}
+button.light{background:#eef2ff;color:#1e3a5f;border-color:#e0e7ff}
+.small{font-size:12px;opacity:.7}
+.err{background:#fee2e2;padding:10px 14px;border-radius:12px;font-size:13px;display:none;margin-top:10px;width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.stat b{font-size:28px;display:block}
+.stat span{font-size:12px;opacity:.7}
+.stat.green b{color:#15803d}.stat.red b{color:#b91c1c}
+.empty{background:#fff;border-radius:18px;padding:40px 20px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.empty .big{font-size:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.tcard{background:#fff;border-radius:20px;box-shadow:0 2px 14px rgba(0,0,0,.07);overflow:hidden;border-top:6px solid #0ea5e9}
+.tcard.ok{border-top-color:#22c55e}.tcard.warn{border-top-color:#eab308}.tcard.bad{border-top-color:#ef4444}
+.thead{padding:16px 16px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.thead h2{margin:0;font-size:22px}
+.thead .alunos{font-size:12px;opacity:.7;margin-top:2px}
+.badge{font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef9c3;color:#854d0e}.badge.bad{background:#fee2e2;color:#991b1b}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 0}
+.mini div{background:#f8fafc;border-radius:12px;padding:10px;text-align:center}
+.mini b{font-size:20px;display:block}.mini span{font-size:11px;opacity:.7}
+.mini .g b{color:#15803d}.mini .r b{color:#b91c1c}
+.top3{padding:14px 16px 0;font-size:13px}
+.top3 .rowline{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed #e2e8f0}
+.top3 .rowline:last-child{border-bottom:none}
+.tfoot{padding:14px 16px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.detail{border-top:1px solid #eef2f7;padding:14px 16px 16px;background:#fbfdff}
+.detail h3{margin:14px 0 8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 6px;text-align:left;border-bottom:1px solid #eef2f7}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.6}
+.pill{display:inline-flex;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.pill.ok{background:#dcfce7}.pill.bad{background:#fee2e2}.pill.warn{background:#fef9c3}
+a.pct-link{color:#b91c1c;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.matriz{overflow:auto;max-height:340px}
+.matriz th:first-child,.matriz td:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:170px}
+</style></head><body>
+<header><div class="wrap" style="padding:0"><h1>📋 Consulta de Faltas</h1><p>Suba a planilha da chamada e veja um card para cada turma que estiver nela — com presentes, faltas, quem mais faltou e a chamada diária da turma.</p></div></header>
+<div class="wrap">
+<div class="topbar">
+<button onclick="document.getElementById('file').click()">📂 Atualizar Base de Presença</button><span class="small" id="fileName">Nenhuma planilha carregada ainda.</span><input type="file" id="file" accept=".csv" hidden>
+<select id="fMes"><option value="">Todos os meses</option></select>
+<input id="fBusca" placeholder="🔍 Buscar aluno ou turma...">
+<button class="ghost" onclick="resetF()">Limpar</button>
+<div id="err" class="err"></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sTotal">-</b><span>Registros únicos</span></div>
+<div class="stat"><b id="sTurmas">-</b><span>Turmas</span></div>
+<div class="stat green"><b id="sPres">-</b><span>Presentes</span></div>
+<div class="stat red"><b id="sFalta">-</b><span>Faltas</span></div>
+</div>
+<div id="cards"></div>
+<div class="card-mes" style="background:#fff;border-radius:20px;box-shadow:0 2px 14px rgba(0,0,0,.07);padding:18px;margin-top:18px">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<div><h2 style="margin:0;font-size:20px">📅 Chamada por mês</h2><p class="small" style="margin:4px 0 0">Um aluno por linha, um dia por coluna. F = Falta • P = Presente • J = Justificada • — = sem registro.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<select id="fTurmaMes"><option value="">Todas as turmas</option></select>
+<select id="fMesMatriz"><option value="">Todos os meses</option></select>
+</div>
+</div>
+<div id="matrizMes" class="matriz" style="margin-top:14px"></div>
+</div>
+</div>
+<script>
+let DADOS=[]; let ABERTOS=new Set();
+function norm(s){return (s||'').toString().trim()}
+function parseCSV(text){
+  let delim = text.indexOf(';')>-1 && (text.indexOf(',')==-1 || text.indexOf(';')<text.indexOf(',')) ? ';' : ',';
+  let rows=[],cur=[''],inQ=false;
+  for(let c of text){ if(c=='"') inQ=!inQ; else if(c=='\n'&&!inQ){rows.push(cur);cur=[''];} else if(c=='\r'){} else if(c==delim&&!inQ){cur.push('');} else cur[cur.length-1]+=c; }
+  if(cur.join('')) rows.push(cur);
+  let h=rows[0].map(x=>x.trim().replace(/^"|"$/g,''));
+  let idx={data:h.indexOf('Data'),turma:h.indexOf('Turma'),aluno:h.findIndex(x=>x.startsWith('Aluno')),pres:h.findIndex(x=>x.startsWith('Presença')),cont:h.indexOf('Contato'),car:h.findIndex(x=>x.includes('Carimbo'))};
+  if(idx.data<0||idx.turma<0||idx.aluno<0||idx.pres<0){ document.getElementById('err').style.display='block'; document.getElementById('err').textContent='Não achei as colunas Data, Turma, Aluno e Presença nessa planilha. Confira se exportou a aba certa do Forms.'; return []; }
+  document.getElementById('err').style.display='none';
+  return rows.slice(1).filter(r=>r.length>2).map(r=>({carimbo:norm(r[idx.car]),data:norm(r[idx.data]),turma:norm(r[idx.turma]),aluno:norm(r[idx.aluno]),presenca:norm(r[idx.pres]),contato:norm(r[idx.cont])})).filter(r=>r.data&&r.turma&&r.aluno);
+}
+function parseCarimbo(s){let m=(s||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2}):(\d{2})/); if(m) return new Date(+m[3],+m[2]-1,+m[1],+m[4],+m[5],+m[6]); return new Date(0);}
+function dedup(arr){let ordenado=[...arr].sort((a,b)=>parseCarimbo(a.carimbo)-parseCarimbo(b.carimbo)); let m=new Map(); ordenado.forEach(r=>{m.set(r.data+'|'+r.turma+'|'+r.aluno,r);}); return [...m.values()];}
+function weekKey(dtStr){let p=(dtStr||'').split('/'); if(p.length!=3) return 'sem-data'; let d=new Date(+p[2],+p[1]-1,+p[0]); let dom=new Date(d); dom.setDate(dom.getDate()-dom.getDay()); return dom.getFullYear()+'-'+String(dom.getMonth()+1).padStart(2,'0')+'-'+String(dom.getDate()).padStart(2,'0');}
+function weekLabel(dtStr){let p=(dtStr||'').split('/'); if(p.length!=3) return ''; let d=new Date(+p[2],+p[1]-1,+p[0]); let dom=new Date(d); dom.setDate(dom.getDate()-dom.getDay()); let sab=new Date(dom); sab.setDate(sab.getDate()+6); let f=x=>String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0'); return 'Semana '+f(dom)+' a '+f(sab);}
+function faltasPorSemana(rows){let m={}; rows.forEach(r=>{if(r.presenca!='Falta')return; let k=weekKey(r.data); (m[r.aluno]=m[r.aluno]||{})[k]=(m[r.aluno][k]||{n:0,label:weekLabel(r.data)}); m[r.aluno][k].n++;}); let out={}; Object.keys(m).forEach(al=>{let best=null; Object.values(m[al]).forEach(v=>{if(!best||v.n>best.n)best=v;}); out[al]=best||{n:0,label:''};}); return out;}
+function buscaAtivaLink(aluno,turma,contato,faltasSemana,semanaLabelTxt){let q=new URLSearchParams({aluno:aluno,turma:turma||'',contato:contato||'',faltas:String(faltasSemana),semana:semanaLabelTxt||''}); return 'Busca ativa.html?'+q.toString();}
+function fillMes(){
+  let meses=[...new Set(DADOS.map(d=>d.data.slice(3)))].sort((a,b)=>a.split('/').reverse().join('-').localeCompare(b.split('/').reverse().join('-')));
+  let sel=document.getElementById('fMes'); let atual=sel.value;
+  sel.innerHTML='<option value="">Todos os meses</option>'+meses.map(m=>'<option value="'+m+'">'+m+'</option>').join('');
+  if(atual && meses.includes(atual)) sel.value=atual; else if(!atual && meses.length) sel.value=meses[meses.length-1];
+}
+function toggleTurma(t){ if(ABERTOS.has(t)) ABERTOS.delete(t); else ABERTOS.add(t); render(); }
+function render(){
+  let mes=document.getElementById('fMes').value, busca=document.getElementById('fBusca').value.toLowerCase().trim();
+  let base=dedup(DADOS).filter(r=>(!mes||r.data.slice(3)==mes));
+  document.getElementById('sTotal').textContent=base.length;
+  document.getElementById('sTurmas').textContent=new Set(base.map(r=>r.turma)).size||'-';
+  document.getElementById('sPres').textContent=base.filter(r=>r.presenca=='Presente').length;
+  document.getElementById('sFalta').textContent=base.filter(r=>r.presenca=='Falta').length;
+  let box=document.getElementById('cards');
+  if(!DADOS.length){ box.innerHTML='<div class="empty"><div class="big">📂</div><h2>Nenhuma planilha carregada</h2><p class="small">Clique em <b>Atualizar Base de Presença</b> e escolha o CSV exportado do Google Forms.<br>Os cards das turmas aparecem aqui automaticamente.</p></div>'; return; }
+  let turmas=[...new Set(base.map(r=>r.turma))].sort();
+  if(busca) turmas=turmas.filter(t=>t.toLowerCase().includes(busca) || base.some(r=>r.turma==t && r.aluno.toLowerCase().includes(busca)));
+  if(!turmas.length){ box.innerHTML='<div class="empty"><h2>Nenhuma turma encontrada</h2><p class="small">Ajuste a busca ou o mês.</p></div>'; return; }
+  let semGeral=faltasPorSemana(base);
+  box.innerHTML='<div class="grid">'+turmas.map(t=>{
+    let rows=base.filter(r=>r.turma==t);
+    let alunos=[...new Set(rows.map(r=>r.aluno))];
+    let pres=rows.filter(r=>r.presenca=='Presente').length, falta=rows.filter(r=>r.presenca=='Falta').length;
+    let pct=pres+falta?Math.round(falta/(pres+falta)*100):0;
+    let buscaAtiva=alunos.filter(a=>(semGeral[a]||{n:0}).n>3).length;
+    let porAluno=alunos.map(a=>{let rr=rows.filter(r=>r.aluno==a); return {aluno:a,contato:(rr.find(r=>r.contato)||{}).contato||'',falta:rr.filter(r=>r.presenca=='Falta').length,pres:rr.filter(r=>r.presenca=='Presente').length};}).sort((a,b)=>b.falta-a.falta||a.aluno.localeCompare(b.aluno));
+    let cls=buscaAtiva>0?'bad':falta>=3?'warn':'ok';
+    let badge=buscaAtiva>0?'<span class="badge bad">⚠️ '+buscaAtiva+' busca ativa</span>':falta==0?'<span class="badge ok">✅ Em dia</span>':'<span class="badge warn">🟡 '+falta+' faltas</span>';
+    let aberto=ABERTOS.has(t);
+    let detalhe='';
+    if(aberto){
+      let datas=[...new Set(rows.map(r=>r.data))].sort((a,b)=>a.split('/').reverse().join('-').localeCompare(b.split('/').reverse().join('-')));
+      let mapa={}; rows.forEach(r=>{mapa[r.aluno+'|'+r.data]=r.presenca;});
+      let mat='<table><thead><tr><th>Aluno</th>'+datas.map(d=>'<th style="text-align:center">'+d.split('/')[0]+'</th>').join('')+'<th style="text-align:center">P</th><th style="text-align:center">F</th></tr></thead><tbody>';
+      porAluno.forEach(a=>{ let p=0,f=0; let cells=datas.map(d=>{let v=mapa[a.aluno+'|'+d]; if(v=='Presente'){p++;return '<td style="text-align:center"><span class="pill ok">P</span></td>';} if(v=='Falta'){f++;return '<td style="text-align:center"><span class="pill bad">F</span></td>';} if(v=='Justificada'){return '<td style="text-align:center"><span class="pill warn">J</span></td>';} return '<td style="text-align:center;opacity:.35">—</td>';}).join(''); mat+='<tr><td><b>'+a.aluno+'</b></td>'+cells+'<td style="text-align:center">'+p+'</td><td style="text-align:center"><b>'+f+'</b></td></tr>'; });
+      mat+='</tbody></table>';
+      let lista=porAluno.map(a=>{ let sem=semGeral[a.aluno]||{n:0,label:''}; let semCell=sem.n>3?'<a class="pct-link" href="'+buscaAtivaLink(a.aluno,t,a.contato,sem.n,sem.label)+'">'+sem.n+' faltas ↗</a> <span class="small">'+sem.label+'</span>':sem.n+' falta(s)'; return '<tr><td><b>'+a.aluno+'</b></td><td>'+(a.contato||'-')+'</td><td>'+a.pres+'</td><td><b>'+a.falta+'</b></td><td>'+semCell+'</td></tr>'; }).join('');
+      detalhe='<div class="detail"><h3>📅 Chamada diária — '+t+'</h3><div class="matriz">'+mat+'</div><h3>👥 Alunos da turma</h3><table><thead><tr><th>Aluno</th><th>Contato</th><th>Presente</th><th>Falta</th><th>Maior semana</th></tr></thead><tbody>'+lista+'</tbody></table><p class="small">P = Presente • F = Falta • J = Justificada • — = sem registro. Maior semana acima de 3 faltas vira link vermelho para a Busca Ativa.</p></div>';
+    }
+    let top3=porAluno.slice(0,3).map(a=>'<div class="rowline"><span>'+a.aluno+'</span><b>'+a.falta+' falta(s)</b></div>').join('') || '<div class="rowline"><span>Sem registros</span></div>';
+    return '<div class="tcard '+cls+'"><div class="thead"><div><h2>'+t+'</h2><div class="alunos">👥 '+alunos.length+' alunos • '+porAluno.filter(a=>a.falta>0).length+' com falta</div></div>'+badge+'</div>'
+    +'<div class="mini"><div class="g"><b>'+pres+'</b><span>Presentes</span></div><div class="r"><b>'+falta+'</b><span>Faltas</span></div><div><b>'+pct+'%</b><span>% Falta</span></div></div>'
+    +'<div class="top3"><b>Quem mais faltou</b>'+top3+'</div>'
+    +'<div class="tfoot"><button class="light" onclick="toggleTurma(\''+t+'\')">'+(aberto?'🔼 Fechar chamada':'📅 Ver chamada da turma')+'</button></div>'+detalhe+'</div>';
+  }).join('')+'</div>';
+  renderMatrizMes();
+}
+function renderMatrizMes(){
+  let box=document.getElementById('matrizMes');
+  let selT=document.getElementById('fTurmaMes'), selM=document.getElementById('fMesMatriz');
+  let turmas=[...new Set(DADOS.map(d=>d.turma))].sort();
+  let meses=[...new Set(DADOS.map(d=>d.data.slice(3)))].sort((a,b)=>a.split('/').reverse().join('-').localeCompare(b.split('/').reverse().join('-')));
+  let tAtual=selT.value, mAtual=selM.value || document.getElementById('fMes').value;
+  selT.innerHTML='<option value="">Todas as turmas</option>'+turmas.map(x=>'<option>'+x+'</option>').join('');
+  selM.innerHTML='<option value="">Todos os meses</option>'+meses.map(m=>'<option value="'+m+'">'+m+'</option>').join('');
+  if(tAtual && turmas.includes(tAtual)) selT.value=tAtual;
+  if(mAtual && meses.includes(mAtual)) selM.value=mAtual;
+  if(!DADOS.length){ box.innerHTML='<p class="small">Suba a planilha para ver a chamada mensal.</p>'; return; }
+  let turma=selT.value, mes=selM.value;
+  let base=dedup(DADOS).filter(r=>(!turma||r.turma==turma)&&(!mes||r.data.slice(3)==mes));
+  let alunos=[...new Set(base.map(r=>r.aluno))].sort();
+  if(!alunos.length){ box.innerHTML='<p class="small">Nenhum registro com esse filtro.</p>'; return; }
+  let dias=[...new Set(base.map(r=>r.data))].sort((a,b)=>a.split('/').reverse().join('-').localeCompare(b.split('/').reverse().join('-')));
+  let mapa={}; base.forEach(r=>{ mapa[r.aluno+'|'+r.data]=r.presenca; });
+  let turmaDe={}; base.forEach(r=>{ turmaDe[r.aluno]=r.turma; });
+  let html='<table><thead><tr><th>Nome</th>'+(turma?'':'<th>Turma</th>')+dias.map(d=>'<th style="text-align:center">'+d.split('/')[0]+'</th>').join('')+'<th style="text-align:center">P</th><th style="text-align:center">F</th><th style="text-align:center">J</th></tr></thead><tbody>';
+  alunos.forEach(al=>{
+    let pres=0,falta=0,just=0;
+    let cells=dias.map(d=>{ let v=mapa[al+'|'+d];
+      if(v=='Presente'){pres++; return '<td style="text-align:center"><span class="pill ok">P</span></td>';}
+      if(v=='Falta'){falta++; return '<td style="text-align:center"><span class="pill bad">F</span></td>';}
+      if(v=='Justificada'){just++; return '<td style="text-align:center"><span class="pill warn">J</span></td>';}
+      return '<td style="text-align:center;opacity:.35">—</td>'; }).join('');
+    html+='<tr><td><b>'+al+'</b></td>'+(turma?'':'<td>'+(turmaDe[al]||'')+'</td>')+cells+'<td style="text-align:center">'+pres+'</td><td style="text-align:center"><b>'+falta+'</b></td><td style="text-align:center">'+just+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  box.innerHTML=html;
+}
+function resetF(){document.getElementById('fMes').value='';document.getElementById('fBusca').value='';document.getElementById('fTurmaMes').value='';document.getElementById('fMesMatriz').value='';render();}
+document.getElementById('file').addEventListener('change',e=>{let f=e.target.files[0]; if(!f)return; let rd=new FileReader(); rd.onload=()=>{ DADOS=parseCSV(rd.result); fillMes(); render(); document.getElementById('fileName').textContent='📄 '+f.name+' — '+DADOS.length+' registros.'; }; rd.readAsText(f);});
+['fMes','fBusca','fTurmaMes','fMesMatriz'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+render();
+</script></body></html>
